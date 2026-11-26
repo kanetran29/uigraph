@@ -1,0 +1,46 @@
+{
+ "real": {
+  "items": 19,
+  "agree": 17,
+  "disagree": 0,
+  "undecided": 2,
+  "unanswered": 0,
+  "seen": 4,
+  "seenAgree": 4
+ },
+ "decoy": {
+  "items": 6,
+  "agree": 6,
+  "disagree": 0,
+  "undecided": 0,
+  "unanswered": 0,
+  "seen": 1,
+  "seenAgree": 1
+ },
+ "disagreements": [
+  {
+   "id": "015d006abd",
+   "app": "alfresco",
+   "from": "/view",
+   "to": "/search",
+   "site": "src/lib/components/search/search-save/sidenav/save-search-sidenav.component.ts:80",
+   "kind": "real",
+   "expected": "real",
+   "reader": "undecided",
+   "seen": false,
+   "reason": "src/lib/components/search/search-save/sidenav/save-search-sidenav.component.ts:80 — SaveSearchSidenav maps saved-search children to search?q=... and ExpandMenu/ActionDirective navigate to that URL. The cited title translation is metadata for that group. CONTENT_ROUTES /view uses external ShellLayoutComponent; these project sources do not settle whether that standalone viewer layout mounts the configured sidenav."
+  },
+  {
+   "id": "646435a0fe",
+   "app": "spring-petclinic-angular",
+   "from": "/visits/add",
+   "to": "/visits/:id/edit",
+   "site": "src/app/visits/visit-add/visit-add.component.html:91",
+   "kind": "real",
+   "expected": "real",
+   "reader": "undecided",
+   "seen": false,
+   "reason": "src/app/visits/visit-add/visit-add.component.html:91 — VisitList Edit goes to /visits/:id/edit, and VisitAdd includes it at :91. However bare /visits/add supplies no id to VisitAdd.ngOnInit getPetById(route.snapshot.params.id); these sources do not establish that any previous-visit rows can load on that source."
+  }
+ ]
+}

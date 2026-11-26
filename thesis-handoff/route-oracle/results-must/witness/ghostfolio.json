@@ -1,0 +1,15 @@
+{
+ "edges": 704,
+ "sitesCited": 953,
+ "mergedSites": 249,
+ "mustEdges": 0,
+ "mustClean": 0,
+ "mustUnread": 0,
+ "destinationsChecked": true,
+ "mustBad": [],
+ "tally": {
+  "TARGET_UNREAD": 204,
+  "OVER_APPROX": 729,
+  "TARGET_MISMATCH": 13
+ }
+}

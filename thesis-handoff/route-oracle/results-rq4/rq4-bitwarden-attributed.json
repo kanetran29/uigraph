@@ -1,0 +1,921 @@
+{
+  "harnessVersion": "mutate 1.9.2",
+  "extractor": "% Extractor bf1c3da, packages/ clean, harness with uncommitted changes when generated.",
+  "repoRoot": "/Users/kanetran29/personal/uigraph-work/corpus-rq4/bitwarden",
+  "appDir": "/Users/kanetran29/personal/uigraph-work/corpus-rq4/bitwarden/apps/web",
+  "attribution": true,
+  "seed": 20261021,
+  "quota": 8,
+  "baseline": {
+    "nodes": 236,
+    "edges": 819,
+    "routes": 98
+  },
+  "discovered": {
+    "CHANGE_NAV_TARGET": 53,
+    "REMOVE_GUARD": 78,
+    "DELETE_ROUTERLINK": 11,
+    "RENAME_PATH": 79
+  },
+  "sampled": {
+    "CHANGE_NAV_TARGET": 8,
+    "DELETE_ROUTERLINK": 8,
+    "REMOVE_GUARD": 8,
+    "RENAME_PATH": 8
+  },
+  "perOperator": {
+    "CHANGE_NAV_TARGET": {
+      "discovered": 53,
+      "sampled": 8,
+      "detected": 8,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 0,
+      "broke": 0,
+      "skip": 0
+    },
+    "DELETE_ROUTERLINK": {
+      "discovered": 11,
+      "sampled": 8,
+      "detected": 8,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 0,
+      "broke": 0,
+      "skip": 0
+    },
+    "REMOVE_GUARD": {
+      "discovered": 78,
+      "sampled": 8,
+      "detected": 5,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 3,
+      "broke": 0,
+      "skip": 0
+    },
+    "RENAME_PATH": {
+      "discovered": 79,
+      "sampled": 8,
+      "detected": 8,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 0,
+      "broke": 0,
+      "skip": 0
+    }
+  },
+  "detectionRate": 1,
+  "scored": 29,
+  "detected": 29,
+  "results": [
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/auth/organization-invite/accept-org-open-invite.component.ts",
+      "line": 217,
+      "subject": "/ => /lock",
+      "predict": "the edges this line witnesses go to /lock and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/join/:organizationId/:inviteLinkCode -> /lock (navigate)"
+        ],
+        "edgesRemoved": [],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/dirt/event-logs/components/organization-events/events.component.ts",
+      "line": 324,
+      "subject": "/organizations => /remove-password",
+      "predict": "the edges this line witnesses go to /remove-password and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/organizations/:organizationId/reporting/events -> /remove-password (navigate)"
+        ],
+        "edgesRemoved": [
+          "/organizations/:organizationId/reporting/events -> /organizations/:organizationId/members (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/vault/components/coachmark/coachmark.service.ts",
+      "line": 228,
+      "subject": "/vault => /login-with-passkey",
+      "predict": "the edges this line witnesses go to /login-with-passkey and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 78,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/create-organization -> /login-with-passkey (navigate)",
+          "/folders -> /login-with-passkey (navigate)",
+          "/organizations/:organizationId/vault -> /login-with-passkey (navigate)",
+          "/reports -> /login-with-passkey (navigate)"
+        ],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/settings/subscription/premium -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/folders -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/organizations/:organizationId/vault -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/reports -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/reports/breach-report -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/reports/exposed-passwords-report -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/reports/inactive-two-factor-report -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/reports/passkey-report -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/reports/reused-passwords-report -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/reports/unsecured-websites-report -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/reports/weak-passwords-report -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/sends -> /: guard redirectGuard(),unsavedSendEditsGuard->redirectGuard(),unsavedSendEditsGuard,isSelfHosted, modality may->may",
+          "/settings/account -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/appearance -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/data-recovery -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/domain-rules -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/emergency-access -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/emergency-access/:id -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/export -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/security -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/security/device-management -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/security/password -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/security/security-keys -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/security/session-timeout -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/security/two-factor -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/subscription -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/subscription/billing-history -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/subscription/payment-details -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/settings/subscription/user-subscription -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/sm-landing -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/tools/export -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/tools/generator -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/vault/:vaultId -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/vault/:vaultId/my-items -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/vault/:vaultId/shared-folders -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/vault/:vaultId/shared-folders/:collectionId -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/admin-console/organizations/sponsorships/accept-family-sponsorship.component.ts",
+      "line": 43,
+      "subject": "/login => /remove-password",
+      "predict": "the edges this line witnesses go to /remove-password and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/accept-families-for-enterprise -> /remove-password (navigate)"
+        ],
+        "edgesRemoved": [
+          "/accept-families-for-enterprise -> /login (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/auth/emergency-access/accept/accept-emergency.component.ts",
+      "line": 83,
+      "subject": "/finish-signup => /reports/unsecured-websites-report",
+      "predict": "the edges this line witnesses go to /reports/unsecured-websites-report and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/accept-emergency -> /reports/unsecured-websites-report (navigate)"
+        ],
+        "edgesRemoved": [
+          "/accept-emergency -> /finish-signup (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/auth/sso/sso-login-failed.component.ts",
+      "line": 38,
+      "subject": "/login => /settings/sponsored-families",
+      "predict": "the edges this line witnesses go to /settings/sponsored-families and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/sso-login-failed -> /settings/sponsored-families (navigate)"
+        ],
+        "edgesRemoved": [
+          "/sso-login-failed -> /login (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/secrets-manager/secrets-manager-landing/request-sm-access.component.ts",
+      "line": 80,
+      "subject": "/create-organization => /settings/emergency-access",
+      "predict": "the edges this line witnesses go to /settings/emergency-access and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/request-sm-access -> /settings/emergency-access (navigate)"
+        ],
+        "edgesRemoved": [
+          "/request-sm-access -> /create-organization (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/admin-console/organizations/sponsorships/accept-family-sponsorship.component.ts",
+      "line": 52,
+      "subject": "/finish-signup => /login-with-passkey",
+      "predict": "the edges this line witnesses go to /login-with-passkey and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/accept-families-for-enterprise -> /login-with-passkey (navigate)"
+        ],
+        "edgesRemoved": [
+          "/accept-families-for-enterprise -> /finish-signup (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/admin-console/organizations/manage/verify-recover-delete-org.component.html",
+      "line": 27,
+      "subject": "/login",
+      "predict": "the graph stops citing this line, and the edge to /login disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/admin-console/organizations/manage/verify-recover-delete-org.component.html:27"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "/verify-recover-delete-org -> /login (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/auth/recover-delete.component.html",
+      "line": 12,
+      "subject": "/login",
+      "predict": "the graph stops citing this line, and the edge to /login disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/auth/recover-delete.component.html:12"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "/recover-delete -> /login (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/auth/verify-recover-delete.component.html",
+      "line": 12,
+      "subject": "/login",
+      "predict": "the graph stops citing this line, and the edge to /login disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/auth/verify-recover-delete.component.html:12"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "/verify-recover-delete -> /login (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/vault/components/setup-extension/setup-extension.component.html",
+      "line": 63,
+      "subject": "/vault",
+      "predict": "the graph stops citing this line, and the edge to /vault disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/vault/components/setup-extension/setup-extension.component.html:63"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/vault/individual-vault/vault-banners/vault-banners.component.html",
+      "line": 37,
+      "subject": "/settings/security/device-management",
+      "predict": "the graph stops citing this line, and the edge to /settings/security/device-management disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/vault/individual-vault/vault-banners/vault-banners.component.html:37"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "/vault/:vaultId -> /settings/security/device-management (click:routerLink)",
+          "/vault/:vaultId/my-items -> /settings/security/device-management (click:routerLink)",
+          "/vault/:vaultId/shared-folders/:collectionId -> /settings/security/device-management (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/auth/emergency-access/accept/accept-emergency.component.html",
+      "line": 22,
+      "subject": "/login",
+      "predict": "the graph stops citing this line, and the edge to /login disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/auth/emergency-access/accept/accept-emergency.component.html:22"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "/accept-emergency -> /login (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/auth/recover-two-factor.component.html",
+      "line": 35,
+      "subject": "/login",
+      "predict": "the graph stops citing this line, and the edge to /login disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/auth/recover-two-factor.component.html:35"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "/recover-2fa -> /login (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/key-management/data-recovery/data-recovery.component.html",
+      "line": 77,
+      "subject": "/vault",
+      "predict": "the graph stops citing this line, and the edge to /vault disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/key-management/data-recovery/data-recovery.component.html:77"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "/settings/data-recovery -> / (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/oss-routing.module.ts",
+      "line": 735,
+      "subject": "path \"create-organization\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/request-sm-access -> /create-organization: guard addPlanRedirectGuard->null, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/oss-routing.module.ts",
+      "line": 585,
+      "subject": "path \"remove-password\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "n_scope_shell -> /remove-password: guard authGuard->null, modality may->may",
+          "o_AppComponent -> /remove-password: guard authGuard->null, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/admin-console/organizations/settings/organization-settings-routing.module.ts",
+      "line": 28,
+      "subject": "path \"account\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/create-organization -> /organizations/:organizationId/settings/account: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard(), modality may->may",
+          "/settings/add-plan -> /organizations/:organizationId/settings/account: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard(), modality may->may",
+          "/setup/families-for-enterprise -> /organizations/:organizationId/settings/account: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard(), modality may->may",
+          "o_ChangePlanDialogComponent -> /organizations/:organizationId/settings/account: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard(), modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/admin-console/organizations/members/members-routing.module.ts",
+      "line": 16,
+      "subject": "path \"\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 8,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/trial-initiation -> /organizations/:organizationId/members: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "/secrets-manager-trial-initiation -> /organizations/:organizationId/members: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "/organizations/:organizationId/reporting/events -> /organizations/:organizationId/members: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "/create-organization -> /organizations/:organizationId/members: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "/settings/add-plan -> /organizations/:organizationId/members: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "/setup/families-for-enterprise -> /organizations/:organizationId/members: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "o_ChangePlanDialogComponent -> /organizations/:organizationId/members: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "o_EntityEventsComponent -> /organizations/:organizationId/members: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/dirt/reports/reports-routing.module.ts",
+      "line": 71,
+      "subject": "path \"passkey-report\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "EXCLUDED",
+      "reason": "no baseline edge enters any screen the guarded route yields (/reports/passkey-report)"
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/oss-routing.module.ts",
+      "line": 483,
+      "subject": "canActivate: [unauthGuardFn()],",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "EXCLUDED",
+      "reason": "no baseline edge enters any screen the guarded route yields (/recover-2fa)"
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/admin-console/organizations/organization-routing.module.ts",
+      "line": 53,
+      "subject": "path \"groups\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/create-organization -> /organizations/:organizationId/groups: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "/settings/add-plan -> /organizations/:organizationId/groups: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "/setup/families-for-enterprise -> /organizations/:organizationId/groups: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may",
+          "o_ChangePlanDialogComponent -> /organizations/:organizationId/groups: guard deepLinkGuard(),authGuard,organizationPermissionsGuard(),organizationPermissionsGuard()->deepLinkGuard(),authGuard,organizationPermissionsGuard(), modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/oss-routing.module.ts",
+      "line": 130,
+      "subject": "path \"\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "EXCLUDED",
+      "reason": "the guarded route declares no component and no populated children, so it yields no screen"
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/admin-console/organizations/reporting/organization-reporting-routing.module.ts",
+      "line": 48,
+      "subject": "exposed-passwords-report",
+      "predict": "a node route containing \"exposed-passwords-report\" becomes \"exposed-passwords-report-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 30,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/organizations/:organizationId/reporting/reports/exposed-passwords-report-mutated",
+          "u_n_organizations_organizationId_reporting_reports_exposed-passwords-report-mutated"
+        ],
+        "nodesRemoved": [
+          "/organizations/:organizationId/reporting/reports/exposed-passwords-report",
+          "u_n_organizations_organizationId_reporting_reports_exposed-passwords-report"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/organizations/:organizationId/reporting/reports/exposed-passwords-report-mutated -> u_n_organizations_organizationId_reporting_reports_exposed-passwords-report-mutated (click:routerLink)",
+          "/organizations/:organizationId/reporting/reports/exposed-passwords-report-mutated -> /settings/account (click:routerLink)",
+          "/create-organization -> /organizations/:organizationId/reporting/reports/exposed-passwords-report-mutated (navigate)",
+          "/settings/add-plan -> /organizations/:organizationId/reporting/reports/exposed-passwords-report-mutated (navigate)"
+        ],
+        "edgesRemoved": [
+          "/organizations/:organizationId/reporting/reports/exposed-passwords-report -> u_n_organizations_organizationId_reporting_reports_exposed-passwords-report (click:routerLink)",
+          "/organizations/:organizationId/reporting/reports/exposed-passwords-report -> /settings/account (click:routerLink)",
+          "/create-organization -> /organizations/:organizationId/reporting/reports/exposed-passwords-report (navigate)",
+          "/settings/add-plan -> /organizations/:organizationId/reporting/reports/exposed-passwords-report (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/admin-console/organizations/reporting/organization-reporting-routing.module.ts",
+      "line": 101,
+      "subject": "events",
+      "predict": "a node route containing \"events\" becomes \"events-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 30,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/organizations/:organizationId/reporting/events-mutated",
+          "u_n_organizations_organizationId_reporting_events-mutated"
+        ],
+        "nodesRemoved": [
+          "/organizations/:organizationId/reporting/events",
+          "u_n_organizations_organizationId_reporting_events"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/organizations/:organizationId/reporting/events-mutated -> /organizations/:organizationId/members (navigate)",
+          "/organizations/:organizationId/reporting/events-mutated -> /settings/account (click:routerLink)",
+          "/organizations/:organizationId/reporting/events-mutated -> u_n_organizations_organizationId_reporting_events-mutated (click:routerLink)",
+          "/create-organization -> /organizations/:organizationId/reporting/events-mutated (navigate)"
+        ],
+        "edgesRemoved": [
+          "/organizations/:organizationId/reporting/events -> /organizations/:organizationId/members (navigate)",
+          "/organizations/:organizationId/reporting/events -> /settings/account (click:routerLink)",
+          "/organizations/:organizationId/reporting/events -> u_n_organizations_organizationId_reporting_events (click:routerLink)",
+          "/create-organization -> /organizations/:organizationId/reporting/events (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/billing/organizations/organization-billing-routing.module.ts",
+      "line": 29,
+      "subject": "payment-details",
+      "predict": "a node route containing \"payment-details\" becomes \"payment-details-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 71,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/organizations/:organizationId/billing/payment-details-mutated",
+          "u_n_organizations_organizationId_billing_payment-details-mutated"
+        ],
+        "nodesRemoved": [
+          "/organizations/:organizationId/billing/payment-details",
+          "u_n_organizations_organizationId_billing_payment-details"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/organizations/:organizationId/billing/payment-details-mutated -> /settings/account (click:routerLink)",
+          "/organizations/:organizationId/billing/payment-details-mutated -> u_n_organizations_organizationId_billing_payment-details-mutated (click:routerLink)",
+          "/create-organization -> /organizations/:organizationId/billing/payment-details-mutated (navigate)",
+          "/settings/add-plan -> /organizations/:organizationId/billing/payment-details-mutated (navigate)"
+        ],
+        "edgesRemoved": [
+          "/organizations/:organizationId/vault -> /organizations/:organizationId/billing/payment-details (navigate)",
+          "/vault/:vaultId -> /organizations/:organizationId/billing/payment-details (navigate)",
+          "/vault/:vaultId/my-items -> /organizations/:organizationId/billing/payment-details (navigate)",
+          "/vault/:vaultId/shared-folders/:collectionId -> /organizations/:organizationId/billing/payment-details (navigate)"
+        ],
+        "guardChanged": [
+          "/organizations/:organizationId/reporting/reports -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/reporting/reports/exposed-passwords-report -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/reporting/reports/inactive-two-factor-report -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/reporting/reports/passkey-report -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/reporting/reports/reused-passwords-report -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/reporting/reports/unsecured-websites-report -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/reporting/reports/weak-passwords-report -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/settings/two-factor -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/vault -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/vault/:vaultId -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/vault/:vaultId/my-items -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/vault/:vaultId/shared-folders/:collectionId -> /: guard redirectGuard()->redirectGuard(),isSelfHosted, modality may->may",
+          "/organizations/:organizationId -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/billing/history -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/billing/subscription -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/groups -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/members/sponsored-families -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/reporting/events -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/settings/policies -> /: guard redirectGuard(),PoliciesDeactivateGuard,isSelfHosted->redirectGuard(),PoliciesDeactivateGuard, modality may->may",
+          "/organizations/:organizationId/settings/tools/export -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may",
+          "/organizations/:organizationId/settings/tools/import -> /: guard redirectGuard(),isSelfHosted->redirectGuard(), modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/admin-console/organizations/settings/organization-settings-routing.module.ts",
+      "line": 26,
+      "subject": "account",
+      "predict": "a node route containing \"account\" becomes \"account-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 28,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/organizations/:organizationId/settings/account-mutated",
+          "u_n_organizations_organizationId_settings_account-mutated"
+        ],
+        "nodesRemoved": [
+          "/organizations/:organizationId/settings/account",
+          "u_n_organizations_organizationId_settings_account"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/organizations/:organizationId/settings/account-mutated -> / (navigate)",
+          "/organizations/:organizationId/settings/account-mutated -> u_n_organizations_organizationId_settings_account-mutated (click:routerLink)",
+          "/organizations/:organizationId/settings/account-mutated -> /settings/account (click:routerLink)",
+          "/create-organization -> /organizations/:organizationId/settings/account-mutated (navigate)"
+        ],
+        "edgesRemoved": [
+          "/organizations/:organizationId/settings/account -> / (navigate)",
+          "/organizations/:organizationId/settings/account -> u_n_organizations_organizationId_settings_account (click:routerLink)",
+          "/organizations/:organizationId/settings/account -> /settings/account (click:routerLink)",
+          "/create-organization -> /organizations/:organizationId/settings/account (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/billing/individual/individual-billing-routing.module.ts",
+      "line": 32,
+      "subject": "user-subscription",
+      "predict": "a node route containing \"user-subscription\" becomes \"user-subscription-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 16,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/settings/subscription/user-subscription-mutated",
+          "u_n_settings_subscription_user-subscription-mutated"
+        ],
+        "nodesRemoved": [
+          "o_CloudHostedAccountSubscriptionComponent"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/settings/subscription/user-subscription -> /settings/subscription/billing-history (navigate)",
+          "/settings/subscription/user-subscription -> /settings/subscription/payment-details (navigate)",
+          "/settings/subscription/user-subscription-mutated -> u_n_settings_subscription_user-subscription-mutated (click:routerLink)",
+          "/settings/subscription/user-subscription-mutated -> /settings/account (click:routerLink)"
+        ],
+        "edgesRemoved": [
+          "o_CloudHostedAccountSubscriptionComponent -> /settings/subscription/premium (navigate)",
+          "o_CloudHostedAccountSubscriptionComponent -> / (navigate)"
+        ],
+        "guardChanged": [
+          "/settings/subscription/premium -> /settings/subscription/user-subscription: guard isSelfHosted,hasPremiumPersonallyGuard->null, modality may->may",
+          "/settings/subscription/billing-history -> /settings/subscription/user-subscription: guard isSelfHosted,hasPremiumPersonallyGuard->null, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/billing/individual/individual-billing-routing.module.ts",
+      "line": 63,
+      "subject": "premium",
+      "predict": "a node route containing \"premium\" becomes \"premium-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 12,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/settings/subscription/premium-mutated",
+          "u_n_settings_subscription_premium-mutated"
+        ],
+        "nodesRemoved": [
+          "o_CloudHostedPremiumComponent"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/settings/subscription/premium-mutated -> /settings/subscription/user-subscription (navigate)",
+          "/settings/subscription/premium-mutated -> / (navigate)",
+          "/settings/subscription/premium-mutated -> u_n_settings_subscription_premium-mutated (click:routerLink)",
+          "/settings/subscription/premium-mutated -> /settings/account (click:routerLink)"
+        ],
+        "edgesRemoved": [
+          "o_CloudHostedPremiumComponent -> / (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/oss-routing.module.ts",
+      "line": 767,
+      "subject": "add-plan",
+      "predict": "a node route containing \"add-plan\" becomes \"add-plan-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 58,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/settings/add-plan-mutated",
+          "u_n_settings_add-plan-mutated"
+        ],
+        "nodesRemoved": [
+          "/settings/add-plan",
+          "u_n_settings_add-plan"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/settings/add-plan-mutated -> /settings/account (click:routerLink)",
+          "/settings/add-plan-mutated -> u_n_settings_add-plan-mutated (click:routerLink)",
+          "/settings/add-plan-mutated -> /organizations/:organizationId (navigate)",
+          "/settings/add-plan-mutated -> /organizations/:organizationId/vault (navigate)"
+        ],
+        "edgesRemoved": [
+          "/settings/add-plan -> /settings/account (click:routerLink)",
+          "/settings/add-plan -> u_n_settings_add-plan (click:routerLink)",
+          "/settings/add-plan -> /organizations/:organizationId (navigate)",
+          "/settings/add-plan -> /organizations/:organizationId/vault (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/admin-console/organizations/reporting/organization-reporting-routing.module.ts",
+      "line": 88,
+      "subject": "passkey-report",
+      "predict": "a node route containing \"passkey-report\" becomes \"passkey-report-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 30,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/organizations/:organizationId/reporting/reports/passkey-report-mutated",
+          "u_n_organizations_organizationId_reporting_reports_passkey-report-mutated"
+        ],
+        "nodesRemoved": [
+          "/organizations/:organizationId/reporting/reports/passkey-report",
+          "u_n_organizations_organizationId_reporting_reports_passkey-report"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/organizations/:organizationId/reporting/reports/passkey-report-mutated -> u_n_organizations_organizationId_reporting_reports_passkey-report-mutated (click:routerLink)",
+          "/organizations/:organizationId/reporting/reports/passkey-report-mutated -> /settings/account (click:routerLink)",
+          "/create-organization -> /organizations/:organizationId/reporting/reports/passkey-report-mutated (navigate)",
+          "/settings/add-plan -> /organizations/:organizationId/reporting/reports/passkey-report-mutated (navigate)"
+        ],
+        "edgesRemoved": [
+          "/organizations/:organizationId/reporting/reports/passkey-report -> u_n_organizations_organizationId_reporting_reports_passkey-report (click:routerLink)",
+          "/organizations/:organizationId/reporting/reports/passkey-report -> /settings/account (click:routerLink)",
+          "/create-organization -> /organizations/:organizationId/reporting/reports/passkey-report (navigate)",
+          "/settings/add-plan -> /organizations/:organizationId/reporting/reports/passkey-report (navigate)"
+        ],
+        "guardChanged": []
+      }
+    }
+  ]
+}

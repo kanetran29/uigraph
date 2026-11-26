@@ -1,0 +1,5 @@
+rescored with the repaired parser and witness check on 2026-11-24; databases from the frozen run (c42f220)
+peertube Chocobozzz/PeerTube 4b859fe1542b22f0c003bd480f4687e49d2b47b6 client
+peertube map-attr exit=0 seconds=0
+spotify trungvose/angular-spotify 57585bbd46767d5aa1c3d939e7131109aafc620b apps/angular-spotify
+spotify map-attr exit=0 seconds=0

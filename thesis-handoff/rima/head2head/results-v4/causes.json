@@ -1,0 +1,181 @@
+{
+ "_note": "Post hoc and not blind. One cause for each of the 54 sampled spurious pairs of the only-ours strata of the fourth pass (results-v4/score.json, verdict spurious), assigned on 24 Nov 2026 by the AI assistant after the readings were known, from the readers' reasons in reading.json and, where the reason does not decide it, from the edge in the final graph and the cited source (see note). Causes: standin = a site placed on every screen by an effect, ErrorHandler, guard or root stand-in; condition = a condition the may tier does not evaluate; hole = a hole takes the value of a literal sibling route; prefix = an open prefix from a concatenation; notStayed = a screen the user does not stay on, or a link under a backdrop; misread = the site or target is misread against the model's rules. A pair has exactly one cause, the one that produces the edge. It changes no precision figure.",
+ "alfresco|/|/view": {
+  "cause": "standin",
+  "note": "edge traced in the final graph: scope-top edge at viewer.effects.ts:85 (effect placed on every screen); same for 1-3 and 6"
+ },
+ "alfresco|/favorite/libraries/:folderId|/view": {
+  "cause": "standin"
+ },
+ "alfresco|/personal-files|/view": {
+  "cause": "standin"
+ },
+ "alfresco|/personal-files/details/:nodeId/:activeTab|/view": {
+  "cause": "standin"
+ },
+ "alfresco|/preview/s/:id|/personal-files/:folderId": {
+  "cause": "standin",
+  "note": "edge traced in the final graph: scope-top edge at router.effects.ts:123, not the cited hint site shared-link-view.component.html:4"
+ },
+ "alfresco|/profile|/personal-files/:folderId": {
+  "cause": "standin",
+  "note": "edge traced in the final graph: scope-top edge at router.effects.ts:123, not the cited hint site view-profile.component.ts:141"
+ },
+ "alfresco|/search|/view": {
+  "cause": "standin"
+ },
+ "alfresco|/view|/personal-files/:folderId": {
+  "cause": "standin",
+  "note": "edge traced in the final graph: scope-top edge at router.effects.ts:123, not the cited hint site viewer.component.ts:278"
+ },
+ "ghostfolio|/account|/portfolio/activities/create": {
+  "cause": "condition",
+  "note": "scope-top edge from no-activities-info; the link shows only when !hasActivities, a condition the may tier does not evaluate"
+ },
+ "ghostfolio|/account/access/create|/about/terms-of-service": {
+  "cause": "condition",
+  "note": "footer scope-top edge; app.component.ts:184-193 sets showFooter by route, a condition not evaluated (the dialog backdrop is a second reason)"
+ },
+ "ghostfolio|/account/access/create|/demo": {
+  "cause": "standin"
+ },
+ "ghostfolio|/accounts/:accountId|/about/privacy-policy": {
+  "cause": "condition"
+ },
+ "ghostfolio|/accounts/:accountId/update|/open": {
+  "cause": "condition"
+ },
+ "ghostfolio|/accounts/:accountId/update|/register": {
+  "cause": "notStayed",
+  "note": "banner and header edge at app.component.html:7 is scope-top; reader: both sit under the dialog backdrop z-index, so the link is not reachable"
+ },
+ "ghostfolio|/blog/2022/10/hacktoberfest-2022|/demo": {
+  "cause": "standin",
+  "note": "auth.guard.ts:35 is placed on every guarded screen; the utm_source=ios branch needs a failed user fetch"
+ },
+ "ghostfolio|/blog/2023/03/ghostfolio-reaches-1000-stars-on-github|/demo": {
+  "cause": "standin"
+ },
+ "ghostfolio|/blog/2023/07/exploring-the-path-to-fire|/demo": {
+  "cause": "standin"
+ },
+ "ghostfolio|/demo|/portfolio/activities": {
+  "cause": "notStayed",
+  "note": "scope-top edge at holding-detail-dialog.component.ts:740; /demo navigates away in ngOnInit so the user never stays"
+ },
+ "ghostfolio|/demo|/webauthn": {
+  "cause": "notStayed"
+ },
+ "ghostfolio|/home/markets|/about/license": {
+  "cause": "condition"
+ },
+ "ghostfolio|/home/markets|/demo": {
+  "cause": "standin"
+ },
+ "ghostfolio|/home/watchlist/create|/blog": {
+  "cause": "condition"
+ },
+ "ghostfolio|/markets|/demo": {
+  "cause": "standin"
+ },
+ "ghostfolio|/portfolio/activities/:activityId/clone|/about": {
+  "cause": "notStayed"
+ },
+ "k8sdash|/|/error": {
+  "cause": "standin",
+  "note": "scope-top edge at error/handler.ts:65, the ErrorHandler stand-in; '/' is only a redirect"
+ },
+ "k8sdash|/clusterrole/:resourceName|/error": {
+  "cause": "standin"
+ },
+ "k8sdash|/clusterrolebinding|/overview": {
+  "cause": "condition",
+  "note": "edge from the namespace component at component.ts:226, under if (this.resourceNamespaceParam), which is false on a list route"
+ },
+ "k8sdash|/job|/overview": {
+  "cause": "condition"
+ },
+ "k8sdash|/networkpolicy|/overview": {
+  "cause": "condition"
+ },
+ "k8sdash|/settings|/error": {
+  "cause": "standin"
+ },
+ "k8sdash|/shell/:resourceNamespace/:resourceName|/error": {
+  "cause": "standin",
+  "note": "scope-top edge at error/handler.ts:65, the ErrorHandler stand-in (the screen is also left at once, a second reason)"
+ },
+ "bitwarden|/create-organization|/organizations/:organizationId": {
+  "cause": "prefix",
+  "note": "organization-plans.component.ts:845 builds '/organizations/' + id, an open prefix reaching every route under it"
+ },
+ "bitwarden|/create-organization|/organizations/:organizationId/billing/history": {
+  "cause": "prefix"
+ },
+ "bitwarden|/create-organization|/organizations/:organizationId/reporting/reports/inactive-two-factor-report": {
+  "cause": "prefix"
+ },
+ "bitwarden|/device-verification|/remove-password": {
+  "cause": "standin",
+  "note": "scope-top edge at app.component.ts:172 (root message handler); the reader also finds the SSO condition does not hold on this screen"
+ },
+ "bitwarden|/recover-delete|/organizations/:organizationId/billing/subscription": {
+  "cause": "standin",
+  "note": "scope-top edge at app.component.ts:143, the root 'upgradeOrganization' message handler"
+ },
+ "bitwarden|/settings/add-plan|/organizations/:organizationId/reporting/reports/exposed-passwords-report": {
+  "cause": "prefix"
+ },
+ "bitwarden|/settings/add-plan|/organizations/:organizationId/reporting/reports/passkey-report": {
+  "cause": "prefix"
+ },
+ "bitwarden|/settings/add-plan|/organizations/:organizationId/reporting/reports/unsecured-websites-report": {
+  "cause": "prefix"
+ },
+ "bitwarden|/setup/families-for-enterprise|/organizations/:organizationId/reporting/reports/inactive-two-factor-report": {
+  "cause": "prefix"
+ },
+ "bitwarden|/setup/families-for-enterprise|/organizations/:organizationId/reporting/reports/passkey-report": {
+  "cause": "prefix"
+ },
+ "mifos|/centers/:centerId/savings-accounts/:savingAccountId/charges|/clients/:clientId/fixed-deposits-accounts/create": {
+  "cause": "hole",
+  "note": "tray builds fixed-deposits-accounts/<objectId>; the hole takes the literal sibling 'create'"
+ },
+ "mifos|/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/transactions/account-transfers/:standingInstructionsId/view|/clients/:clientId/loans-accounts/create": {
+  "cause": "hole"
+ },
+ "mifos|/loans/glim-account/create|/loans/:loanId/original-schedule": {
+  "cause": "hole"
+ },
+ "mifos|/organization/exchange-rates/convert|/clients/:clientId/shares-accounts/create": {
+  "cause": "hole"
+ },
+ "mifos|/organization/manage-funds/create|/clients/:clientId/loans-accounts/create": {
+  "cause": "hole"
+ },
+ "mifos|/products/loan-products/agriculture-loan|/products/loan-products/mortgage-loan": {
+  "cause": "hole"
+ },
+ "mifos|/products/loan-products/credit-card-emi-loan|/products/loan-products/gold-loan": {
+  "cause": "hole"
+ },
+ "mifos|/products/loan-products/credit-card-emi-loan|/products/loan-products/home-loan": {
+  "cause": "hole"
+ },
+ "mifos|/products/loan-products/home-loan|/products/loan-products/create": {
+  "cause": "hole"
+ },
+ "mifos|/products/loan-products/loan-against-securities|/products/loan-products/personal-loan": {
+  "cause": "hole"
+ },
+ "mifos|/products/loan-products/personal-loan|/products/loan-products/jlg-loan": {
+  "cause": "hole"
+ },
+ "mifos|/products/loan-products/two-wheeler-loan|/products/loan-products/personal-loan": {
+  "cause": "hole"
+ },
+ "mifos|/system/hooks/:id/edit|/system/hooks/create": {
+  "cause": "hole"
+ }
+}

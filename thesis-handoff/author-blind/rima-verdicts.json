@@ -1,0 +1,275 @@
+{
+ "sheet": "/Users/kanetran29/personal/uigraph/thesis-handoff/author-blind/rima-sheet.json",
+ "verdicts": {
+  "19110cebd1": {
+   "verdict": "spurious",
+   "reason": "src/app/pets/pet-add/pet-add.component.ts:90 — pet-add.component.html/ts provide Back/save to /owners/:id, not the separate owner edit screen; owner-detail actions require a second navigation.",
+   "at": "2026-11-12T08:18:53.745681Z"
+  },
+  "1afc6ce8a9": {
+   "verdict": "real",
+   "reason": "src/app/header/header.component.html:8 — app.component.html:1 renders app-header above the router outlet on this source; the cited header button directly targets the declared destination in app.module.ts.",
+   "at": "2026-11-12T08:18:53.745812Z"
+  },
+  "1b6e14b6f6": {
+   "verdict": "real",
+   "reason": "src/app/main-nav/main-nav.component.html:26 — The source feature template includes app-main-nav; the cited navigation link targets the declared destination (app.module.ts).",
+   "at": "2026-11-12T08:18:53.745813Z"
+  },
+  "1c686d9302": {
+   "verdict": "real",
+   "reason": "src/app/core/components/nav.component.ts:10 — app.component.html renders app-nav above the outlet; the cited absolute anchor navigates directly to the destination in router.ts.",
+   "at": "2026-11-12T08:18:53.745815Z"
+  },
+  "339ec80f33": {
+   "verdict": "spurious",
+   "reason": "src/app/pettypes/pettype-add/pettype-add.component.html:22; src/app/pettypes/pettype-add/pettype-add.component.html:34 — pettype-list.component.html:43-48 inserts app-pettype-add inline; pettype-add.component.ts:28-34 emits newPetType without router navigation, so URL does not become /pettypes/add.",
+   "at": "2026-11-12T08:18:53.745816Z"
+  },
+  "33ecb59501": {
+   "verdict": "spurious",
+   "reason": "src/app/projects/components/project-settings/project-settings.component.html:46 — app.component.html:3 hides app-bar while unauthenticated; auth/auth.module.ts NoAuthGuard keeps the login screen unauthenticated. The project-container/settings triggers are absent on login.",
+   "at": "2026-11-12T08:18:53.745817Z"
+  },
+  "3a1274704c": {
+   "verdict": "real",
+   "reason": "src/app/header/header.component.html:10 — app.component.html:1 renders app-header above the router outlet on this source; the cited header button directly targets the declared destination in app.module.ts.",
+   "at": "2026-11-12T08:18:53.745818Z"
+  },
+  "3cbd6a4d9b": {
+   "verdict": "spurious",
+   "reason": "src/app/main-nav/main-nav.component.html:11 — login-page.component.html has only the sign-in form; main-nav is included by authenticated feature pages, not login. Successful login calls routeToDashboard, not productByCategory.",
+   "at": "2026-11-12T08:18:53.745819Z"
+  },
+  "4104b7ed25": {
+   "verdict": "real",
+   "reason": "src/app/header/header.component.html:12 — app.component.html:1 renders app-header above the router outlet on this source; the cited header button directly targets the declared destination in app.module.ts.",
+   "at": "2026-11-12T08:18:53.745820Z"
+  },
+  "418421aaab": {
+   "verdict": "spurious",
+   "reason": "src/app/main-nav/main-nav.component.html:19; src/app/services/router.service.ts:20 — login-page.component.ts:63 calls routeToDashboard; routeToAllProduct is not a login trigger. main-nav is absent from login-page.component.html.",
+   "at": "2026-11-12T08:18:53.745821Z"
+  },
+  "539f8b3116": {
+   "verdict": "real",
+   "reason": "src/app/main-nav/main-nav.component.html:52; src/app/services/router.service.ts:12 — The source feature template includes app-main-nav; the cited navigation link targets the declared destination (app.module.ts).",
+   "at": "2026-11-12T08:18:53.745822Z"
+  },
+  "5d23355a27": {
+   "verdict": "spurious",
+   "reason": "src/app/specialties/specialty-list/specialty-list.component.ts:80 — The specialty-list Edit handler is not rendered in visit-list or the app shell; shell links only open the specialty list, requiring another navigation.",
+   "at": "2026-11-12T08:18:53.745823Z"
+  },
+  "62098d81a6": {
+   "verdict": "real",
+   "reason": "src/app/main-nav/main-nav.component.html:26 — The source feature template includes app-main-nav; the cited navigation link targets the declared destination (app.module.ts).",
+   "at": "2026-11-12T08:18:53.745824Z"
+  },
+  "65e4dfc0d8": {
+   "verdict": "real",
+   "reason": "src/app/projects/components/project-container/project-container.component.html:93 — ProjectContainer remains around ExportContainer; its settings link at :93 navigates to the sibling settings route.",
+   "at": "2026-11-12T08:18:53.745825Z"
+  },
+  "6f70ff4565": {
+   "verdict": "real",
+   "reason": "src/app/projects/components/project-settings/project-settings.component.html:46; src/app/projects/components/project-container/project-container.component.html:65 — ProjectContainer remains around ProjectSettings; its import link at :65 is available with ImportTranslation permission and routes directly to sibling /import.",
+   "at": "2026-11-12T08:18:53.745826Z"
+  },
+  "750ff10d54": {
+   "verdict": "real",
+   "reason": "src/app/header/header.component.html:29 — LayoutComponent renders the header on this route; the My Events link is shown when logged in. CreateEvent also navigates there after successful submit.",
+   "at": "2026-11-12T08:18:53.745826Z"
+  },
+  "7b47d5abc5": {
+   "verdict": "real",
+   "reason": "src/app/app.component.html:54 — app.component.html:54 places /vets/add in the shell navbar; app-routing.module.ts wildcard PageNotFound uses the same root app shell.",
+   "at": "2026-11-12T08:18:53.745827Z"
+  },
+  "9114ac504c": {
+   "verdict": "spurious",
+   "reason": "src/app/visits/visit-add/visit-add.component.html:43 — VisitAdd onSubmit and Back navigate to /owners/:id (visit-add.component.ts:84-102), never /pets/1/visits/add; its form updates data, not that route.",
+   "at": "2026-11-12T08:18:53.745828Z"
+  },
+  "940e53a18a": {
+   "verdict": "real",
+   "reason": "src/app/app.component.html:28 — App-shell Home routerLink=\"welcome\" is attached to the root AppComponent route context and reaches /welcome; the root shell remains on VisitEdit.",
+   "at": "2026-11-12T08:18:53.745829Z"
+  },
+  "976b48ffd1": {
+   "verdict": "real",
+   "reason": "src/app/user/login/login.component.ts:33 — The cited LoginComponent is not the witness, but header.component.html:13 renders Home href=\"\" on the shared Layout. src/index.html:6 sets base href=\"/\", so that anchor resolves to the root.",
+   "at": "2026-11-12T08:18:53.745830Z"
+  },
+  "a24d7d5cb1": {
+   "verdict": "spurious",
+   "reason": "src/app/visits/visit-add/visit-add.component.ts:102 — VisitAdd Back/save navigate to owner detail; Add New Pet belongs to owner-detail.component.html and is unavailable until after leaving the visit screen.",
+   "at": "2026-11-12T08:18:53.745831Z"
+  },
+  "a99bce74dd": {
+   "verdict": "real",
+   "reason": "projects/components/project-locales/project-locales.component.html:15-17 renders locale cards with [routerLink]=\"[locale.locale.code]\" on the translations list, reaching translations/:localeCode.",
+   "at": "2026-11-12T08:18:53.745832Z"
+  },
+  "ac63027fab": {
+   "verdict": "spurious",
+   "reason": "src/app/new-user/new-user.component.ts:71 — user-availability-scheduler.component.html/ts only saves availability; the created-user redirect belongs to NewUser, which is not rendered here. Header has no user-detail link.",
+   "at": "2026-11-12T08:18:53.745833Z"
+  },
+  "ace4622c1c": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/components/app-bar/app-bar.component.html:2 — NoAuthGuard on forgot-password plus app.component.html:3 removes app-bar; forgot-password form has no /projects trigger.",
+   "at": "2026-11-12T08:18:53.745834Z"
+  },
+  "acfc8112d8": {
+   "verdict": "real",
+   "reason": "src/app/customer/customer.component.html:16 — app.component.html renders cm-navbar on all routes, or customer.component.html remains around the child outlet; the cited absolute navbar/relative tab link reaches this destination (routes.ts, customer/routes.ts).",
+   "at": "2026-11-12T08:18:53.745835Z"
+  },
+  "aeb25cf4aa": {
+   "verdict": "real",
+   "reason": "src/app/app.component.html:40 — The / route is an actual WelcomeComponent in app-routing.module.ts:30; its surrounding app navbar links directly to /owners.",
+   "at": "2026-11-12T08:18:53.745836Z"
+  },
+  "af9554a88f": {
+   "verdict": "spurious",
+   "reason": "src/app/services/router.service.ts:24 — get-product-by-category template renders its own table and main-nav; neither calls updateProduct. routeToUpdateProduct is called only by get-all-products.component.ts:50.",
+   "at": "2026-11-12T08:18:53.745837Z"
+  },
+  "bbaa5419f1": {
+   "verdict": "spurious",
+   "reason": "src/app/pets/pet-list/pet-list.component.ts:67 — PetEdit only saves/returns to owner detail; PetList Add Visit belongs to owner-detail/pet-list, not the pet-edit template or shell.",
+   "at": "2026-11-12T08:18:53.745838Z"
+  },
+  "bccd2278cb": {
+   "verdict": "real",
+   "reason": "src/app/app.component.html:52 — The cited navbar anchor is in app.component.html above the feature outlet and is present on this source route; its absolute routerLink reaches the declared destination.",
+   "at": "2026-11-12T08:18:53.745838Z"
+  },
+  "c46ce6d05c": {
+   "verdict": "real",
+   "reason": "src/app/header/header.component.html:11 — app.component.html:1 renders app-header above the router outlet on this source; the cited header button directly targets the declared destination in app.module.ts.",
+   "at": "2026-11-12T08:18:53.745839Z"
+  },
+  "c50c67e421": {
+   "verdict": "spurious",
+   "reason": "src/app/projects/components/project-settings/project-settings.component.html:46 — Login is protected by NoAuthGuard and does not render the project container/settings; sign-in goes to /projects, not a selected project translations route.",
+   "at": "2026-11-12T08:18:53.745840Z"
+  },
+  "c88949e6bc": {
+   "verdict": "real",
+   "reason": "src/app/create-event/create-event.component.ts:74; src/app/header/header.component.html:29 — LayoutComponent renders the header on this route; the My Events link is shown when logged in. CreateEvent also navigates there after successful submit.",
+   "at": "2026-11-12T08:18:53.745841Z"
+  },
+  "c8b389b3e4": {
+   "verdict": "real",
+   "reason": "src/app/header/header.component.html:11 — app.component.html:1 renders app-header above the router outlet on this source; the cited header button directly targets the declared destination in app.module.ts.",
+   "at": "2026-11-12T08:18:53.745842Z"
+  },
+  "c8d0541829": {
+   "verdict": "real",
+   "reason": "src/app/customer/customer.component.html:10 — customer/routes.ts renders CustomerComponent at the bare customers/:id URL (no default redirect). Its template:10 provides the relative details tab.",
+   "at": "2026-11-12T08:18:53.745843Z"
+  },
+  "cd9b46b553": {
+   "verdict": "real",
+   "reason": "src/app/core/navbar/navbar.component.html:11; src/app/core/navbar/navbar.component.ts:48 — app.component.html renders cm-navbar on all routes, or customer.component.html remains around the child outlet; the cited absolute navbar/relative tab link reaches this destination (routes.ts, customer/routes.ts).",
+   "at": "2026-11-12T08:18:53.745844Z"
+  },
+  "d097ef699b": {
+   "verdict": "real",
+   "reason": "src/app/projects/components/project-container/project-container.component.html:41 — ProjectContainer persists above its child outlet; its routerLink=\"translations\" resolves against :projectId while Terms is displayed.",
+   "at": "2026-11-12T08:18:53.745845Z"
+  },
+  "d13f886a36": {
+   "verdict": "real",
+   "reason": "src/app/customer/customer.component.html:10 — app.component.html renders cm-navbar on all routes, or customer.component.html remains around the child outlet; the cited absolute navbar/relative tab link reaches this destination (routes.ts, customer/routes.ts).",
+   "at": "2026-11-12T08:18:53.745846Z"
+  },
+  "d516a06bfa": {
+   "verdict": "spurious",
+   "reason": "src/app/main-nav/main-nav.component.html:26 — The login page does not render main-nav. Its sole navigation after successful sign-in is /dashboard; Add Product requires a later click on a different screen.",
+   "at": "2026-11-12T08:18:53.745847Z"
+  },
+  "d7011569c3": {
+   "verdict": "real",
+   "reason": "src/app/core/navbar/navbar.component.html:17 — app.component.html renders cm-navbar on all routes, or customer.component.html remains around the child outlet; the cited absolute navbar/relative tab link reaches this destination (routes.ts, customer/routes.ts).",
+   "at": "2026-11-12T08:18:53.745848Z"
+  },
+  "d9a83f7b09": {
+   "verdict": "spurious",
+   "reason": "src/app/owners/owner-edit/owner-edit.component.ts:70 — OwnerEdit save/Back only opens /owners/:id; Add New Pet is an owner-detail button, so reaching the add screen takes another trigger after leaving edit.",
+   "at": "2026-11-12T08:18:53.745850Z"
+  },
+  "dfac8dc6bf": {
+   "verdict": "real",
+   "reason": "src/app/core/components/nav.component.ts:13 — app.component.html:4 renders app-nav above every routed view including router.ts wildcard NotFound; nav.component.ts:13 links /villains.",
+   "at": "2026-11-12T08:18:53.745851Z"
+  },
+  "e1f8e8da0c": {
+   "verdict": "spurious",
+   "reason": "src/app/app.component.html:35; src/app/app.component.html:47 — The dropdown toggles only log and open menus. Their child links point to declared routes; no trigger on PetList targets an unmatched URL/PageNotFound (**).",
+   "at": "2026-11-12T08:18:53.745852Z"
+  },
+  "e30aa8b4fc": {
+   "verdict": "real",
+   "reason": "src/app/header/header.component.html:10 — app.component.html:1 renders app-header above the router outlet on this source; the cited header button directly targets the declared destination in app.module.ts.",
+   "at": "2026-11-12T08:18:53.745853Z"
+  },
+  "e7c9a1e17c": {
+   "verdict": "spurious",
+   "reason": "projects.module.ts:48 redirects bare :projectId to translations before any user can stay there. Locale cards at project-locales.component.html:17 are on /translations, not the bare source.",
+   "at": "2026-11-12T08:18:53.745854Z"
+  },
+  "e8e33cf8c9": {
+   "verdict": "spurious",
+   "reason": "src/app/customers/customers-card/customers-card.component.html:8 — Customer cards are not rendered by login.component.html or the global navbar. Login redirects to the remembered route or /customers, with no source-settled detail target.",
+   "at": "2026-11-12T08:18:53.745855Z"
+  },
+  "e9f0792924": {
+   "verdict": "spurious",
+   "reason": "src/app/projects/components/project-container/project-container.component.html:50 — projects.module.ts:48 redirects bare :projectId to translations; the labels link is available on the resulting child screen, not while remaining at the bare redirect URL.",
+   "at": "2026-11-12T08:18:53.745856Z"
+  },
+  "ee9e696cb7": {
+   "verdict": "spurious",
+   "reason": "src/app/visits/visit-edit/visit-edit.component.ts:98 — VisitEdit Back/save lands on /owners/:id, without /edit; Edit Owner is a subsequent action on the owner detail screen.",
+   "at": "2026-11-12T08:18:53.745857Z"
+  },
+  "f0e041e1f0": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/components/app-bar/app-bar.component.html:21 — app-bar is conditional on authentication; forgot-password has NoAuthGuard (auth.module.ts:48-50), so its Account Settings trigger is not rendered while staying there.",
+   "at": "2026-11-12T08:18:53.745858Z"
+  },
+  "f20f8800b4": {
+   "verdict": "real",
+   "reason": "src/app/app.component.html:59 — The cited navbar anchor is in app.component.html above the feature outlet and is present on this source route; its absolute routerLink reaches the declared destination.",
+   "at": "2026-11-12T08:18:53.745859Z"
+  },
+  "f55290466d": {
+   "verdict": "real",
+   "reason": "src/app/shared/components/app-bar/app-bar.component.html:2 — Authenticated app-bar is above the outlet (app.component.html:3); its brand link / is redirected by app.module.ts:43-45 to /projects. Also the bar directly links /projects.",
+   "at": "2026-11-12T08:18:53.745860Z"
+  },
+  "f8cd91806a": {
+   "verdict": "real",
+   "reason": "src/app/projects/components/project-container/project-container.component.html:57 — ProjectContainer persists above its child outlet; its routerLink=\"team\" resolves against :projectId while Labels is displayed.",
+   "at": "2026-11-12T08:18:53.745861Z"
+  },
+  "fa42fc9ffa": {
+   "verdict": "real",
+   "reason": "src/app/app.component.html:40 — The cited navbar anchor is in app.component.html above the feature outlet and is present on this source route; its absolute routerLink reaches the declared destination.",
+   "at": "2026-11-12T08:18:53.745862Z"
+  },
+  "fa47ef3f26": {
+   "verdict": "spurious",
+   "reason": "src/app/projects/components/project-settings/project-settings.component.html:46 — Settings Cancel goes to bare project id then its default translations list. Locale detail requires a subsequent click on a locale card; no direct settings trigger supplies localeCode.",
+   "at": "2026-11-12T08:18:53.745862Z"
+  },
+  "fef9440f1c": {
+   "verdict": "spurious",
+   "reason": "src/app/visits/visit-add/visit-add.component.ts:102 — VisitAdd Back/save goes to /owners/:id only; reaching /owners/:id/edit requires a separate Edit Owner click after leaving this screen.",
+   "at": "2026-11-12T08:18:53.745863Z"
+  }
+ }
+}

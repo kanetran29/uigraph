@@ -1,0 +1,126 @@
+Deviations from PREREGISTRATION.txt (head-to-head), recorded 5 Nov 2026 after the results were read
+
+1. Their tool's run (run-theirs.sh) finished before the preregistration was committed (5bd2de2); its
+   output on the corpus was not read until after that commit.
+2. Routes identified by declaration site. Their tool records a route path declared through a constant as
+   the expression's text (all of ghostfolio, 23 of bitwarden's paths), so the preregistered path match
+   would have dropped their pairs for their names alone. route-decls.mts maps each of their routes to ours
+   by the file and start line of the route object; where that fails (most of k8sdash, whose lines differ
+   by the tool's convention) their path text is kept. The strata by path (results/strata-by-path.json) are
+   kept. The mapping can only help their tool.
+3. One reading supplied by the author (results/corrections.json): a reader returned a mifos pair under a
+   mistyped start screen; its evidence concerned the target, which no code navigates to.
+4. Group "corpus without mifos" added to the pooled figures after reading, because mifos's pair count
+   (161k of 163k for this extractor) decides the pooled precision.
+5. The real pairs only their tool finds were not classified by cause.
+
+Second pass, after an Opus red-team of the first (5 Nov 2026, late)
+6. The first pass paired every start route of a workflow with its terminal, but their enumerator
+   (task-enumerator.ts:362) sets the terminal of a workflow that does not navigate, or whose target is
+   unresolved, to its own active start route; those pairs were invented by the conversion. Only workflows
+   with a resolved WIDGET_NAVIGATES_ROUTE or COMPONENT_NAVIGATES_ROUTE step and no unresolvedTargets now
+   claim a transition. The first-pass figures (results/) are withdrawn; results-v2/ holds the second pass.
+7. Declaration mapping widened: a declaration mounted at several paths maps to the mount whose path their
+   tool records, else to the mounts ending in it (their tool does not prefix lazily loaded routes), else
+   to every mount. This widens their pairs on mifos (17617 instead of 3796).
+8. An only-ours stratum over 1000 pairs (ghostfolio, mifos) is read in two parts, pairs only the shell
+   reaches and the rest, 12 each. Pairs already read in the first pass keep their readings; 108 new pairs
+   were read under the same rules.
+9. Instead of per-stratum Wilson intervals alone, the scorer reports bounds on each tool's precision and
+   relative recall obtained by setting every stratum's rate to its Wilson ends; these are conservative
+   bounds, not a confidence interval.
+10. Not done as preregistered: the graph without attribution as a reference point; V2 is checked against
+   this extractor's screens, not the independent route parser; V1 is the workflow count, and start and
+   terminal routes were compared on six subjects (petclinic's reference is written with concrete URLs).
+
+Third pass (5 Nov 2026, late), after the red-team's re-check
+11. Pairing every mount of a start route with every mount of a terminal route invented moves across
+    mounts (a lazily loaded module mounted under /clients and under /loans). Both ends mounted in several
+    places now pair only mounts sharing their first segment; only mifos changes. No pair was read anew:
+    the second pass's mifos samples are restricted to the pairs that remain (results-v3/), the new
+    shared and only-theirs strata being subsets of the old, and the shared pairs that lost their twin
+    form an only-ours part estimated from the old shared sample's pairs that moved. The samples behind
+    the mifos figures are therefore small (7, 4 and 5 pairs for those three strata).
+
+Fourth pass (post hoc, 24 Nov 2026), on the final extractor's graphs
+The third pass (results-v3/, extractor a9d29df) stays the primary result; nothing in it changes. The fourth
+pass was designed after the third pass's results and the final graphs were seen, and is reported beside it.
+12. What changed. Our pairs come from the final graphs (extractor 5341509: the corpus re-measure's uigraph.db,
+    rima/graphs-repaired). Their pairs are the third pass's: the same output of their tool, the declaration
+    mapping of results-v3/route-decls.json and the mount rule (pairs.mjs). v4.mjs forms the new strata as
+    pairs.mjs does, an only-ours stratum over 1000 pairs read in two parts by the shell:
+     posts-users-ui-ng         both 39, theirs only 0, ours only 0
+     heroes-angular            both 6, theirs only 0, ours only 0
+     airbus-inventory          both 20, theirs only 3, ours only 0
+     spring-petclinic-angular  both 163, theirs only 6, ours only 0
+     ever-traduora             both 111, theirs only 2, ours only 0
+     angular-jumpstart         both 30, theirs only 0, ours only 10
+     event-booking-mean        both 16, theirs only 4, ours only 1
+     realworld                 both 63, theirs only 3, ours only 0
+     alfresco                  both 2, theirs only 21, ours only 79
+     ghostfolio                both 3, theirs only 7, ours only 2244 (shell 1729, other 515)
+     k8sdash                   both 3, theirs only 2, ours only 400
+     bitwarden                 both 1, theirs only 112, ours only 621
+     mifos                     both 6747, theirs only 4348, ours only 23453 (shell 0, other 23453)
+13. Post-stratification. Each new stratum is split by where its pairs stood in the third pass, as v3.mjs did:
+    a third-pass part (both, theirs, ours, oursShell, oursOther, oursMoved) one of whose sampled pairs is in the
+    stratum forms the part "<stratum>/<part>", which keeps those readings; every other pair, new to the pool or
+    from a part none of whose sampled pairs is there, forms "<stratum>/fresh". Each part, not each stratum, is
+    topped up to 12 readings (all of it when smaller), counting the readings it carries, by a draw with the
+    preregistered seed over the sorted list of its pairs not carried over. Read per stratum, as first asked,
+    strata whose carried sample already held 12 would have drawn nothing, and the pairs only the final
+    extractor finds would have gone unread; these are the fresh parts:
+      ever-traduora theirs/fresh 1
+      alfresco ours/fresh 52
+      ghostfolio oursShell/fresh 953
+      ghostfolio oursOther/fresh 280
+      k8sdash ours/fresh 76
+      bitwarden ours/fresh 62
+      mifos both/fresh 4
+      mifos oursOther/fresh 572
+    Drawn pairs read in an earlier pass would keep that reading; none was drawn. The third pass's pool was
+    rebuilt from the a9d29df graphs in results-v4/graphs-a9d29df (alfresco, ghostfolio, k8sdash and bitwarden
+    mapped again at a9d29df), and v4.mjs checks it against results-v3/strata.json and every label of
+    results-v3/reading.json; it matched.
+14. Carried over: 235 of the third pass's 263 sampled readings, each into the part its pair falls in. The
+    sampled pairs no longer in the pool: spring-petclinic-angular 2, ever-traduora 1, k8sdash 1, mifos 24.
+    The author's correction (results/corrections.json) names 0 pair(s) of the third pass's sample and 0 of
+    this one.
+15. Newly read, per application and part, 122 pairs (results-v4/reading-todo.json, parts.txt):
+     ever-traduora             theirs/fresh           1
+     alfresco                  ours/fresh             12
+     ghostfolio                oursOther/fresh        12
+     ghostfolio                oursShell/fresh        12
+     k8sdash                   ours/fresh             12
+     k8sdash                   ours/ours              1
+     bitwarden                 ours/fresh             12
+     mifos                     oursOther/oursShell    10
+     mifos                     oursOther/fresh        12
+     mifos                     oursOther/oursOther    9
+     mifos                     theirs/both            11
+     mifos                     theirs/theirs          8
+     mifos                     both/both              6
+     mifos                     both/fresh             4
+16. Reading. One reader read the list blind; every pair not read real and every sixth real one (75 pairs) were read
+    again in a separate pass, both verdicts kept (results-v4/raw-new.json). Reader and re-reader were the same
+    model (Claude Opus 5.5), not a stronger one as preregistered. The re-read changed 3 verdicts, all spurious
+    to real through mifos's global keyboard shortcuts (web-app.component.ts:352-388, keyboards-shortcut-config.ts), which the first reading missed:
+      mifos /centers/:centerId/savings-accounts/:savingAccountId/dashboard -> /centers/create
+      mifos /clients/:clientId/loans-accounts/:loanId/notes -> /clients/create
+      mifos /clients/:clientId/savings-accounts/:savingAccountId/datatables/:datatableName -> /clients/create
+    Final verdicts of the new pairs: 59 real, 63 spurious, 0 unclear. Rulings applied: a link under a modal dialog's backdrop is
+    not operable, the header assistant opened by its hotkey is (as the third pass's gate ruled on ghostfolio);
+    a navigation in an error handler or HTTP interceptor counts when a control on the screen issues the request
+    and nothing on the way handles its error (k8sdash's list pages, ghostfolio's 401 to /webauthn), not for an
+    automatic poll, a request made on entry, or a promise rejection, which zone.js hands to k8sdash's handler
+    wrapped, not as an HttpErrorResponse; a round trip through the identity provider back to the screen counts
+    (bitwarden /sso).
+17. score.mjs: the shared and only-theirs strata may now be given as parts (bothParts, theirsParts, as oursParts
+    already could), --prefix names the macros, and the mifos shell macros are written only when mifos has a
+    shell part (it has 0 shell-only pairs now). Tests in score.test.mjs, written failing first. The third
+    pass's output is byte-identical (generated-h2h.tex and results-v3/score.json regenerated and compared).
+    Macros HHFinal* in thesis/generated-h2h-final.tex, written by regen/h2h-final.sh from the committed
+    results-v4 files; generated-h2h.tex is unchanged.
+18. Site check (check-sites.mjs on results-v4/score.json, results-v4/check-sites.txt): 247 sites of real pairs
+    checked, 19 without a navigation token, 0 of them among the new readings; the failing pairs are carried over,
+    the same list the third pass's check gives (its HHSitesNoToken).

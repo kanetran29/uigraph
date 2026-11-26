@@ -1,0 +1,367 @@
+{
+ "note": "Every construct that earns must in the attributed graphs of the final measurement, read against the application's source by the assistant the declaration at the front of the thesis describes: the template or method around it for a condition, the route configuration for the address the construct resolves to and for every guard, resolver and canDeactivate that runs on the navigation. graph-census.mjs refuses to report a must construct that is not listed here. A construct that earns must only in the graphs mapped without attribution, where attribution holds it at may, is listed with the verdict must-unattributed; none does at the commit of record. A construct that earns must in both graphs but reaches further addresses only without attribution lists them in unattributedTargets; none does at the commit of record.",
+ "sites": [
+  {
+   "app": "realworld",
+   "site": "src/app/core/layout/footer.component.html:3",
+   "targets": [
+    "/"
+   ],
+   "verdict": "must",
+   "reading": "Logo link routerLink=\"/\" in the footer, which app.component.html renders unconditionally beside the outlet on every screen; '/' declares no guard or resolver and no screen it is drawn from declares canDeactivate. Drawn from every screen but '/', where it is a self-loop."
+  },
+  {
+   "app": "realworld",
+   "site": "src/app/core/layout/header.component.html:3",
+   "targets": [
+    "/"
+   ],
+   "verdict": "must",
+   "reading": "Logo link routerLink=\"/\" at the top of the header, before the @if (authState$ | async) block, so outside every template condition; same reasoning as the footer logo."
+  },
+  {
+   "app": "realworld",
+   "site": "src/app/features/article/pages/home/home.component.html:35",
+   "targets": [
+    "/"
+   ],
+   "verdict": "must",
+   "reading": "Global Feed link to '/' outside the template conditions of the home template; drawn from /tag/:tag, which renders the home component, and a self-loop at '/'."
+  },
+  {
+   "app": "k8sdash",
+   "site": "src/chrome/component.ts:82",
+   "targets": [
+    "/create"
+   ],
+   "verdict": "must",
+   "reading": "goToCreateState() calls this.router_.navigate(['create'], {queryParamsHandling: 'preserve'}) as its only statement; with no relativeTo the command resolves against the root, so '/create'. It is bound bare as (click)=\"goToCreateState()\" on a toolbar button outside every template condition. Entering /create runs no guard (its route declares canDeactivate only, which runs on leaving it)."
+  },
+  {
+   "app": "k8sdash",
+   "site": "src/chrome/template.html:30",
+   "targets": [
+    "/workloads"
+   ],
+   "verdict": "must",
+   "reading": "Toolbar logo [routerLink]=\"getWorkloadsStateName()\", a method that returns the constant '/workloads'; the toolbar sits outside the *ngIf banner. The chrome component is the route component of the '' route whose children are every screen drawn; that level carries AuthGuard, which a navigation between two of its children does not run again. /search (SearchGuard) and /create (CanDeactivateGuard) declare canDeactivate and are held at may as sources, as the graph records."
+  },
+  {
+   "app": "bitwarden",
+   "site": "src/app/secrets-manager/secrets-manager-landing/request-sm-access.component.html:32",
+   "targets": [
+    "/sm-landing"
+   ],
+   "verdict": "may",
+   "reading": "Cancel button [routerLink]=\"'/sm-landing'\" (type=button) outside every template condition. Source and target are children of the same '' route with UserLayoutComponent, whose deepLinkGuard and authGuard a navigation between its children does not run again; neither child declares a guard or resolver. Since 7c534ba the extractor holds it at may, which is the model's reading: the bootstrapped root AppComponent renders its <router-outlet> only under *ngIf=\"!loading; else loadingState\" (app.component.html:203), so what that outlet renders, this screen included, is absent while the condition fails, as for a layout whose outlet is under a condition."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/accounting/accounting-rules/create-rule/create-rule.component.html:146",
+   "targets": [
+    "/accounting"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/accounting/create-journal-entry/create-journal-entry.component.html:212",
+   "targets": [
+    "/accounting"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/accounting/frequent-postings/frequent-postings.component.html:226",
+   "targets": [
+    "/accounting"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/accounting/periodic-accruals/periodic-accruals.component.html:37",
+   "targets": [
+    "/accounting"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/centers/create-center/create-center.component.html:163",
+   "targets": [
+    "/centers"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/groups/create-group/create-group.component.html:169",
+   "targets": [
+    "/groups"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/organization/bulk-loan-reassignmnet/bulk-loan-reassignmnet.component.html:163",
+   "targets": [
+    "/organization"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/organization/exchange-rates/view-exchange-rate/view-exchange-rate.component.html:55",
+   "targets": [
+    "/organization"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/organization/password-preferences/password-preferences.component.html:35",
+   "targets": [
+    "/organization"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/organization/working-days/working-days.component.html:45",
+   "targets": [
+    "/organization"
+   ],
+   "verdict": "must",
+   "reading": "Cancel or Back button [routerLink] with '../' or '../../' outside every template condition. Angular resolves it against the segments the component's route consumed, so '../' drops one segment and '../../' two, which lands on the address recorded; the target screen declares no guard or resolver, and source and target sit in the same lazily loaded module under the same withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/system.component.html:294",
+   "targets": [
+    "/system/system-information"
+   ],
+   "verdict": "must",
+   "reading": "A [routerLink] on a mat-list-item of the system menu, or on the div inside it, relative to /system; the menu items sit outside every @if (only the expand arrows are conditional). The target child of the system routes declares no guard or resolver, and source and target share the withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/system.component.html:296",
+   "targets": [
+    "/system/system-information"
+   ],
+   "verdict": "must",
+   "reading": "A [routerLink] on a mat-list-item of the system menu, or on the div inside it, relative to /system; the menu items sit outside every @if (only the expand arrows are conditional). The target child of the system routes declares no guard or resolver, and source and target share the withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/system.component.html:538",
+   "targets": [
+    "/system/external-services"
+   ],
+   "verdict": "must",
+   "reading": "A [routerLink] on a mat-list-item of the system menu, or on the div inside it, relative to /system; the menu items sit outside every @if (only the expand arrows are conditional). The target child of the system routes declares no guard or resolver, and source and target share the withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/system.component.html:540",
+   "targets": [
+    "/system/external-services"
+   ],
+   "verdict": "must",
+   "reading": "A [routerLink] on a mat-list-item of the system menu, or on the div inside it, relative to /system; the menu items sit outside every @if (only the expand arrows are conditional). The target child of the system routes declares no guard or resolver, and source and target share the withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/system.component.html:572",
+   "targets": [
+    "/system/manage-dashboards"
+   ],
+   "verdict": "must",
+   "reading": "A [routerLink] on a mat-list-item of the system menu, or on the div inside it, relative to /system; the menu items sit outside every @if (only the expand arrows are conditional). The target child of the system routes declares no guard or resolver, and source and target share the withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/system.component.html:574",
+   "targets": [
+    "/system/manage-dashboards"
+   ],
+   "verdict": "must",
+   "reading": "A [routerLink] on a mat-list-item of the system menu, or on the div inside it, relative to /system; the menu items sit outside every @if (only the expand arrows are conditional). The target child of the system routes declares no guard or resolver, and source and target share the withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/system.component.html:606",
+   "targets": [
+    "/system/about-us"
+   ],
+   "verdict": "must",
+   "reading": "A [routerLink] on a mat-list-item of the system menu, or on the div inside it, relative to /system; the menu items sit outside every @if (only the expand arrows are conditional). The target child of the system routes declares no guard or resolver, and source and target share the withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/system.component.html:608",
+   "targets": [
+    "/system/about-us"
+   ],
+   "verdict": "must",
+   "reading": "A [routerLink] on a mat-list-item of the system menu, or on the div inside it, relative to /system; the menu items sit outside every @if (only the expand arrows are conditional). The target child of the system routes declares no guard or resolver, and source and target share the withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/tasks/checker-inbox-and-tasks/checker-inbox-and-tasks.component.html:77",
+   "targets": [
+    "/checker-inbox-and-tasks/requests"
+   ],
+   "verdict": "must",
+   "reading": "mat-tab-link [routerLink]=\"['./requests']\" in the eager mat-tab-nav-bar, the one tab link without a *mifosxHasPermission directive. From /checker-inbox-and-tasks, which renders the tab component with an empty outlet; 'requests' declares no guard or resolver and the parent level is shared."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/savings/savings-account-view/transactions-tab/export-transactions/export-transactions.component.html:49",
+   "targets": [
+    "/centers/:centerId/savings-accounts/:savingAccountId/transactions",
+    "/clients/:clientId/savings-accounts/:savingAccountId/transactions",
+    "/groups/:groupId/savings-accounts/:savingAccountId/transactions"
+   ],
+   "verdict": "must",
+   "reading": "Cancel button [routerLink]=\"['../']\" (type=button, so the form does not submit) in the export form, outside every template condition; ExportTransactionsComponent is the route component of 'export' under the componentless 'transactions' child of ':savingAccountId', whose outlet in the savings account view is unconditional, so '../' drops 'export' and lands on the transactions tab (the '' child, TransactionsTabComponent) under each of the three mounts of the savings module. The target declares no guard or resolver; the resolvers of ':savingAccountId' and of the ':clientId', ':groupId' or ':centerId' level above it are shared and not re-run since no parameter changes, and no route declares canDeactivate."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/organization/tellers/cashiers/edit-cashier/edit-cashier.component.html:160",
+   "targets": [
+    "/organization/tellers/:id/cashiers/:id"
+   ],
+   "verdict": "may",
+   "reading": "Cancel button [routerLink]=\"['../']\" (type=button) in mat-card-actions of the form, outside every template condition (only the Submit button carries *mifosxHasPermission); EditCashierComponent is the route component of 'edit' under the cashier ':id', so '../' lands on that level's '' child, ViewCashierComponent, which declares no guard or resolver, while CashierResolver on the shared cashier ':id' and TellerResolver on the teller ':id' are not re-run since no parameter changes, and no route declares canDeactivate. The earlier 'create' sibling answers the target only for the cashier id 'create', which the CashierResolver on the source's chain requests from Fineract and cannot load (a non-numeric id), failing that navigation, so the source is never displayed with it. The extractor now holds it at may (G25): the cashier id the target keeps from the source can be the literal create, whose route is declared before :id, so for that value ../ reaches the create screen instead."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/organization/tellers/cashiers/settle-cash/settle-cash.component.html:96",
+   "targets": [
+    "/organization/tellers/:id/cashiers/:id"
+   ],
+   "verdict": "may",
+   "reading": "Cancel button [routerLink]=\"['../']\" (type=button) in mat-card-actions of the form, outside every template condition (only the Submit button carries *mifosxHasPermission); SettleCashComponent is the route component of 'settle' under the cashier ':id', so '../' lands on that level's '' child, ViewCashierComponent, which declares no guard or resolver, while CashierResolver on the shared cashier ':id' and TellerResolver on the teller ':id' are not re-run since no parameter changes, and no route declares canDeactivate. The earlier 'create' sibling answers the target only for the cashier id 'create', which the CashierResolver on the source's chain requests from Fineract and cannot load (a non-numeric id), failing that navigation, so the source is never displayed with it. The extractor now holds it at may (G25): the cashier id the target keeps from the source can be the literal create, whose route is declared before :id, so for that value ../ reaches the create screen instead."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/organization/tellers/cashiers/allocate-cash/allocate-cash.component.html:96",
+   "targets": [
+    "/organization/tellers/:id/cashiers/:id"
+   ],
+   "verdict": "may",
+   "reading": "Cancel button [routerLink]=\"['../']\" (type=button) in mat-card-actions of the form, outside every template condition (only the Submit button carries *mifosxHasPermission); AllocateCashComponent is the route component of 'allocate' under the cashier ':id', so '../' lands on that level's '' child, ViewCashierComponent, which declares no guard or resolver, while CashierResolver on the shared cashier ':id' and TellerResolver on the teller ':id' are not re-run since no parameter changes, and no route declares canDeactivate. The earlier 'create' sibling answers the target only for the cashier id 'create', which the CashierResolver on the source's chain requests from Fineract and cannot load (a non-numeric id), failing that navigation, so the source is never displayed with it. The extractor now holds it at may (G25): the cashier id the target keeps from the source can be the literal create, whose route is declared before :id, so for that value ../ reaches the create screen instead."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/roles-and-permissions/roles-and-permissions.component.html:9",
+   "targets": [
+    "/system/roles-and-permissions/add"
+   ],
+   "verdict": "must",
+   "reading": "The container div of the Add Role button carries [routerLink]=\"['add']\" at the template root, outside every condition; the button inside binds nothing and sits in no form. RolesAndPermissionsComponent renders at the '' child of roles-and-permissions, so 'add' resolves to /system/roles-and-permissions/add, answered by the 'add' route declared before ':id' (the '' route has no children and cannot take the segment), which declares no guard or resolver; source and target share the componentless roles-and-permissions and system levels and the withShell level, and ':id' (runGuardsAndResolvers 'always') is not on the path."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/system/manage-surveys/manage-surveys.component.html:10",
+   "targets": [
+    "/system/surveys/create"
+   ],
+   "verdict": "must",
+   "reading": "Create Surveys button [routerLink]=\"['create']\" in the first div at the template root, outside every condition and outside any form. ManageSurveysComponent renders at the '' child of surveys, so the link resolves to /system/surveys/create, answered by the 'create' route declared before ':id', which declares no guard or resolver; source and target share the componentless surveys and system levels and the withShell level, whose AuthenticationGuard does not run again."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/clients/clients-view/clients-view.component.html:420",
+   "targets": [
+    "/clients/:clientId/personal-data"
+   ],
+   "verdict": "must",
+   "reading": "Personal Data mat-tab-link [routerLink]=\"['./personal-data']\" in the eager mat-tab-nav-bar of the client view, with no structural directive (later tabs carry *mifosxHasPermission or sit in @if/@for). ClientsViewComponent is the route component of the first ':clientId' and renders its outlet unconditionally, so on every tab screen under it the link resolves against /clients/:clientId; 'personal-data' declares no guard or resolver, the three resolvers of the shared ':clientId' are not re-run since clientId does not change, and no route declares canDeactivate. A self-loop at personal-data."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/deposits/fixed-deposits/fixed-deposit-account-view/fixed-deposit-account-view.component.html:120",
+   "targets": [
+    "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/general"
+   ],
+   "verdict": "must",
+   "reading": "General mat-tab-link [routerLink]=\"['./general']\" in the eager mat-tab-nav-bar of the fixed deposit account view, outside the @if and @for blocks that hold the Transactions, Standing Instructions and datatable tabs. FixedDepositAccountViewComponent is the route component of the '' child of ':fixedDepositAccountId' and renders its outlet unconditionally, so on each tab screen under it the link lands on that level's 'general' child, which declares no guard or resolver; the resolvers of the shared '' and ':fixedDepositAccountId' levels and ClientViewResolver above them are not re-run since no parameter changes, and no route declares canDeactivate. A self-loop at general."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/deposits/fixed-deposits/fixed-deposit-account-view/fixed-deposit-account-view.component.html:129",
+   "targets": [
+    "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/interest-rate-chart"
+   ],
+   "verdict": "must",
+   "reading": "Interest Rate Chart mat-tab-link [routerLink]=\"['./interest-rate-chart']\" in the eager mat-tab-nav-bar of the fixed deposit account view, outside the @if and @for blocks that hold the Transactions, Standing Instructions and datatable tabs. FixedDepositAccountViewComponent is the route component of the '' child of ':fixedDepositAccountId' and renders its outlet unconditionally, so on each tab screen under it the link lands on that level's 'interest-rate-chart' child, which declares no guard or resolver; the resolvers of the shared '' and ':fixedDepositAccountId' levels and ClientViewResolver above them are not re-run since no parameter changes, and no route declares canDeactivate. A self-loop at interest-rate-chart."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/deposits/fixed-deposits/fixed-deposit-account-view/fixed-deposit-account-view.component.html:151",
+   "targets": [
+    "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/charges"
+   ],
+   "verdict": "must",
+   "reading": "Charges mat-tab-link [routerLink]=\"['./charges']\" in the eager mat-tab-nav-bar of the fixed deposit account view, outside the @if and @for blocks that hold the Transactions, Standing Instructions and datatable tabs. FixedDepositAccountViewComponent is the route component of the '' child of ':fixedDepositAccountId' and renders its outlet unconditionally, so on each tab screen under it the link lands on that level's 'charges' child, which declares no guard or resolver; the resolvers of the shared '' and ':fixedDepositAccountId' levels and ClientViewResolver above them are not re-run since no parameter changes, and no route declares canDeactivate. A self-loop at charges."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/deposits/recurring-deposits/recurring-deposits-account-view/recurring-deposits-account-view.component.html:128",
+   "targets": [
+    "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/general"
+   ],
+   "verdict": "must",
+   "reading": "General mat-tab-link [routerLink]=\"['./general']\" in the eager mat-tab-nav-bar of the recurring deposit account view, outside the @if and @for blocks that hold the Transactions, Standing Instructions and datatable tabs. RecurringDepositsAccountViewComponent is the route component of the '' child of ':recurringDepositAccountId' and renders its outlet unconditionally, so on each tab screen under it the link lands on that level's 'general' child, which declares no guard or resolver; the resolvers of the shared '' level and ClientViewResolver above it are not re-run since no parameter changes, and no route declares canDeactivate. A self-loop at general."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/deposits/recurring-deposits/recurring-deposits-account-view/recurring-deposits-account-view.component.html:137",
+   "targets": [
+    "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/interest-rate-chart"
+   ],
+   "verdict": "must",
+   "reading": "Interest Rate Chart mat-tab-link [routerLink]=\"['./interest-rate-chart']\" in the eager mat-tab-nav-bar of the recurring deposit account view, outside the @if and @for blocks that hold the Transactions, Standing Instructions and datatable tabs. RecurringDepositsAccountViewComponent is the route component of the '' child of ':recurringDepositAccountId' and renders its outlet unconditionally, so on each tab screen under it the link lands on that level's 'interest-rate-chart' child, which declares no guard or resolver; the resolvers of the shared '' level and ClientViewResolver above it are not re-run since no parameter changes, and no route declares canDeactivate. A self-loop at interest-rate-chart."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/deposits/recurring-deposits/recurring-deposits-account-view/recurring-deposits-account-view.component.html:157",
+   "targets": [
+    "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/charges"
+   ],
+   "verdict": "must",
+   "reading": "Charges mat-tab-link [routerLink]=\"['./charges']\" in the eager mat-tab-nav-bar of the recurring deposit account view, outside the @if and @for blocks that hold the Transactions, Standing Instructions and datatable tabs. RecurringDepositsAccountViewComponent is the route component of the '' child of ':recurringDepositAccountId' and renders its outlet unconditionally, so on each tab screen under it the link lands on that level's 'charges' child, which declares no guard or resolver; the resolvers of the shared '' level and ClientViewResolver above it are not re-run since no parameter changes, and no route declares canDeactivate. A self-loop at charges."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/groups/groups-view/groups-view.component.html:329",
+   "targets": [
+    "/groups/:groupId/committee"
+   ],
+   "verdict": "must",
+   "reading": "Committee mat-tab-link [routerLink]=\"['./committee']\" in the eager mat-tab-nav-bar of the group view, with no structural directive (Notes carries *mifosxHasPermission, the datatable tabs sit in @for). GroupsViewComponent is the route component of the '' child of ':groupId' and renders its outlet unconditionally, so the link lands on that level's 'committee' child (CommitteeTabComponent, no guard or resolver), which Angular meets before the later componentless 'committee' whose '' child redirects; the resolvers of the shared '' and ':groupId' levels are not re-run since groupId does not change. A self-loop at committee."
+  },
+  {
+   "app": "mifos",
+   "site": "src/app/core/shell/sidenav/sidenav.component.html:17",
+   "targets": [
+    "/home"
+   ],
+   "verdict": "must",
+   "reading": "App-brand div [routerLink]=\"['/home']\" in SidenavComponent, outside every template condition (the [ngClass] bindings are no condition). ShellComponent places <mifosx-sidenav> inside <mat-sidenav> with no condition (shell.component.html), and since the wrapper fix ShellComponent is read as the layout Route.withShell names (core/route/route.service.ts:27) for the routes it wraps. The sources are /dashboard and /reporting-dashboard, siblings of /home in the same Route.withShell table (home/home-routing.module.ts:26-52); /home declares no guard or resolver, and the wrapper's AuthenticationGuard is on the shared level, which a navigation between its children does not run again."
+  }
+ ]
+}

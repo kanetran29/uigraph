@@ -1,0 +1,2673 @@
+{
+  "appDir": "/Users/kanetran29/personal/uigraph-work/heldout-repaired/peertube/client",
+  "db": "/Users/kanetran29/personal/uigraph-work/heldout-repaired/peertube/client/uigraph.db",
+  "filesParsed": 829,
+  "declaredRoutesTotal": 240,
+  "byKind": {
+    "PREFIX": 32,
+    "REDIRECT": 70,
+    "SCREEN": 134,
+    "WILDCARD": 2,
+    "MATCHER": 2
+  },
+  "uniqueScreenPaths": 128,
+  "guardedScreenPaths": 32,
+  "blindSpots": [
+    {
+      "reason": "matcher route: path not statically knowable",
+      "spec": "matcher: (url): UrlMatchResult => {\n      if (url.length < 1",
+      "at": "src/app/app.routes.ts:179",
+      "prefix": "/"
+    },
+    {
+      "reason": "matcher route: path not statically knowable",
+      "spec": "matcher: (url): UrlMatchResult => {\n      const regex = new ",
+      "at": "src/app/app.routes.ts:215",
+      "prefix": "/"
+    }
+  ],
+  "excluded": {
+    "storybookFiles": 0
+  },
+  "comparison": {
+    "declaredScreens": 128,
+    "graphNodes": 126,
+    "matched": 124,
+    "coverage": 0.9688,
+    "missing": [
+      {
+        "path": "/home",
+        "at": "src/app/+home/routes.ts:13",
+        "guards": []
+      },
+      {
+        "path": "/videos/overview",
+        "at": "src/app/+video-list/routes.ts:24",
+        "guards": []
+      },
+      {
+        "path": "/videos/browse",
+        "at": "src/app/+video-list/routes.ts:64",
+        "guards": []
+      },
+      {
+        "path": "/videos/subscriptions",
+        "at": "src/app/+video-list/routes.ts:76",
+        "guards": [
+          "[ LoginGuard ]"
+        ]
+      }
+    ],
+    "extraNodes": [
+      {
+        "route": "/my-account/p/*",
+        "id": "n_my-account_p_wildcard",
+        "kind": "screen"
+      },
+      {
+        "route": "/p/*",
+        "id": "n_p_wildcard",
+        "kind": "screen"
+      }
+    ]
+  },
+  "routes": [
+    {
+      "path": "/admin",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 11,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/admin",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/routes.ts",
+      "line": 82,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "overview"
+    },
+    {
+      "path": "/admin",
+      "kind": "SCREEN",
+      "guards": [
+        "[ (_route: Route, segments: UrlSegment[]) => { return isModerationRoute(segments"
+      ],
+      "file": "src/app/+admin/routes.ts",
+      "line": 88,
+      "component": "AdminModerationComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 18,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 21,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "abuses/list"
+    },
+    {
+      "path": "/admin/moderation/video-abuses",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 26,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "abuses/list"
+    },
+    {
+      "path": "/admin/moderation/video-abuses/list",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 31,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "abuses/list"
+    },
+    {
+      "path": "/admin/moderation/abuses/list",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 36,
+      "component": "AbuseListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation/video-blacklist",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 48,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "video-blocks/list"
+    },
+    {
+      "path": "/admin/moderation/video-auto-blacklist",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 53,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "video-blocks/list"
+    },
+    {
+      "path": "/admin/moderation/video-auto-blacklist/list",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 58,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "video-blocks/list"
+    },
+    {
+      "path": "/admin/moderation/video-blocks/list",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 63,
+      "component": "VideoBlockListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation/registrations/list",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 75,
+      "component": "RegistrationListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation/video-comments",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 88,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "video-comments/list"
+    },
+    {
+      "path": "/admin/moderation/video-comments/list",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 93,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/admin/overview/comments/list"
+    },
+    {
+      "path": "/admin/moderation/blocklist/accounts",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 99,
+      "component": "InstanceAccountBlocklistComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation/blocklist/servers",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 110,
+      "component": "InstanceServerBlocklistComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation/blocklist/subscriptions",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 122,
+      "component": "InstanceBlocklistSubscriptionsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation/watched-words/list",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 134,
+      "component": "WatchedWordsListAdminComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation/watched-words/subscriptions",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 146,
+      "component": "WatchedWordsSubscriptionsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/moderation/watched-words/automatic-tag-policies",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/moderation/moderation.routes.ts",
+      "line": 158,
+      "component": "AutomaticTagPoliciesAdminComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin",
+      "kind": "SCREEN",
+      "guards": [
+        "[ (_route: Route, segments: UrlSegment[]) => { return isOverviewRoute(segments) "
+      ],
+      "file": "src/app/+admin/routes.ts",
+      "line": 101,
+      "component": "AdminOverviewComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/comments",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 13,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "basePathRedirect"
+    },
+    {
+      "path": "/admin/videos",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 19,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "basePathRedirect"
+    },
+    {
+      "path": "/admin/users",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 25,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "basePathRedirect"
+    },
+    {
+      "path": "/admin/overview",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 31,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/overview",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 35,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "users"
+    },
+    {
+      "path": "/admin/overview/comments",
+      "kind": "PREFIX",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 41,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/overview/comments",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 48,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "list"
+    },
+    {
+      "path": "/admin/overview/comments/list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 53,
+      "component": "VideoCommentListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/overview/users",
+      "kind": "PREFIX",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 65,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/overview/users",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 72,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "list"
+    },
+    {
+      "path": "/admin/overview/users/list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 77,
+      "component": "UserListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/overview/users/create",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 86,
+      "component": "UserCreateComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/overview/users/update/:id",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 95,
+      "component": "UserUpdateComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/overview/videos",
+      "kind": "PREFIX",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 107,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/overview/videos",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 114,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "list"
+    },
+    {
+      "path": "/admin/overview/videos/list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/overview/overview.routes.ts",
+      "line": 119,
+      "component": "VideoListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/config",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/routes.ts",
+      "line": 114,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "baseSettingsPathRedirect"
+    },
+    {
+      "path": "/admin/follows",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/routes.ts",
+      "line": 120,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "baseSettingsPathRedirect"
+    },
+    {
+      "path": "/admin/system",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/routes.ts",
+      "line": 126,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "baseSettingsPathRedirect"
+    },
+    {
+      "path": "/admin/plugins",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/routes.ts",
+      "line": 132,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "baseSettingsPathRedirect"
+    },
+    {
+      "path": "/admin/settings",
+      "kind": "SCREEN",
+      "guards": [
+        "[ (_route: Route, segments: UrlSegment[]) => { return !isOverviewRoute(segments)"
+      ],
+      "file": "src/app/+admin/routes.ts",
+      "line": 138,
+      "component": "AdminSettingsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/routes.ts",
+      "line": 150,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "config"
+    },
+    {
+      "path": "/admin/settings/config",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 79,
+      "component": "AdminConfigComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/config/edit-custom",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 94,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "information"
+    },
+    {
+      "path": "/admin/settings/config",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 100,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "information"
+    },
+    {
+      "path": "/admin/settings/config/homepage",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 105,
+      "component": "AdminConfigHomepageComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/config/customization",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 118,
+      "component": "AdminConfigCustomizationComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/config/information",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 128,
+      "component": "AdminConfigInformationComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/config/logo",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 142,
+      "component": "AdminConfigLogoComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/config/general",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 155,
+      "component": "AdminConfigGeneralComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/config/vod",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 171,
+      "component": "AdminConfigVODComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/config/live",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 181,
+      "component": "AdminConfigLiveComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/config/advanced",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+admin/config/config.routes.ts",
+      "line": 191,
+      "component": "AdminConfigAdvancedComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/follows",
+      "kind": "PREFIX",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/follows/follows.routes.ts",
+      "line": 9,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/follows",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/follows/follows.routes.ts",
+      "line": 16,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "following-list"
+    },
+    {
+      "path": "/admin/settings/follows/following-list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/follows/follows.routes.ts",
+      "line": 21,
+      "component": "FollowingListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/follows/followers-list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/follows/follows.routes.ts",
+      "line": 30,
+      "component": "FollowersListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/follows/following-add",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/follows/follows.routes.ts",
+      "line": 39,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "following-list"
+    },
+    {
+      "path": "/admin/settings/follows/video-redundancies-list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/follows/follows.routes.ts",
+      "line": 43,
+      "component": "VideoRedundanciesListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/system",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "src/app/+admin/system/system.routes.ts",
+      "line": 11,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/system",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/system/system.routes.ts",
+      "line": 14,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "jobs"
+    },
+    {
+      "path": "/admin/settings/system/jobs",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/system/system.routes.ts",
+      "line": 19,
+      "component": "JobsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/system/logs",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/system/system.routes.ts",
+      "line": 30,
+      "component": "LogsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/system/audit-logs",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/system/system.routes.ts",
+      "line": 41,
+      "component": "AuditLogListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/system/debug",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/system/system.routes.ts",
+      "line": 52,
+      "component": "DebugComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/system/runners",
+      "kind": "PREFIX",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/system/runners/runners.routes.ts",
+      "line": 9,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/system/runners",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/system/runners/runners.routes.ts",
+      "line": 16,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "jobs-list"
+    },
+    {
+      "path": "/admin/settings/system/runners/jobs-list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/system/runners/runners.routes.ts",
+      "line": 22,
+      "component": "RunnerJobListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/system/runners/runners-list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/system/runners/runners.routes.ts",
+      "line": 32,
+      "component": "RunnerListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/system/runners/registration-tokens-list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/system/runners/runners.routes.ts",
+      "line": 42,
+      "component": "RunnerRegistrationTokenListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/plugins",
+      "kind": "PREFIX",
+      "guards": [
+        "[ UserRightGuard ]"
+      ],
+      "file": "src/app/+admin/plugins/plugins.routes.ts",
+      "line": 9,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/plugins",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+admin/plugins/plugins.routes.ts",
+      "line": 16,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "list-installed?pluginType=1"
+    },
+    {
+      "path": "/admin/settings/plugins/list-installed",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/plugins/plugins.routes.ts",
+      "line": 21,
+      "component": "PluginListInstalledComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/plugins/search",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/plugins/plugins.routes.ts",
+      "line": 30,
+      "component": "PluginSearchComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/admin/settings/plugins/show/:npmName",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+admin/plugins/plugins.routes.ts",
+      "line": 39,
+      "component": "PluginShowInstalledComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 19,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/my-account",
+      "kind": "SCREEN",
+      "guards": [
+        "[ LoginGuard ]"
+      ],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 22,
+      "component": "MyAccountComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 39,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "settings"
+    },
+    {
+      "path": "/my-account/settings",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 44,
+      "component": "MyAccountSettingsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account/two-factor-auth",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 54,
+      "component": "MyAccountTwoFactorComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account/video-channels",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 64,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/video-channels"
+    },
+    {
+      "path": "/my-account/video-playlists",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 70,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/video-playlists"
+    },
+    {
+      "path": "/my-account/video-playlists/create",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 75,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/video-playlists/create"
+    },
+    {
+      "path": "/my-account/video-playlists/:videoPlaylistId",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 80,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/video-playlists/:videoPlaylistId"
+    },
+    {
+      "path": "/my-account/video-playlists/update/:videoPlaylistId",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 85,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/video-playlists/update/:videoPlaylistId"
+    },
+    {
+      "path": "/my-account/videos",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 91,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/videos"
+    },
+    {
+      "path": "/my-account/video-imports",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 96,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/video-imports"
+    },
+    {
+      "path": "/my-account/subscriptions",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 101,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/subscriptions"
+    },
+    {
+      "path": "/my-account/ownership",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 106,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/ownership"
+    },
+    {
+      "path": "/my-account/blocklist/accounts",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 111,
+      "component": "MyAccountBlocklistComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account/blocklist/servers",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 120,
+      "component": "MyAccountServerBlocklistComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account/history/videos",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 129,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/history/videos"
+    },
+    {
+      "path": "/my-account/notifications",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 134,
+      "component": "MyAccountNotificationsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account/abuses",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 143,
+      "component": "MyAccountAbusesListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account/applications",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 152,
+      "component": "MyAccountApplicationsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account/videos/comments",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 161,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/videos/comments"
+    },
+    {
+      "path": "/my-account/import-export",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 165,
+      "component": "MyAccountImportExportComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account/watched-words/list",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 175,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/watched-words/list"
+    },
+    {
+      "path": "/my-account/auto-tag-policies",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 180,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/my-library/auto-tag-policies"
+    },
+    {
+      "path": "/my-account/p",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 185,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-account/p/**",
+      "kind": "WILDCARD",
+      "guards": [],
+      "file": "src/app/+my-account/routes.ts",
+      "line": 188,
+      "component": "PluginPagesComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 24,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/my-library",
+      "kind": "SCREEN",
+      "guards": [
+        "[ LoginGuard ]",
+        "[ (_route: Route, segments: UrlSegment[]) => { return isVideoSpaceRoute(segments"
+      ],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 263,
+      "component": "MyVideoSpaceComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/videos/comments",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 54,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "comments-on-my-videos"
+    },
+    {
+      "path": "/my-library/comments-on-my-videos",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 60,
+      "component": "CommentsOnMyVideosComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/watched-words/list",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 70,
+      "component": "MyWatchedWordsListComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/watched-words/subscriptions",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 80,
+      "component": "MyWatchedWordsSubscriptionsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/auto-tag-policies",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 90,
+      "component": "MyAutoTagPoliciesComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/videos",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 103,
+      "component": "MyVideosComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-imports",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 112,
+      "component": "MyVideoImportsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/ownership",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 121,
+      "component": "MyOwnershipChangesComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library",
+      "kind": "SCREEN",
+      "guards": [
+        "[ LoginGuard ]",
+        "[ (_route: Route, segments: UrlSegment[]) => { return isChannelSpaceRoute(segmen"
+      ],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 275,
+      "component": "MyChannelSpaceComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 133,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "video-channels"
+    },
+    {
+      "path": "/my-library/video-channels",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 139,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/routes.ts",
+      "line": 48,
+      "component": "MyVideoChannelsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/create",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+my-library/+my-video-channels/routes.ts",
+      "line": 57,
+      "component": "VideoChannelCreateComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/create",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 8,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "general"
+    },
+    {
+      "path": "/my-library/video-channels/create/general",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 13,
+      "component": "VideoChannelEditGeneralComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/create/podcast",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 22,
+      "component": "VideoChannelEditPodcastComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/create/editors",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 31,
+      "component": "VideoChannelEditEditorsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/create/activities",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 40,
+      "component": "VideoChannelActivitiesComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/update/:videoChannelName",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/routes.ts",
+      "line": 69,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "manage/:videoChannelName"
+    },
+    {
+      "path": "/my-library/video-channels/manage/:videoChannelName",
+      "kind": "SCREEN",
+      "guards": [
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+my-library/+my-video-channels/routes.ts",
+      "line": 73,
+      "component": "VideoChannelManageComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/manage/:videoChannelName",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 8,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "general"
+    },
+    {
+      "path": "/my-library/video-channels/manage/:videoChannelName/general",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 13,
+      "component": "VideoChannelEditGeneralComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/manage/:videoChannelName/podcast",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 22,
+      "component": "VideoChannelEditPodcastComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/manage/:videoChannelName/editors",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 31,
+      "component": "VideoChannelEditEditorsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channels/manage/:videoChannelName/activities",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/+my-video-channels/edit/video-channel-edit.routes.ts",
+      "line": 40,
+      "component": "VideoChannelActivitiesComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/followers",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 144,
+      "component": "MyFollowersComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channel-syncs",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 154,
+      "component": "MyVideoChannelSyncsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-channel-syncs/create",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 164,
+      "component": "VideoChannelSyncEditComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library",
+      "kind": "SCREEN",
+      "guards": [
+        "[ LoginGuard ]",
+        "[ (_route: Route, segments: UrlSegment[]) => { return !isVideoSpaceRoute(segment"
+      ],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 287,
+      "component": "MyLibraryComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-playlists",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 180,
+      "component": "MyVideoPlaylistsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-playlists/create",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 189,
+      "component": "MyVideoPlaylistCreateComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-playlists/:videoPlaylistId",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 198,
+      "component": "MyVideoPlaylistElementsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/video-playlists/update/:videoPlaylistId",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 207,
+      "component": "MyVideoPlaylistUpdateComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/subscriptions",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 221,
+      "component": "MySubscriptionsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/my-library/history/videos",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+my-library/routes.ts",
+      "line": 231,
+      "component": "MyHistoryComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/verify-account",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 29,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/verify-account",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "src/app/+signup/+verify-account/routes.ts",
+      "line": 7,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/verify-account/email",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+signup/+verify-account/routes.ts",
+      "line": 11,
+      "component": "VerifyAccountEmailComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/verify-account/ask-send-email",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+signup/+verify-account/routes.ts",
+      "line": 20,
+      "component": "VerifyNewAccountAskSendEmailComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/accounts",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 35,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "a"
+    },
+    {
+      "path": "/a",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 39,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/a/peertube",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+accounts/routes.ts",
+      "line": 13,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "/videos/browse?scope=local"
+    },
+    {
+      "path": "/a/:accountId",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+accounts/routes.ts",
+      "line": 17,
+      "component": "AccountsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/a/:accountId",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+accounts/routes.ts",
+      "line": 29,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "video-channels"
+    },
+    {
+      "path": "/a/:accountId/video-channels",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+accounts/routes.ts",
+      "line": 34,
+      "component": "AccountVideoChannelsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/a/:accountId/videos",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+accounts/routes.ts",
+      "line": 38,
+      "component": "AccountVideosComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/a/:accountId/search",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+accounts/routes.ts",
+      "line": 50,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "videos"
+    },
+    {
+      "path": "/video-channels",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 47,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "c"
+    },
+    {
+      "path": "/c",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 51,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/c/:videoChannelName",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+video-channels/routes.ts",
+      "line": 12,
+      "component": "VideoChannelsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/c/:videoChannelName",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+video-channels/routes.ts",
+      "line": 23,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "videos"
+    },
+    {
+      "path": "/c/:videoChannelName/videos",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+video-channels/routes.ts",
+      "line": 28,
+      "component": "VideoChannelVideosComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/c/:videoChannelName/video-playlists",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+video-channels/routes.ts",
+      "line": 38,
+      "component": "VideoChannelPlaylistsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/manage/create",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 57,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "/my-library/video-channels/create"
+    },
+    {
+      "path": "/manage/update/:channel",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 63,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "/my-library/video-channels/update/:channel"
+    },
+    {
+      "path": "/p",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 71,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/p/**",
+      "kind": "WILDCARD",
+      "guards": [],
+      "file": "src/app/shared/shared-plugin-pages/routes.ts",
+      "line": 5,
+      "component": "PluginPagesComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 80,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/about",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/routes.ts",
+      "line": 11,
+      "component": "AboutComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+about/routes.ts",
+      "line": 20,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "instance"
+    },
+    {
+      "path": "/about/instance",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/about-instance/about-instance.routes.ts",
+      "line": 11,
+      "component": "AboutInstanceComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about/instance",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+about/about-instance/about-instance.routes.ts",
+      "line": 24,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "home"
+    },
+    {
+      "path": "/about/instance/home",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/about-instance/about-instance.routes.ts",
+      "line": 29,
+      "component": "AboutInstanceHomeComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about/instance/support",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/about-instance/about-instance.routes.ts",
+      "line": 33,
+      "component": "AboutInstanceHomeComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about/instance/team",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/about-instance/about-instance.routes.ts",
+      "line": 40,
+      "component": "AboutInstanceTeamComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about/instance/tech",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/about-instance/about-instance.routes.ts",
+      "line": 44,
+      "component": "AboutInstanceTechComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about/instance/moderation",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/about-instance/about-instance.routes.ts",
+      "line": 48,
+      "component": "AboutInstanceModerationComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about/instance/contact",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/about-instance/about-instance.routes.ts",
+      "line": 52,
+      "component": "AboutContactComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about/peertube",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/routes.ts",
+      "line": 28,
+      "component": "AboutPeertubeComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about/follows",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+about/routes.ts",
+      "line": 38,
+      "component": "AboutFollowsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/about/contact",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+about/routes.ts",
+      "line": 48,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "instance/contact"
+    },
+    {
+      "path": "/signup",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 85,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/signup",
+      "kind": "SCREEN",
+      "guards": [
+        "[ UnloggedGuard ]"
+      ],
+      "file": "src/app/+signup/+register/routes.ts",
+      "line": 7,
+      "component": "RegisterComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/reset-password",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 90,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/reset-password",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+reset-password/routes.ts",
+      "line": 5,
+      "component": "ResetPasswordComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/login",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 95,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/login",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+login/routes.ts",
+      "line": 6,
+      "component": "LoginComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/search",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 100,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/search",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+search/routes.ts",
+      "line": 11,
+      "component": "SearchComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/search/lazy-load-video",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+search/routes.ts",
+      "line": 30,
+      "component": "SearchComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/search/lazy-load-channel",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+search/routes.ts",
+      "line": 37,
+      "component": "SearchComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/search/lazy-load-playlist",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+search/routes.ts",
+      "line": 44,
+      "component": "SearchComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/studio/edit/:videoId",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 108,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "/videos/manage/:videoId/studio"
+    },
+    {
+      "path": "/stats/videos/:videoId",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 114,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "/videos/manage/:videoId/stats"
+    },
+    {
+      "path": "/videos/upload",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 120,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "/videos/publish"
+    },
+    {
+      "path": "/videos/update/:uuid",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 125,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "/videos/manage/:uuid"
+    },
+    {
+      "path": "/videos/manage/:uuid",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 131,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/videos/manage/:uuid",
+      "kind": "SCREEN",
+      "guards": [
+        "[ LoginGuard ]",
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+videos-publish-manage/+video-manage/routes.ts",
+      "line": 16,
+      "component": "VideoManageComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 13,
+      "component": "VideoMainInfoComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid/main-info",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 17,
+      "component": "VideoMainInfoComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid/captions",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 21,
+      "component": "VideoCaptionsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid/chapters",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 25,
+      "component": "VideoChaptersComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid/customization",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 29,
+      "component": "VideoCustomizationComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid/live-settings",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 33,
+      "component": "VideoLiveSettingsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid/moderation",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 37,
+      "component": "VideoModerationComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid/replace-file",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 41,
+      "component": "VideoReplaceFileComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid/stats",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 45,
+      "component": "VideoStatsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/manage/:uuid/studio",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 49,
+      "component": "VideoStudioEditComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 142,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/videos/publish",
+      "kind": "SCREEN",
+      "guards": [
+        "[ LoginGuard, () => { const publishedId = new URLSearchParams(window.location.se",
+        "[ CanDeactivateGuard ]"
+      ],
+      "file": "src/app/+videos-publish-manage/+video-publish/routes.ts",
+      "line": 20,
+      "component": "VideoPublishComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 13,
+      "component": "VideoMainInfoComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish/main-info",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 17,
+      "component": "VideoMainInfoComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish/captions",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 21,
+      "component": "VideoCaptionsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish/chapters",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 25,
+      "component": "VideoChaptersComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish/customization",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 29,
+      "component": "VideoCustomizationComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish/live-settings",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 33,
+      "component": "VideoLiveSettingsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish/moderation",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 37,
+      "component": "VideoModerationComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish/replace-file",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 41,
+      "component": "VideoReplaceFileComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish/stats",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 45,
+      "component": "VideoStatsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/publish/studio",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+videos-publish-manage/shared-manage/routes.ts",
+      "line": 49,
+      "component": "VideoStudioEditComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/video-playlists/watch",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 155,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "w/p"
+    },
+    {
+      "path": "/videos/watch/playlist",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 160,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "w/p"
+    },
+    {
+      "path": "/videos/watch",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 164,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "w"
+    },
+    {
+      "path": "/w",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 168,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/w",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "src/app/+video-watch/routes.ts",
+      "line": 18,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/w/p/:playlistId",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+video-watch/routes.ts",
+      "line": 36,
+      "component": "VideoWatchComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/w/:videoId/comments/:commentId",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+video-watch/routes.ts",
+      "line": 40,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": ":videoId"
+    },
+    {
+      "path": "/w/:videoId",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+video-watch/routes.ts",
+      "line": 44,
+      "component": "VideoWatchComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/",
+      "kind": "MATCHER",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 179,
+      "component": "VideosParentComponent",
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/home",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 191,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/home",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+home/routes.ts",
+      "line": 13,
+      "component": "HomeComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 196,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/videos",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "src/app/+video-list/routes.ts",
+      "line": 14,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/overview",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+video-list/routes.ts",
+      "line": 24,
+      "component": "VideoOverviewComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/most-liked",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+video-list/routes.ts",
+      "line": 41,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "browse?scope=federated&sort=-likes"
+    },
+    {
+      "path": "/videos/trending",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+video-list/routes.ts",
+      "line": 45,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "() => {\n          const redirectService = inject(RedirectService)\n\n          return 'browse?scope=federated&sort=-' + redirectService.getDefaultTrendingSort()\n        }"
+    },
+    {
+      "path": "/videos/recently-added",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+video-list/routes.ts",
+      "line": 53,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "browse?scope=federated&sort=-publishedAt"
+    },
+    {
+      "path": "/videos/local",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "src/app/+video-list/routes.ts",
+      "line": 57,
+      "component": null,
+      "constantPath": false,
+      "lazy": true,
+      "redirectTo": "browse?scope=local&sort=-publishedAt"
+    },
+    {
+      "path": "/videos/browse",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+video-list/routes.ts",
+      "line": 64,
+      "component": "VideosListAllComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/videos/subscriptions",
+      "kind": "SCREEN",
+      "guards": [
+        "[ LoginGuard ]"
+      ],
+      "file": "src/app/+video-list/routes.ts",
+      "line": 76,
+      "component": "VideoUserSubscriptionsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/remote-interaction",
+      "kind": "PREFIX",
+      "guards": [
+        "[ MetaGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 206,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/remote-interaction",
+      "kind": "SCREEN",
+      "guards": [
+        "[ LoginGuard ]"
+      ],
+      "file": "src/app/+remote-interaction/routes.ts",
+      "line": 8,
+      "component": "RemoteInteractionComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/",
+      "kind": "MATCHER",
+      "guards": [
+        "[ ActorRedirectGuard ]"
+      ],
+      "file": "src/app/app.routes.ts",
+      "line": 215,
+      "component": "EmptyComponent",
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/app.routes.ts",
+      "line": 237,
+      "component": "HomepageRedirectComponent",
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "src/app/+error-page/routes.ts",
+      "line": 5,
+      "component": "ErrorPageComponent",
+      "constantPath": false,
+      "lazy": false
+    }
+  ]
+}

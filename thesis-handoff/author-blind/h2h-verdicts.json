@@ -1,0 +1,255 @@
+{
+ "sheet": "/Users/kanetran29/personal/uigraph/thesis-handoff/author-blind/h2h-sheet.json",
+ "verdicts": {
+  "13bf8fc1f0": {
+   "verdict": "spurious",
+   "reason": "src/app/clients/clients-view/clients-view.component.html:468; src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/savings-accounts/:savingAccountId/documents. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.088861Z"
+  },
+  "1724530543": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /groups/:groupId/savings-accounts/:savingAccountId/transactions. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.088995Z"
+  },
+  "1a12f32ca8": {
+   "verdict": "spurious",
+   "reason": "src/app/loans/loans-view/loans-view.component.html:330; src/app/shared/notifications-tray/notifications-tray.component.ts:198 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /groups/:groupId/loans-accounts/:loanId/dashboard. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.088997Z"
+  },
+  "1d6f28a93f": {
+   "verdict": "spurious",
+   "reason": "src/app/owners/owner-list/owner-list.component.html:58 — owner-list template links /owners/:id to detail, not edit. Edit Owner belongs to owner-detail and needs a second navigation.",
+   "at": "2026-11-12T08:20:11.088998Z"
+  },
+  "1fa63c446d": {
+   "verdict": "real",
+   "reason": "src/app/organization/loan-originators/view-loan-originator/view-loan-originator.component.html:10 — ViewLoanOriginator template:10 renders the relative edit button with UPDATE_LOAN_ORIGINATOR permission; organization-routing.module.ts declares the matching edit route.",
+   "at": "2026-11-12T08:20:11.088999Z"
+  },
+  "28efa42c50": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /centers/:centerId/savings-accounts/:savingAccountId/charges. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089000Z"
+  },
+  "2de8e2c5c3": {
+   "verdict": "spurious",
+   "reason": "src/app/clients/clients-view/clients-view.component.html:468; src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /centers/:centerId/savings-accounts/:savingAccountId/documents. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089001Z"
+  },
+  "30f1afc40a": {
+   "verdict": "real",
+   "reason": "src/app/products/recurring-deposit-products/edit-recurring-deposit-product/edit-recurring-deposit-product.component.ts:159; src/app/products/recurring-deposit-products/recurring-deposit-product-stepper/recurring-deposit-product-preview-step/recurring-deposit-product-preview-step.component.html:572; src/app/products/recurring-deposit-products/view-recurring-deposit-product/view-recurring-deposit-product.component.html:14 — EditRecurringDepositProduct submit():159 navigates ../ after update; products-routing.module.ts default child redirects to general. Its preview-step Cancel also uses ../.",
+   "at": "2026-11-12T08:20:11.089002Z"
+  },
+  "3c86c3323f": {
+   "verdict": "spurious",
+   "reason": "src/app/welcome/welcome.component.html:10 — The welcome Create Event CTA is rendered by Home, not Contact. Shared header/footer on Contact have no /create-event link.",
+   "at": "2026-11-12T08:20:11.089003Z"
+  },
+  "3e9b646e46": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:198 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /groups/:groupId/loans-accounts/:loanId/charges/:id. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089004Z"
+  },
+  "43d5e69e04": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /centers/:centerId/savings-accounts/:savingAccountId/notes. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089005Z"
+  },
+  "473243de37": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:218 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/charges. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089006Z"
+  },
+  "4b10aa91e4": {
+   "verdict": "spurious",
+   "reason": "src/app/system/manage-jobs/cob-workflow/loan-locked/loan-locked.component.ts:175 — LoanLocked viewLoanAccount navigates to loans-accounts/:loanId/general, not client-collateral; no corresponding collateral trigger is rendered by ManageJobs or its shell.",
+   "at": "2026-11-12T08:20:11.089007Z"
+  },
+  "4e574703ea": {
+   "verdict": "spurious",
+   "reason": "src/app/deposits/fixed-deposits/fixed-deposit-account-view/fixed-deposit-account-view.component.ts:151; src/app/deposits/fixed-deposits/fixed-deposit-account-view/transactions-tab/transactions-tab.component.ts:245; src/app/shared/notifications-tray/notifications-tray.component.ts:198 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/loans-accounts/:loanId/transfer-funds/make-account-transfer. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089008Z"
+  },
+  "4f515c23de": {
+   "verdict": "spurious",
+   "reason": "src/app/savings/savings-account-view/transactions/view-transaction/view-transaction.component.ts:135; src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /groups/:groupId/savings-accounts/:savingAccountId/charges. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089009Z"
+  },
+  "50f88296ea": {
+   "verdict": "real",
+   "reason": "src/app/app.component.html:40 — The app-shell owners link is rendered around PettypeEdit, directly targeting /owners.",
+   "at": "2026-11-12T08:20:11.089009Z"
+  },
+  "5944e1703e": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:198 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /groups/:groupId/loans-accounts/:loanId/transactions/:id/reciept. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089010Z"
+  },
+  "5c95d79a93": {
+   "verdict": "real",
+   "reason": "src/app/core/navbar/navbar.component.html:17; src/app/customer/customer.component.html:16 — Global cm-navbar remains on customers/:id and links absolutely to /orders; this differs from the customer-local orders tab.",
+   "at": "2026-11-12T08:20:11.089011Z"
+  },
+  "616243a7d2": {
+   "verdict": "real",
+   "reason": "src/app/core/shell/sidenav/sidenav.component.html:151 — Shell includes mifosx-sidenav; its :149-151 remittance link is rendered when mifosRemittanceEnabled. remittances-routing.module.ts allows /process when the matching feature guard passes.",
+   "at": "2026-11-12T08:20:11.089012Z"
+  },
+  "623871bc68": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:208; src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /groups/:groupId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089013Z"
+  },
+  "67c79c003d": {
+   "verdict": "real",
+   "reason": "src/app/core/shell/toolbar/toolbar.component.html:163; src/app/core/shell/toolbar/toolbar.component.html:52; src/app/core/shell/toolbar/toolbar.component.html:55; src/app/core/shell/toolbar/toolbar.component.ts:220 — Shell toolbar is around LoansView and exposes /accounting link/menu under the stated permissions; it does not require leaving the source first.",
+   "at": "2026-11-12T08:20:11.089014Z"
+  },
+  "6d0e027079": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/savings-accounts/:savingAccountId/actions/:name. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089015Z"
+  },
+  "7031829ab6": {
+   "verdict": "real",
+   "reason": "src/app/pets/pet-list/pet-list.component.html:31 — owner-detail.component.html includes app-pet-list for each owner pet; pet-list.component.html:31 calls addVisit, whose TS:67 navigates /pets/:id/visits/add.",
+   "at": "2026-11-12T08:20:11.089016Z"
+  },
+  "716eb47042": {
+   "verdict": "real",
+   "reason": "src/app/header/header.component.html:7; src/app/new-post/new-post.component.html:7; src/app/new-post/new-post.component.ts:41 — app-header is above the source outlet and links /posts; NewPost onSavePost also navigates /posts after save.",
+   "at": "2026-11-12T08:20:11.089017Z"
+  },
+  "766f9c3dcc": {
+   "verdict": "real",
+   "reason": "src/app/featured-events/featured-events.component.html:27; src/app/header/header.component.html:19; src/app/header/header.component.html:31; src/app/header/header.component.ts:46 — Contact is under LayoutComponent/header; header shows Login while logged out and Logout navigates /login when logged in.",
+   "at": "2026-11-12T08:20:11.089018Z"
+  },
+  "7c09998845": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:228; src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/transfer-funds/:standingInstructionsId/view. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089019Z"
+  },
+  "8609acd8d8": {
+   "verdict": "real",
+   "reason": "src/app/core/shell/sidenav/sidenav.component.html:97; src/app/core/shell/sidenav/sidenav.component.html:98 — Global Shell/sidenav remains on the account transfer detail; sidenav.component.html:98 links absolutely /navigation.",
+   "at": "2026-11-12T08:20:11.089019Z"
+  },
+  "8692106816": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:228 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/datatables/:datatableName. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089020Z"
+  },
+  "8e61375a8c": {
+   "verdict": "real",
+   "reason": "src/app/core/shell/toolbar/toolbar.component.html:193; src/app/reports/run-report/run-report.component.html:208; src/app/system/system.component.html:367; src/app/system/system.component.html:369; src/app/system/system.component.html:376 — Shell toolbar.component.html:193 exposes /reports with READ_REPORT while the loan collateral child is displayed.",
+   "at": "2026-11-12T08:20:11.089021Z"
+  },
+  "8f7cc2d706": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /groups/:groupId/savings-accounts/:savingAccountId/charges/:id. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089022Z"
+  },
+  "9bd3d3de00": {
+   "verdict": "spurious",
+   "reason": "src/app/loans/loans-view/loans-view.component.html:675 — The retained LoansView datatable tab resolves under the full /groups/:groupId/loans-accounts/:loanId path and includes a table name; it never produces the truncated root /:loanId/datatables.",
+   "at": "2026-11-12T08:20:11.089023Z"
+  },
+  "9cc684e5fa": {
+   "verdict": "spurious",
+   "reason": "src/app/savings/savings-account-view/transactions/view-transaction/view-transaction.component.ts:135 — Savings transaction doAction preserves the account URL then appends /actions/:name. Shell links /system only; /system/roles-and-permissions/add requires visiting another screen.",
+   "at": "2026-11-12T08:20:11.089024Z"
+  },
+  "9db3a134d5": {
+   "verdict": "real",
+   "reason": "src/app/projects/components/project-card/project-card.component.html:1 — ProjectList renders ProjectCard [routerLink]=\"[project.id]\"; projects.module.ts:48 redirects its bare project destination to translations in the same navigation.",
+   "at": "2026-11-12T08:20:11.089025Z"
+  },
+  "a0e4cab18d": {
+   "verdict": "spurious",
+   "reason": "src/app/clients/clients-view/general-tab/general-tab.component.html:102; src/app/clients/clients-view/general-tab/general-tab.component.html:41 — The cited GeneralTab is ClientsView content, not GLIM-account content. Its ../charges target resolves under clients/:clientId, not /loans/:loanId.",
+   "at": "2026-11-12T08:20:11.089026Z"
+  },
+  "a562f39306": {
+   "verdict": "spurious",
+   "reason": "src/app/savings/savings-account-view/transactions/view-transaction/view-transaction.component.ts:135; src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/savings-accounts/:savingAccountId/datatables/:datatableName. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089028Z"
+  },
+  "a8530f74f9": {
+   "verdict": "real",
+   "reason": "src/app/core/shell/toolbar/toolbar.component.html:193; src/app/reports/run-report/run-report.component.html:208; src/app/system/system.component.html:367; src/app/system/system.component.html:369; src/app/system/system.component.html:376 — The global Shell toolbar /reports item is available with READ_REPORT while GLIM creation is displayed.",
+   "at": "2026-11-12T08:20:11.089029Z"
+  },
+  "bb26065cd5": {
+   "verdict": "real",
+   "reason": "src/app/core/shell/toolbar/toolbar.component.html:156 — The global Shell toolbar institution menu:156 links /groups under READ_GROUP while fixed deposit creation stays active.",
+   "at": "2026-11-12T08:20:11.089030Z"
+  },
+  "c14951f09f": {
+   "verdict": "real",
+   "reason": "src/app/core/shell/toolbar/toolbar.component.html:214; src/app/users/view-user/view-user.component.html:14; src/app/users/view-user/view-user.component.html:18; src/app/zitadel/users/edit-user/edit-user.component.html:12 — The global Shell toolbar:214 links /appusers with READ_USER while the loan-documents child stays active.",
+   "at": "2026-11-12T08:20:11.089031Z"
+  },
+  "c653808acd": {
+   "verdict": "spurious",
+   "reason": "src/app/loans/loans-view/loans-view.component.html:507; src/app/shared/notifications-tray/notifications-tray.component.ts:198 — LoansView originators tab preserves its current /loans/:loanId base; notification opens a group loan default general tab, not originators. Changing entity context then selecting a tab needs two navigations.",
+   "at": "2026-11-12T08:20:11.089032Z"
+  },
+  "cafbe07b9f": {
+   "verdict": "spurious",
+   "reason": "src/app/savings/savings-account-view/transactions/view-transaction/view-transaction.component.ts:135 — Savings transaction doAction appends /actions/:name to its current savings account base; it does not jump to the unrelated loan buy-down-fees screen.",
+   "at": "2026-11-12T08:20:11.089033Z"
+  },
+  "cb98d7e7e6": {
+   "verdict": "spurious",
+   "reason": "src/app/savings/savings-account-view/transactions/view-transaction/view-transaction.component.ts:135; src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/edit. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089034Z"
+  },
+  "d388489b37": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:208 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /groups/:groupId/savings-accounts/:savingAccountId/transactions/:id/edit. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089035Z"
+  },
+  "d893dc4d5b": {
+   "verdict": "real",
+   "reason": "src/app/core/shell/toolbar/toolbar.component.html:214; src/app/users/view-user/view-user.component.html:14; src/app/users/view-user/view-user.component.html:18; src/app/zitadel/users/edit-user/edit-user.component.html:12 — The global Shell toolbar:214 links /appusers with READ_USER while the recurring deposit standing-instructions tab stays active.",
+   "at": "2026-11-12T08:20:11.089036Z"
+  },
+  "e5db7225e9": {
+   "verdict": "spurious",
+   "reason": "src/app/savings/savings-account-view/transactions/view-transaction/view-transaction.component.ts:135 — Savings transaction doAction stays under its savings account /actions; no shell trigger targets an arbitrary loan transaction edit route.",
+   "at": "2026-11-12T08:20:11.089037Z"
+  },
+  "e9daf733a2": {
+   "verdict": "spurious",
+   "reason": "src/app/get-all-products/get-all-products.component.html:60; src/app/services/router.service.ts:24 — Dashboard template renders only main-nav and an empty child outlet; GetAllProducts is a separate top-level route, so its updateProduct trigger is absent on /dashboard.",
+   "at": "2026-11-12T08:20:11.089038Z"
+  },
+  "eaa5f3906e": {
+   "verdict": "real",
+   "reason": "src/app/core/shell/toolbar/toolbar.component.html:159 — The global Shell toolbar institution menu:159 links /centers under READ_CENTER while the account transfer list stays active.",
+   "at": "2026-11-12T08:20:11.089039Z"
+  },
+  "f071c12436": {
+   "verdict": "spurious",
+   "reason": "src/app/shared/notifications-tray/notifications-tray.component.ts:238 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/shares-accounts/create. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089040Z"
+  },
+  "f78415e6fb": {
+   "verdict": "spurious",
+   "reason": "src/app/savings/savings-account-view/transactions/view-transaction/view-transaction.component.ts:135; src/app/shared/notifications-tray/notifications-tray.component.ts:228 — NotificationsTray navigateToNotification:192-243 opens an account base and its default general tab, not the requested nested destination /clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/standing-instructions/make-account-transfer. The source-local cited handlers/tabs preserve their current entity/account context; no direct trigger from this source to that destination is rendered in its component or shared shell.",
+   "at": "2026-11-12T08:20:11.089041Z"
+  },
+  "fade3ab7d0": {
+   "verdict": "spurious",
+   "reason": "src/app/projects/components/project-container/project-container.component.html:72; src/app/projects/components/project-container/project-container.component.html:74 — projects.module.ts:48 immediately redirects bare :projectId to translations. The container export link is available on child screens, not while staying on that redirect-only source.",
+   "at": "2026-11-12T08:20:11.089042Z"
+  },
+  "ff87c7fa65": {
+   "verdict": "real",
+   "reason": "src/app/tasks/checker-inbox-and-tasks/checker-inbox-and-tasks.component.html:27 — CheckerInboxAndTasksComponent surrounds its child outlet; its :27 client-approval tab resolves from the parent route and stays available on loan-approval (subject to permissions).",
+   "at": "2026-11-12T08:20:11.089043Z"
+  }
+ }
+}

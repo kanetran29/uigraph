@@ -1,0 +1,9 @@
+paired 51: attributed 51 (100.0\,\%), baseline 50 (98.0\,\%), 1 disagree, 0 against attribution
+attributed 69/69 (100.0\,\%), 4 excluded; baseline 50/51 (98.0\,\%), 22 excluded
+prose figures: 73 sampled (73 baseline), 0 failures, guard misses 0 in 0 apps (0 empty path, 0 named call), excluded 3 unreached, 1 with no screen, 0 unwitnessed
+[realworld] detected 25/25 (100.0%)  witness-only detections: RENAME_PATH=0 DELETE_ROUTERLINK=4 CHANGE_NAV_TARGET=0 REMOVE_GUARD=0
+[realworld] operators with no candidates: none
+[alfresco] detected 15/15 (100.0%)  witness-only detections: RENAME_PATH=0 DELETE_ROUTERLINK=0 CHANGE_NAV_TARGET=0 REMOVE_GUARD=0
+[alfresco] operators with no candidates: DELETE_ROUTERLINK
+[bitwarden] detected 29/29 (100.0%)  witness-only detections: RENAME_PATH=0 DELETE_ROUTERLINK=1 CHANGE_NAV_TARGET=0 REMOVE_GUARD=0
+[bitwarden] operators with no candidates: none

@@ -1,0 +1,207 @@
+{
+  "perApp": {
+    "realworld": {
+      "total": 38,
+      "any": {
+        "async": 4,
+        "branch": 4,
+        "template": 30,
+        "guard": 16,
+        "reader": 1,
+        "attribution": 1,
+        "target": 13,
+        "sameScreen": 9
+      },
+      "sole": {
+        "async": 2,
+        "branch": 1,
+        "template": 4,
+        "guard": 0,
+        "reader": 0,
+        "attribution": 0,
+        "target": 0,
+        "sameScreen": 1
+      },
+      "app": 19,
+      "tool": 14,
+      "neither": 5,
+      "appAny": 36,
+      "toolOnly": 1,
+      "both": 13
+    },
+    "alfresco": {
+      "total": 15,
+      "any": {
+        "async": 1,
+        "branch": 9,
+        "template": 3,
+        "guard": 10,
+        "reader": 2,
+        "attribution": 10,
+        "target": 8,
+        "sameScreen": 3
+      },
+      "sole": {
+        "async": 0,
+        "branch": 0,
+        "template": 0,
+        "guard": 1,
+        "reader": 0,
+        "attribution": 0,
+        "target": 0,
+        "sameScreen": 0
+      },
+      "app": 1,
+      "tool": 13,
+      "neither": 1,
+      "appAny": 15,
+      "toolOnly": 0,
+      "both": 13
+    },
+    "ghostfolio": {
+      "total": 202,
+      "any": {
+        "async": 16,
+        "branch": 24,
+        "template": 78,
+        "guard": 188,
+        "reader": 0,
+        "attribution": 19,
+        "target": 189,
+        "sameScreen": 28
+      },
+      "sole": {
+        "async": 0,
+        "branch": 0,
+        "template": 0,
+        "guard": 0,
+        "reader": 0,
+        "attribution": 0,
+        "target": 0,
+        "sameScreen": 3
+      },
+      "app": 0,
+      "tool": 189,
+      "neither": 13,
+      "appAny": 199,
+      "toolOnly": 0,
+      "both": 189
+    },
+    "k8sdash": {
+      "total": 16,
+      "any": {
+        "async": 8,
+        "branch": 4,
+        "template": 9,
+        "guard": 11,
+        "reader": 1,
+        "attribution": 6,
+        "target": 3,
+        "sameScreen": 7
+      },
+      "sole": {
+        "async": 0,
+        "branch": 0,
+        "template": 0,
+        "guard": 0,
+        "reader": 0,
+        "attribution": 0,
+        "target": 0,
+        "sameScreen": 0
+      },
+      "app": 5,
+      "tool": 7,
+      "neither": 4,
+      "appAny": 16,
+      "toolOnly": 0,
+      "both": 7
+    },
+    "bitwarden": {
+      "total": 238,
+      "any": {
+        "async": 58,
+        "branch": 110,
+        "template": 151,
+        "guard": 214,
+        "reader": 4,
+        "attribution": 103,
+        "target": 112,
+        "sameScreen": 21
+      },
+      "sole": {
+        "async": 0,
+        "branch": 0,
+        "template": 1,
+        "guard": 0,
+        "reader": 0,
+        "attribution": 0,
+        "target": 0,
+        "sameScreen": 0
+      },
+      "app": 91,
+      "tool": 135,
+      "neither": 12,
+      "appAny": 238,
+      "toolOnly": 0,
+      "both": 135
+    },
+    "mifos": {
+      "total": 1217,
+      "any": {
+        "async": 248,
+        "branch": 118,
+        "template": 626,
+        "guard": 1094,
+        "reader": 121,
+        "attribution": 38,
+        "target": 488,
+        "sameScreen": 257
+      },
+      "sole": {
+        "async": 5,
+        "branch": 5,
+        "template": 34,
+        "guard": 102,
+        "reader": 1,
+        "attribution": 0,
+        "target": 0,
+        "sameScreen": 0
+      },
+      "app": 464,
+      "tool": 605,
+      "neither": 148,
+      "appAny": 1195,
+      "toolOnly": 22,
+      "both": 583
+    }
+  },
+  "totals": {
+    "total": 1726,
+    "app": 580,
+    "tool": 963,
+    "neither": 183,
+    "appAny": 1699,
+    "toolOnly": 23,
+    "both": 940,
+    "any": {
+      "async": 335,
+      "branch": 269,
+      "template": 897,
+      "guard": 1533,
+      "reader": 129,
+      "attribution": 177,
+      "target": 813,
+      "sameScreen": 325
+    },
+    "sole": {
+      "async": 7,
+      "branch": 6,
+      "template": 39,
+      "guard": 103,
+      "reader": 1,
+      "attribution": 0,
+      "target": 0,
+      "sameScreen": 4
+    }
+  }
+}

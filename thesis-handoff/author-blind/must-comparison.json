@@ -1,0 +1,17 @@
+{
+ "must": {
+  "items": 25,
+  "agree": 25,
+  "disagree": 0,
+  "undecided": 0,
+  "unanswered": 0
+ },
+ "decoy": {
+  "items": 14,
+  "agree": 14,
+  "disagree": 0,
+  "undecided": 0,
+  "unanswered": 0
+ },
+ "disagreements": []
+}

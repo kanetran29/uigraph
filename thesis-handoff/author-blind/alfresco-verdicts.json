@@ -1,0 +1,237 @@
+{
+ "sheet": "/Users/kanetran29/personal/uigraph/thesis-handoff/author-blind/alfresco-sheet.json",
+ "verdicts": {
+  "012bbedd64": {
+   "screens": [
+    "/nodes/:nodeId/rules",
+    "/rules"
+   ],
+   "sure": "sure",
+   "reason": "folder-rules/src/rule-list/rule-list/rule-list.ui-component.html:75 — RuleList is selected by ManageRulesSmartComponent template:60. folder-rules.module.ts declares rules -> ManageRulesSmartComponent and provideRouter(FOLDER_RULES_ROUTES); aca-content.routes.ts nests those routes under nodes/:nodeId. Both candidate rules screens therefore render this conditional button.",
+   "at": "2026-11-12T08:25:28.613138Z"
+  },
+  "02eaeb0711": {
+   "screens": [
+    "/search",
+    "/search-libraries"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/search/search-navigation.service.ts:55 — The production caller of navigateBack() is SearchInputComponent.exitSearch():105. Only search-results.component.html and search-libraries-results.component.html include aca-search-input; injecting the service elsewhere does not call this method.",
+   "at": "2026-11-12T08:25:28.613417Z"
+  },
+  "2238e072e6": {
+   "screens": [
+    "/favorite/libraries/:folderId",
+    "/libraries/:folderId",
+    "/personal-files",
+    "/personal-files/:folderId",
+    "/repository",
+    "/repository/:folderId"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/files/files.component.ts:143 — aca-content.routes.ts places FilesComponent at personal-files, personal-files/:folderId, libraries/:folderId and favorite/libraries/:folderId. RepositoryViewComponent template includes aca-files at repository and repository/:folderId. Its ngOnInit can take this non-folder redirect branch on each; other route components do not render aca-files.",
+   "at": "2026-11-12T08:25:28.613419Z"
+  },
+  "37aaf363ff": {
+   "screens": [
+    "/",
+    "/all/libraries",
+    "/favorite/libraries",
+    "/favorite/libraries/:folderId",
+    "/favorites",
+    "/libraries",
+    "/libraries/:folderId",
+    "/nodes/:nodeId/rules",
+    "/personal-files",
+    "/personal-files/:folderId",
+    "/personal-files/details/:nodeId",
+    "/personal-files/details/:nodeId/:activeTab",
+    "/preview/s/:id",
+    "/profile",
+    "/recent-files",
+    "/repository",
+    "/repository/:folderId",
+    "/repository/details/:nodeId",
+    "/repository/details/:nodeId/:activeTab",
+    "/rules",
+    "/saved-searches",
+    "/search",
+    "/search-libraries",
+    "/shared",
+    "/trashcan",
+    "/view"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/sidenav/components/sidenav-header.component.html:20 — SidenavComponent template includes app-sidenav-header. aca-content.module.ts registers SidenavComponent as app.layout.sidenav; this is shell content. Applied the sheet rule that shell content is on every offered primary screen, including the separately listed root/view/preview candidates.",
+   "at": "2026-11-12T08:25:28.613420Z"
+  },
+  "37c503787e": {
+   "screens": [
+    "/"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/home/home.component.ts:39 — CONTENT_LAYOUT_ROUTES maps the empty child path to HomeComponent. Its empty template and ngOnInit landingPage navigation belong only to that root source; injecting AppSettings elsewhere does not call Home.ngOnInit.",
+   "at": "2026-11-12T08:25:28.613422Z"
+  },
+  "43eb45fe1b": {
+   "screens": [
+    "/",
+    "/all/libraries",
+    "/favorite/libraries",
+    "/favorite/libraries/:folderId",
+    "/favorites",
+    "/libraries",
+    "/libraries/:folderId",
+    "/nodes/:nodeId/rules",
+    "/personal-files",
+    "/personal-files/:folderId",
+    "/personal-files/details/:nodeId",
+    "/personal-files/details/:nodeId/:activeTab",
+    "/preview/s/:id",
+    "/profile",
+    "/recent-files",
+    "/repository",
+    "/repository/:folderId",
+    "/repository/details/:nodeId",
+    "/repository/details/:nodeId/:activeTab",
+    "/rules",
+    "/saved-searches",
+    "/search",
+    "/search-libraries",
+    "/shared",
+    "/trashcan",
+    "/view"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/sidenav/directives/action.directive.ts:51 — ActionDirective is bound through [action] on the buttons in ExpandMenuComponent; SidenavComponent renders ExpandMenu plus dynamically configured nav groups. It belongs to the shell, so the sheet shell rule expands it to every offered screen.",
+   "at": "2026-11-12T08:25:28.613422Z"
+  },
+  "965f558d68": {
+   "screens": [
+    "/profile"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/view-profile/view-profile.component.ts:141 — ViewProfileComponent is routed only at profile in aca-content.routes.ts. Its template calls navigateToPersonalFiles from the profile Back control; no other component includes or calls this instance method.",
+   "at": "2026-11-12T08:25:28.613423Z"
+  },
+  "9a4d88281f": {
+   "screens": [
+    "/nodes/:nodeId/rules",
+    "/rules"
+   ],
+   "sure": "sure",
+   "reason": "folder-rules/src/manage-rules/manage-rules.smart-component.html:98 — ManageRulesSmartComponent owns this template. folder-rules.module.ts declares /rules and registers its routes; aca-content.routes.ts also loads them under nodes/:nodeId. The selected inherited-rule branch can expose the button on both rules candidates.",
+   "at": "2026-11-12T08:25:28.613424Z"
+  },
+  "9d6bb2711d": {
+   "screens": [],
+   "sure": "unsure",
+   "reason": "src/lib/components/sidenav/directives/menu-panel.directive.ts:48 — MenuPanelDirective is bound only by button-menu.component.html. In this checkout no production template includes app-button-menu and no extension id registers ButtonMenuComponent; the active Sidenav uses ExpandMenu instead. Ticked no source-supported screen. The deprecated exported APP_SIDENAV_DIRECTIVES array could be consumed outside this source tree, so an external placement is not settled.",
+   "at": "2026-11-12T08:25:28.613425Z"
+  },
+  "a85875c63b": {
+   "screens": [
+    "/saved-searches"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/search/search-save/list/ui-list/saved-searches-list.ui-component.ts:163 — aca-content.routes.ts maps saved-searches to SavedSearchesSmartListComponent, whose template includes aca-saved-searches-ui-list. That list alone owns executeSearch; its row/context-menu bindings trigger this method.",
+   "at": "2026-11-12T08:25:28.613426Z"
+  },
+  "b12e377ede": {
+   "screens": [],
+   "sure": "unsure",
+   "reason": "src/lib/components/sidenav/directives/expansion-panel.directive.ts:50 — No production template in this checkout binds acaExpansionPanel; ExpandMenu imports MatExpansionModule but not ExpansionPanelDirective and its mat-expansion-panel has no such directive. Ticked no demonstrated screen. The directive remains in a deprecated exported array, so placement by code outside this tree cannot be settled.",
+   "at": "2026-11-12T08:25:28.613428Z"
+  },
+  "b555094433": {
+   "screens": [
+    "/favorite/libraries/:folderId",
+    "/libraries/:folderId",
+    "/personal-files",
+    "/personal-files/:folderId",
+    "/repository",
+    "/repository/:folderId"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/files/files.component.ts:184 — FilesComponent handles folder/name clicks and breadcrumbs with navigate(). Route declarations and RepositoryViewComponent template place that component on the same six screens as its ngOnInit redirect site. No Details/Libraries-list component includes aca-files.",
+   "at": "2026-11-12T08:25:28.613429Z"
+  },
+  "b9a7731b2b": {
+   "screens": [
+    "/all/libraries",
+    "/favorite/libraries",
+    "/favorite/libraries/:folderId",
+    "/favorites",
+    "/libraries",
+    "/libraries/:folderId",
+    "/personal-files",
+    "/personal-files/:folderId",
+    "/personal-files/details/:nodeId",
+    "/personal-files/details/:nodeId/:activeTab",
+    "/recent-files",
+    "/repository",
+    "/repository/:folderId",
+    "/repository/details/:nodeId",
+    "/repository/details/:nodeId/:activeTab",
+    "/shared",
+    "/trashcan"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/search/search-navigation.service.ts:63 — Production caller is SearchEffects.search$ on SEARCH. assets/app.extensions.json:372-386 supplies that action in the normal toolbar; Files, RepositoryView, Details, Libraries/FavoriteLibraries/LibraryList via LibrariesBase, Favorites, RecentFiles, SharedFiles and Trashcan render it. PageComponent loads allowed toolbar actions. navigation.rules.ts:isSearchResults startsWith(/search), so search and search-libraries hide this action. Profile/Home/SavedSearches/rules and standalone preview/view render no normal toolbar carrying this item.",
+   "at": "2026-11-12T08:25:28.613430Z"
+  },
+  "c0e308f321": {
+   "screens": [
+    "/",
+    "/all/libraries",
+    "/favorite/libraries",
+    "/favorite/libraries/:folderId",
+    "/favorites",
+    "/libraries",
+    "/libraries/:folderId",
+    "/nodes/:nodeId/rules",
+    "/personal-files",
+    "/personal-files/:folderId",
+    "/personal-files/details/:nodeId",
+    "/personal-files/details/:nodeId/:activeTab",
+    "/preview/s/:id",
+    "/profile",
+    "/recent-files",
+    "/repository",
+    "/repository/:folderId",
+    "/repository/details/:nodeId",
+    "/repository/details/:nodeId/:activeTab",
+    "/rules",
+    "/saved-searches",
+    "/search",
+    "/search-libraries",
+    "/shared",
+    "/trashcan",
+    "/view"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/common/user-info/user-info.component.html:1 — aca-content.module.ts registers UserInfoComponent as app.user; assets/app.extensions.json header menu embeds that component through the shared SidenavHeader/UserMenu toolbar. Applied the sheet rule that shell content belongs to every offered primary screen.",
+   "at": "2026-11-12T08:25:28.613431Z"
+  },
+  "d53486e579": {
+   "screens": [
+    "/personal-files/details/:nodeId",
+    "/personal-files/details/:nodeId/:activeTab",
+    "/repository/details/:nodeId",
+    "/repository/details/:nodeId/:activeTab"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/details/details.component.ts:147 — CONTENT_LAYOUT_ROUTES maps DetailsComponent at personal-files/details/:nodeId with/without :activeTab and repository/details/:nodeId with/without :activeTab. Its own close button invokes goBack; neither the secondary viewer routes nor FilesComponent render DetailsComponent.",
+   "at": "2026-11-12T08:25:28.613432Z"
+  },
+  "ef4f54f1cc": {
+   "screens": [
+    "/search",
+    "/search-libraries"
+   ],
+   "sure": "sure",
+   "reason": "src/lib/components/search/search-navigation.service.ts:57 — This is the fallback branch of navigateBack(), whose production caller is SearchInputComponent.exitSearch. SearchInput is rendered only by SearchResults and SearchLibrariesResults, so the fallback shares those two source screens with the remembered-route branch.",
+   "at": "2026-11-12T08:25:28.613433Z"
+  }
+ }
+}

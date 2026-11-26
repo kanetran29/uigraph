@@ -1,0 +1,986 @@
+{
+ "ever-traduora": {
+  "appDir": "/Users/kanetran29/personal/uigraph-work/rima/src/parsaalian__autoe2e/benchmark/ever-traduora/webapp",
+  "pairs": [
+   {
+    "from": "/projects/:projectId/translations",
+    "to": "/projects/:projectId/translations/:localeCode",
+    "sites": [
+     "src/app/projects/components/project-locales/project-locales.component.html:17"
+    ]
+   }
+  ]
+ },
+ "alfresco": {
+  "appDir": "/Users/kanetran29/personal/uigraph-work/corpus/alfresco/projects/aca-content",
+  "pairs": [
+   {
+    "from": "/",
+    "to": "/view",
+    "sites": [
+     "src/lib/store/effects/viewer.effects.ts:85"
+    ]
+   },
+   {
+    "from": "/favorite/libraries/:folderId",
+    "to": "/view",
+    "sites": [
+     "src/lib/store/effects/viewer.effects.ts:85"
+    ]
+   },
+   {
+    "from": "/libraries/:folderId",
+    "to": "/personal-files/:folderId",
+    "sites": [
+     "../aca-shared/store/src/effects/router.effects.ts:123"
+    ]
+   },
+   {
+    "from": "/personal-files",
+    "to": "/view",
+    "sites": [
+     "src/lib/store/effects/viewer.effects.ts:85"
+    ]
+   },
+   {
+    "from": "/personal-files/details/:nodeId/:activeTab",
+    "to": "/view",
+    "sites": [
+     "src/lib/store/effects/viewer.effects.ts:85"
+    ]
+   },
+   {
+    "from": "/preview/s/:id",
+    "to": "/personal-files/:folderId",
+    "sites": [
+     "../aca-shared/store/src/effects/router.effects.ts:123"
+    ]
+   },
+   {
+    "from": "/profile",
+    "to": "/personal-files/:folderId",
+    "sites": [
+     "../aca-shared/store/src/effects/router.effects.ts:123"
+    ]
+   },
+   {
+    "from": "/recent-files",
+    "to": "/personal-files/:folderId",
+    "sites": [
+     "../aca-shared/store/src/effects/router.effects.ts:123"
+    ]
+   },
+   {
+    "from": "/search",
+    "to": "/personal-files/:folderId",
+    "sites": [
+     "../aca-shared/store/src/effects/router.effects.ts:123"
+    ]
+   },
+   {
+    "from": "/search",
+    "to": "/view",
+    "sites": [
+     "src/lib/store/effects/viewer.effects.ts:85"
+    ]
+   },
+   {
+    "from": "/trashcan",
+    "to": "/personal-files/:folderId",
+    "sites": [
+     "../aca-shared/store/src/effects/router.effects.ts:123"
+    ]
+   },
+   {
+    "from": "/view",
+    "to": "/personal-files/:folderId",
+    "sites": [
+     "../aca-shared/store/src/effects/router.effects.ts:123"
+    ]
+   }
+  ]
+ },
+ "ghostfolio": {
+  "appDir": "/Users/kanetran29/personal/uigraph-work/corpus/ghostfolio/apps/client",
+  "pairs": [
+   {
+    "from": "/about/oss-friends",
+    "to": "/start",
+    "sites": [
+     "src/app/core/auth.guard.ts:55"
+    ]
+   },
+   {
+    "from": "/account/access",
+    "to": "/zen",
+    "sites": [
+     "src/app/core/auth.guard.ts:87"
+    ]
+   },
+   {
+    "from": "/account/access/create",
+    "to": "/about/terms-of-service",
+    "sites": [
+     "src/app/components/footer/footer.component.html:61"
+    ]
+   },
+   {
+    "from": "/account/access/create",
+    "to": "/demo",
+    "sites": [
+     "src/app/core/auth.guard.ts:35"
+    ]
+   },
+   {
+    "from": "/accounts/:accountId",
+    "to": "/about/privacy-policy",
+    "sites": [
+     "src/app/components/footer/footer.component.html:54"
+    ]
+   },
+   {
+    "from": "/accounts/:accountId/update",
+    "to": "/home",
+    "sites": [
+     "src/app/components/footer/footer.component.html:4",
+     "src/app/components/header/header.component.ts:356",
+     "src/app/core/auth.guard.ts:94"
+    ]
+   },
+   {
+    "from": "/accounts/:accountId/update",
+    "to": "/register",
+    "sites": [
+     "src/app/app.component.html:7",
+     "src/app/core/auth.guard.ts:39"
+    ]
+   },
+   {
+    "from": "/blog/2021/07/hallo-ghostfolio",
+    "to": "/webauthn",
+    "sites": [
+     "src/app/core/http-response.interceptor.ts:139"
+    ]
+   },
+   {
+    "from": "/blog/2022/01/ghostfolio-first-months-in-open-source",
+    "to": "/pricing",
+    "sites": [
+     "src/app/components/footer/footer.component.html:49",
+     "src/app/core/http-response.interceptor.ts:95",
+     "src/app/pages/blog/2022/01/first-months-in-open-source/first-months-in-open-source-page.html:89"
+    ]
+   },
+   {
+    "from": "/blog/2022/07/ghostfolio-meets-internet-identity",
+    "to": "/about/privacy-policy",
+    "sites": [
+     "src/app/components/footer/footer.component.html:54"
+    ]
+   },
+   {
+    "from": "/blog/2022/07/how-do-i-get-my-finances-in-order",
+    "to": "/markets",
+    "sites": [
+     "src/app/components/footer/footer.component.html:11"
+    ]
+   },
+   {
+    "from": "/blog/2022/12/the-importance-of-tracking-your-personal-finances",
+    "to": "/about/license",
+    "sites": [
+     "src/app/components/footer/footer.component.html:39"
+    ]
+   },
+   {
+    "from": "/blog/2023/09/hacktoberfest-2023",
+    "to": "/accounts/create",
+    "sites": [
+     "../../libs/ui/src/lib/accounts-table/accounts-table.component.ts:191"
+    ]
+   },
+   {
+    "from": "/blog/2023/11/black-week-2023",
+    "to": "/features",
+    "sites": [
+     "src/app/components/footer/footer.component.html:29",
+     "src/app/pages/blog/2023/11/black-week-2023/black-week-2023-page.html:44"
+    ]
+   },
+   {
+    "from": "/blog/2023/11/black-week-2023",
+    "to": "/register",
+    "sites": [
+     "src/app/app.component.html:7",
+     "src/app/core/auth.guard.ts:39"
+    ]
+   },
+   {
+    "from": "/demo",
+    "to": "/webauthn",
+    "sites": [
+     "src/app/core/http-response.interceptor.ts:139"
+    ]
+   },
+   {
+    "from": "/home/holdings",
+    "to": "/accounts/create",
+    "sites": [
+     "../../libs/ui/src/lib/accounts-table/accounts-table.component.ts:191"
+    ]
+   },
+   {
+    "from": "/home/holdings",
+    "to": "/register",
+    "sites": [
+     "src/app/app.component.html:7",
+     "src/app/core/auth.guard.ts:39"
+    ]
+   },
+   {
+    "from": "/home/markets",
+    "to": "/about/license",
+    "sites": [
+     "src/app/components/footer/footer.component.html:39"
+    ]
+   },
+   {
+    "from": "/home/markets",
+    "to": "/demo",
+    "sites": [
+     "src/app/core/auth.guard.ts:35"
+    ]
+   },
+   {
+    "from": "/p/:id",
+    "to": "/about/license",
+    "sites": [
+     "src/app/components/footer/footer.component.html:39"
+    ]
+   },
+   {
+    "from": "/portfolio/activities/:activityId/clone",
+    "to": "/about",
+    "sites": [
+     "src/app/components/footer/footer.component.html:20"
+    ]
+   },
+   {
+    "from": "/portfolio/activities/:activityId/update",
+    "to": "/zen",
+    "sites": [
+     "src/app/core/auth.guard.ts:87"
+    ]
+   },
+   {
+    "from": "/portfolio/allocations",
+    "to": "/register",
+    "sites": [
+     "src/app/app.component.html:7",
+     "src/app/core/auth.guard.ts:39"
+    ]
+   }
+  ]
+ },
+ "k8sdash": {
+  "appDir": "/Users/kanetran29/personal/uigraph-work/corpus/k8sdash/modules/web",
+  "pairs": [
+   {
+    "from": "/",
+    "to": "/error",
+    "sites": [
+     "src/error/handler.ts:65"
+    ]
+   },
+   {
+    "from": "/clusterrole",
+    "to": "/clusterrole/:resourceName",
+    "sites": [
+     "src/common/components/zerostate/template.html:37"
+    ]
+   },
+   {
+    "from": "/clusterrole",
+    "to": "/error",
+    "sites": [
+     "src/error/handler.ts:65"
+    ]
+   },
+   {
+    "from": "/clusterrole/:resourceName",
+    "to": "/error",
+    "sites": [
+     "src/error/handler.ts:65"
+    ]
+   },
+   {
+    "from": "/customresourcedefinition/:crdName",
+    "to": "/customresourcedefinition/:crdName/:objectName",
+    "sites": [
+     "src/common/components/zerostate/template.html:37"
+    ]
+   },
+   {
+    "from": "/job/:resourceNamespace/:resourceName",
+    "to": "/error",
+    "sites": [
+     "src/error/handler.ts:65"
+    ]
+   },
+   {
+    "from": "/namespace/:resourceName",
+    "to": "/create",
+    "sites": [
+     "src/chrome/component.ts:82"
+    ]
+   },
+   {
+    "from": "/replicationcontroller",
+    "to": "/error",
+    "sites": [
+     "src/error/handler.ts:65"
+    ]
+   },
+   {
+    "from": "/secret",
+    "to": "/error",
+    "sites": [
+     "src/error/handler.ts:65"
+    ]
+   },
+   {
+    "from": "/settings",
+    "to": "/error",
+    "sites": [
+     "src/error/handler.ts:65"
+    ]
+   },
+   {
+    "from": "/shell/:resourceNamespace/:resourceName",
+    "to": "/error",
+    "sites": [
+     "src/error/handler.ts:65"
+    ]
+   },
+   {
+    "from": "/storageclass",
+    "to": "/error",
+    "sites": [
+     "src/error/handler.ts:65"
+    ]
+   },
+   {
+    "from": "/storageclass",
+    "to": "/storageclass/:resourceName",
+    "sites": [
+     "src/common/components/zerostate/template.html:37"
+    ]
+   }
+  ]
+ },
+ "bitwarden": {
+  "appDir": "/Users/kanetran29/personal/uigraph-work/corpus/bitwarden/apps/web",
+  "pairs": [
+   {
+    "from": "/2fa",
+    "to": "/set-initial-password",
+    "sites": [
+     "../../libs/auth/src/angular/two-factor-auth/two-factor-auth.component.ts:585"
+    ]
+   },
+   {
+    "from": "/create-organization",
+    "to": "/organizations/:organizationId",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/create-organization",
+    "to": "/organizations/:organizationId/billing/history",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/create-organization",
+    "to": "/organizations/:organizationId/reporting/reports/inactive-two-factor-report",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/create-organization",
+    "to": "/organizations/:organizationId/settings/policies",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/settings/add-plan",
+    "to": "/organizations/:organizationId/groups",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/settings/add-plan",
+    "to": "/organizations/:organizationId/reporting/reports/exposed-passwords-report",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/settings/add-plan",
+    "to": "/organizations/:organizationId/reporting/reports/passkey-report",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/settings/add-plan",
+    "to": "/organizations/:organizationId/reporting/reports/unsecured-websites-report",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/setup/families-for-enterprise",
+    "to": "/organizations/:organizationId/reporting/reports/inactive-two-factor-report",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/setup/families-for-enterprise",
+    "to": "/organizations/:organizationId/reporting/reports/passkey-report",
+    "sites": [
+     "src/app/billing/organizations/organization-plans.component.ts:845"
+    ]
+   },
+   {
+    "from": "/sso",
+    "to": "/set-initial-password",
+    "sites": [
+     "../../libs/auth/src/angular/sso/sso.component.ts:554"
+    ]
+   }
+  ]
+ },
+ "mifos": {
+  "appDir": "/Users/kanetran29/personal/uigraph-work/corpus/mifos",
+  "pairs": [
+   {
+    "from": "/centers/:centerId/savings-accounts/:savingAccountId/charges",
+    "to": "/clients/:clientId/fixed-deposits-accounts/create",
+    "sites": [
+     "src/app/shared/notifications-tray/notifications-tray.component.ts:218"
+    ]
+   },
+   {
+    "from": "/centers/:centerId/savings-accounts/:savingAccountId/dashboard",
+    "to": "/centers/create",
+    "sites": [
+     "src/app/savings/savings-account-view/savings-account-view.component.ts:301"
+    ]
+   },
+   {
+    "from": "/centers/:centerId/savings-accounts/:savingAccountId/notes",
+    "to": "/centers/:centerId/savings-accounts/:savingAccountId/datatables/:datatableName",
+    "sites": [
+     "src/app/savings/savings-account-view/savings-account-view.component.html:220"
+    ]
+   },
+   {
+    "from": "/centers/:centerId/savings-accounts/:savingAccountId/transactions",
+    "to": "/centers/:centerId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view",
+    "sites": [
+     "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205"
+    ]
+   },
+   {
+    "from": "/centers/:centerId/savings-accounts/:savingAccountId/transactions/:id/edit",
+    "to": "/clients/:clientId/shares-accounts/:shareAccountId/dividends",
+    "sites": [
+     "src/app/products/share-products/view-share-product/share-product-general-tab/share-product-general-tab.component.html:14"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/charges/:chargeId",
+    "to": "/templates",
+    "sites": [
+     "src/app/core/shell/toolbar/toolbar.component.html:226"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/client-collateral/:collateralId",
+    "to": "/clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view",
+    "sites": [
+     "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/client-collateral/:collateralId/edit",
+    "to": "/self-service",
+    "sites": [
+     "src/app/users/users.component.html:10",
+     "src/app/zitadel/users/users.component.html:10"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/charges",
+    "to": "/organization",
+    "sites": [
+     "src/app/core/shell/toolbar/toolbar.component.html:217",
+     "src/app/core/shell/toolbar/toolbar.component.ts:212"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/interest-rate-chart",
+    "to": "/centers/:centerId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view",
+    "sites": [
+     "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/transactions/:id",
+    "to": "/clients/:clientId/loans-accounts/:loanId/charges/:id",
+    "sites": [
+     "src/app/clients/clients-view/general-tab/general-tab.component.html:102",
+     "src/app/clients/clients-view/general-tab/general-tab.component.html:41"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/transactions/account-transfers/:standingInstructionsId/view",
+    "to": "/clients/:clientId/loans-accounts/create",
+    "sites": [
+     "src/app/shared/notifications-tray/notifications-tray.component.ts:198"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/loans-accounts/:loanId/loan-documents",
+    "to": "/clients/:clientId/loans-accounts/:loanId/breach-actions",
+    "sites": [
+     "src/app/loans/loans-view/loans-view.component.html:423",
+     "src/app/loans/loans-view/loans-view.component.html:425"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/loans-accounts/:loanId/loan-tranche-details",
+    "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+    "sites": [
+     "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+     "src/app/organization/exchange-rates/exchange-rates.component.html:176",
+     "src/app/organization/offices/view-office/view-office.component.html:11",
+     "src/app/organization/payment-types/payment-types.component.html:97",
+     "src/app/products/fixed-deposit-products/view-fixed-deposit-product/fixed-deposit-general-tab/fixed-deposit-general-tab.component.html:10",
+     "src/app/products/loan-products/view-loan-product/general-tab/general-tab.component.html:13",
+     "src/app/products/recurring-deposit-products/view-recurring-deposit-product/recurring-deposit-general-tab/recurring-deposit-general-tab.component.html:10",
+     "src/app/products/saving-products/view-saving-product/saving-product-general-tab/saving-product-general-tab.component.html:10",
+     "src/app/products/share-products/view-share-product/share-product-general-tab/share-product-general-tab.component.html:10",
+     "src/app/system/configurations/global-configurations-tab/global-configurations-tab.component.html:71",
+     "src/app/system/manage-surveys/view-survey/view-survey.component.html:10",
+     "src/app/system/roles-and-permissions/roles-and-permissions.component.html:58"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/loans-accounts/:loanId/notes",
+    "to": "/clients/create",
+    "sites": [
+     "src/app/loans/loans-view/loans-view.component.ts:808"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/loans-accounts/:loanId/original-schedule",
+    "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/general",
+    "sites": [
+     "src/app/shared/notifications-tray/notifications-tray.component.ts:228"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/loans-accounts/:loanId/repayment-schedule",
+    "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/transfer-funds/:standingInstructionsId/view",
+    "sites": [
+     "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/list-account-transactions",
+    "to": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/datatables/:datatableName",
+    "sites": [
+     "src/app/centers/centers-view/centers-view.component.html:274",
+     "src/app/clients/clients-view/clients-view.component.html:538",
+     "src/app/groups/groups-view/groups-view.component.html:341",
+     "src/app/organization/offices/view-office/view-office.component.html:71",
+     "src/app/products/fixed-deposit-products/view-fixed-deposit-product/view-fixed-deposit-product.component.html:22",
+     "src/app/products/loan-products/view-loan-product/view-loan-product.component.html:23",
+     "src/app/products/recurring-deposit-products/view-recurring-deposit-product/view-recurring-deposit-product.component.html:22",
+     "src/app/products/saving-products/view-saving-product/view-saving-product.component.html:22",
+     "src/app/products/share-products/view-share-product/view-share-product.component.html:22",
+     "src/app/savings/savings-account-view/transactions/view-transaction/view-transaction.component.html:164"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/view",
+    "to": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/edit",
+    "sites": [
+     "src/app/account-transfers/view-standing-instructions/view-standing-instructions.component.html:10"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/view",
+    "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/standing-instructions/:standingInstructionsId/view",
+    "sites": [
+     "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/list-standing-instructions",
+    "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+    "sites": [
+     "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+     "src/app/organization/exchange-rates/exchange-rates.component.html:176",
+     "src/app/organization/offices/view-office/view-office.component.html:11",
+     "src/app/organization/payment-types/payment-types.component.html:97",
+     "src/app/products/fixed-deposit-products/view-fixed-deposit-product/fixed-deposit-general-tab/fixed-deposit-general-tab.component.html:10",
+     "src/app/products/loan-products/view-loan-product/general-tab/general-tab.component.html:13",
+     "src/app/products/recurring-deposit-products/view-recurring-deposit-product/recurring-deposit-general-tab/recurring-deposit-general-tab.component.html:10",
+     "src/app/products/saving-products/view-saving-product/saving-product-general-tab/saving-product-general-tab.component.html:10",
+     "src/app/products/share-products/view-share-product/share-product-general-tab/share-product-general-tab.component.html:10",
+     "src/app/system/configurations/global-configurations-tab/global-configurations-tab.component.html:71",
+     "src/app/system/manage-surveys/view-survey/view-survey.component.html:10",
+     "src/app/system/roles-and-permissions/roles-and-permissions.component.html:58"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/standing-instructions-tab",
+    "to": "/notifications",
+    "sites": [
+     "src/app/core/shell/sidenav/sidenav.component.html:162",
+     "src/app/core/shell/sidenav/sidenav.component.html:163"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/transfer-funds/create-standing-instructions",
+    "to": "/accounting",
+    "sites": [
+     "src/app/core/shell/toolbar/toolbar.component.html:163",
+     "src/app/core/shell/toolbar/toolbar.component.html:52",
+     "src/app/core/shell/toolbar/toolbar.component.html:55",
+     "src/app/core/shell/toolbar/toolbar.component.ts:220"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/savings-accounts/:savingAccountId/datatables/:datatableName",
+    "to": "/clients/create",
+    "sites": [
+     "src/app/savings/savings-account-view/savings-account-view.component.ts:301"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/account-transfers/:transferid",
+    "to": "/self-service",
+    "sites": [
+     "src/app/users/users.component.html:10",
+     "src/app/zitadel/users/users.component.html:10"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/create-standing-instructions",
+    "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+    "sites": [
+     "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+     "src/app/organization/exchange-rates/exchange-rates.component.html:176",
+     "src/app/organization/offices/view-office/view-office.component.html:11",
+     "src/app/organization/payment-types/payment-types.component.html:97",
+     "src/app/products/fixed-deposit-products/view-fixed-deposit-product/fixed-deposit-general-tab/fixed-deposit-general-tab.component.html:10",
+     "src/app/products/loan-products/view-loan-product/general-tab/general-tab.component.html:13",
+     "src/app/products/recurring-deposit-products/view-recurring-deposit-product/recurring-deposit-general-tab/recurring-deposit-general-tab.component.html:10",
+     "src/app/products/saving-products/view-saving-product/saving-product-general-tab/saving-product-general-tab.component.html:10",
+     "src/app/products/share-products/view-share-product/share-product-general-tab/share-product-general-tab.component.html:10",
+     "src/app/system/configurations/global-configurations-tab/global-configurations-tab.component.html:71",
+     "src/app/system/manage-surveys/view-survey/view-survey.component.html:10",
+     "src/app/system/roles-and-permissions/roles-and-permissions.component.html:58"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/savings-accounts/gsim-account/create",
+    "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/standing-instructions/:standingInstructionsId/view",
+    "sites": [
+     "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205"
+    ]
+   },
+   {
+    "from": "/clients/:clientId/shares-accounts/:shareAccountId/general",
+    "to": "/clients/:clientId/shares-accounts/:shareAccountId/actions/:name",
+    "sites": [
+     "src/app/shares/shares-account-view/shares-account-view.component.ts:163"
+    ]
+   },
+   {
+    "from": "/groups/:groupId/loans-accounts/:loanId/breach-schedule",
+    "to": "/organization/exchange-rates/convert",
+    "sites": [
+     "src/app/organization/exchange-rates/exchange-rates.component.html:10"
+    ]
+   },
+   {
+    "from": "/groups/:groupId/loans-accounts/:loanId/term-variations",
+    "to": "/accounting/journal-entries/frequent-postings",
+    "sites": [
+     "src/app/core/shell/sidenav/sidenav.component.html:176"
+    ]
+   },
+   {
+    "from": "/groups/:groupId/loans-accounts/:loanId/term-variations",
+    "to": "/clients",
+    "sites": [
+     "src/app/core/shell/toolbar/toolbar.component.html:150",
+     "src/app/loans/loans-view/loan-account-tab-base.component.ts:23"
+    ]
+   },
+   {
+    "from": "/groups/:groupId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/view",
+    "to": "/groups/:groupId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/list-account-transactions",
+    "sites": [
+     "src/app/account-transfers/view-standing-instructions/view-standing-instructions.component.html:14"
+    ]
+   },
+   {
+    "from": "/groups/:groupId/savings-accounts/:savingAccountId/transfer-funds/create-standing-instructions",
+    "to": "/groups/:groupId/loans-accounts/:loanId/notes",
+    "sites": [
+     "src/app/centers/centers-view/centers-view.component.html:257",
+     "src/app/clients/clients-view/clients-view.component.html:482",
+     "src/app/groups/groups-view/groups-view.component.html:312"
+    ]
+   },
+   {
+    "from": "/loans/:loanId/actions/:action",
+    "to": "/loans/:loanId/notes",
+    "sites": [
+     "src/app/centers/centers-view/centers-view.component.html:257",
+     "src/app/clients/clients-view/clients-view.component.html:482",
+     "src/app/groups/groups-view/groups-view.component.html:312",
+     "src/app/loans/loans-view/loan-account-actions/loan-account-actions-base.component.ts:49"
+    ]
+   },
+   {
+    "from": "/loans/:loanId/breach-schedule",
+    "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+    "sites": [
+     "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+     "src/app/organization/exchange-rates/exchange-rates.component.html:176",
+     "src/app/organization/offices/view-office/view-office.component.html:11",
+     "src/app/organization/payment-types/payment-types.component.html:97",
+     "src/app/products/fixed-deposit-products/view-fixed-deposit-product/fixed-deposit-general-tab/fixed-deposit-general-tab.component.html:10",
+     "src/app/products/loan-products/view-loan-product/general-tab/general-tab.component.html:13",
+     "src/app/products/recurring-deposit-products/view-recurring-deposit-product/recurring-deposit-general-tab/recurring-deposit-general-tab.component.html:10",
+     "src/app/products/saving-products/view-saving-product/saving-product-general-tab/saving-product-general-tab.component.html:10",
+     "src/app/products/share-products/view-share-product/share-product-general-tab/share-product-general-tab.component.html:10",
+     "src/app/system/configurations/global-configurations-tab/global-configurations-tab.component.html:71",
+     "src/app/system/manage-surveys/view-survey/view-survey.component.html:10",
+     "src/app/system/roles-and-permissions/roles-and-permissions.component.html:58"
+    ]
+   },
+   {
+    "from": "/loans/:loanId/charges",
+    "to": "/loans/:loanId/repayment-schedule",
+    "sites": [
+     "src/app/loans/loans-view/loans-view.component.html:372"
+    ]
+   },
+   {
+    "from": "/loans/:loanId/charges/:id",
+    "to": "/loans/:loanId/charges/:id/adjustment",
+    "sites": [
+     "src/app/loans/loans-view/view-charge/view-charge.component.ts:245"
+    ]
+   },
+   {
+    "from": "/loans/:loanId/charges/:id/adjustment",
+    "to": "/loans/:loanId/charges/:id",
+    "sites": [
+     "src/app/clients/clients-view/general-tab/general-tab.component.html:102",
+     "src/app/clients/clients-view/general-tab/general-tab.component.html:41",
+     "src/app/loans/loans-view/loan-account-actions/loan-account-actions-base.component.ts:49"
+    ]
+   },
+   {
+    "from": "/loans/:loanId/notes",
+    "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+    "sites": [
+     "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+     "src/app/organization/exchange-rates/exchange-rates.component.html:176",
+     "src/app/organization/offices/view-office/view-office.component.html:11",
+     "src/app/organization/payment-types/payment-types.component.html:97",
+     "src/app/products/fixed-deposit-products/view-fixed-deposit-product/fixed-deposit-general-tab/fixed-deposit-general-tab.component.html:10",
+     "src/app/products/loan-products/view-loan-product/general-tab/general-tab.component.html:13",
+     "src/app/products/recurring-deposit-products/view-recurring-deposit-product/recurring-deposit-general-tab/recurring-deposit-general-tab.component.html:10",
+     "src/app/products/saving-products/view-saving-product/saving-product-general-tab/saving-product-general-tab.component.html:10",
+     "src/app/products/share-products/view-share-product/share-product-general-tab/share-product-general-tab.component.html:10",
+     "src/app/system/configurations/global-configurations-tab/global-configurations-tab.component.html:71",
+     "src/app/system/manage-surveys/view-survey/view-survey.component.html:10",
+     "src/app/system/roles-and-permissions/roles-and-permissions.component.html:58"
+    ]
+   },
+   {
+    "from": "/loans/:loanId/transactions/:id",
+    "to": "/loans/:loanId/notes",
+    "sites": [
+     "src/app/centers/centers-view/centers-view.component.html:257",
+     "src/app/clients/clients-view/clients-view.component.html:482",
+     "src/app/groups/groups-view/groups-view.component.html:312",
+     "src/app/loans/loans-view/loan-account-actions/loan-account-actions-base.component.ts:49"
+    ]
+   },
+   {
+    "from": "/loans/:loanId/transactions/:id",
+    "to": "/loans/:loanId/transactions",
+    "sites": [
+     "src/app/loans/loans-view/transactions/view-transaction/view-transaction.component.html:248",
+     "src/app/loans/loans-view/transactions/view-transaction/view-transaction.component.ts:294"
+    ]
+   },
+   {
+    "from": "/loans/:loanId/transfer-funds/:standingInstructionsId/list-account-transactions",
+    "to": "/settings",
+    "sites": [
+     "src/app/core/shell/sidenav/sidenav.component.html:29",
+     "src/app/core/shell/sidenav/sidenav.component.html:33",
+     "src/app/core/shell/toolbar/toolbar.component.html:251"
+    ]
+   },
+   {
+    "from": "/loans/glim-account/create",
+    "to": "/loans/:loanId/notes",
+    "sites": [
+     "src/app/centers/centers-view/centers-view.component.html:257",
+     "src/app/clients/clients-view/clients-view.component.html:482",
+     "src/app/groups/groups-view/groups-view.component.html:312",
+     "src/app/loans/glim-account/create-glim-account/create-glim-account.component.ts:313"
+    ]
+   },
+   {
+    "from": "/loans/glim-account/create",
+    "to": "/loans/:loanId/original-schedule",
+    "sites": [
+     "src/app/loans/glim-account/create-glim-account/create-glim-account.component.ts:313"
+    ]
+   },
+   {
+    "from": "/organization",
+    "to": "/organization/bulk-import",
+    "sites": [
+     "src/app/organization/organization.component.html:561"
+    ]
+   },
+   {
+    "from": "/organization",
+    "to": "/organization/provisioning-criteria",
+    "sites": [
+     "src/app/organization/organization.component.html:213"
+    ]
+   },
+   {
+    "from": "/organization/holidays/:id",
+    "to": "/groups",
+    "sites": [
+     "src/app/core/shell/toolbar/toolbar.component.html:156"
+    ]
+   },
+   {
+    "from": "/organization/manage-funds/create",
+    "to": "/clients/:clientId/loans-accounts/create",
+    "sites": [
+     "src/app/shared/notifications-tray/notifications-tray.component.ts:198"
+    ]
+   },
+   {
+    "from": "/products/loan-products/agriculture-loan",
+    "to": "/products/loan-products/mortgage-loan",
+    "sites": [
+     "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536"
+    ]
+   },
+   {
+    "from": "/products/loan-products/credit-card-emi-loan",
+    "to": "/products/loan-products/gold-loan",
+    "sites": [
+     "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536"
+    ]
+   },
+   {
+    "from": "/products/loan-products/credit-card-emi-loan",
+    "to": "/products/loan-products/home-loan",
+    "sites": [
+     "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536"
+    ]
+   },
+   {
+    "from": "/products/loan-products/home-loan",
+    "to": "/products/loan-products/create",
+    "sites": [
+     "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536"
+    ]
+   },
+   {
+    "from": "/products/loan-products/loan-against-securities",
+    "to": "/products/loan-products/personal-loan",
+    "sites": [
+     "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536"
+    ]
+   },
+   {
+    "from": "/products/loan-products/personal-loan",
+    "to": "/products/loan-products/jlg-loan",
+    "sites": [
+     "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536"
+    ]
+   },
+   {
+    "from": "/products/loan-products/two-wheeler-loan",
+    "to": "/products/loan-products/personal-loan",
+    "sites": [
+     "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536"
+    ]
+   },
+   {
+    "from": "/products/recurring-deposit-products/create",
+    "to": "/products/recurring-deposit-products/:productId/general",
+    "sites": [
+     "src/app/products/recurring-deposit-products/create-recurring-deposit-product/create-recurring-deposit-product.component.ts:151"
+    ]
+   },
+   {
+    "from": "/settings",
+    "to": "/accounting/journal-entries/create",
+    "sites": [
+     "src/app/core/shell/sidenav/sidenav.component.html:189"
+    ]
+   },
+   {
+    "from": "/system/hooks/:id/edit",
+    "to": "/system/hooks/create",
+    "sites": [
+     "src/app/system/manage-hooks/edit-hook/edit-hook.component.html:180",
+     "src/app/system/manage-hooks/edit-hook/edit-hook.component.ts:294"
+    ]
+   },
+   {
+    "from": "/system/surveys/:id",
+    "to": "/groups",
+    "sites": [
+     "src/app/core/shell/toolbar/toolbar.component.html:156"
+    ]
+   },
+   {
+    "from": "/system/system-information",
+    "to": "/clients",
+    "sites": [
+     "src/app/core/shell/toolbar/toolbar.component.html:150"
+    ]
+   }
+  ]
+ }
+}

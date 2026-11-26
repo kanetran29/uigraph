@@ -1,0 +1,62 @@
+{
+ "miss": {
+  "items": 5,
+  "agree": 4,
+  "disagree": 1,
+  "undecided": 0,
+  "unanswered": 0
+ },
+ "real": {
+  "items": 30,
+  "agree": 29,
+  "disagree": 1,
+  "undecided": 0,
+  "unanswered": 0
+ },
+ "spurious": {
+  "items": 11,
+  "agree": 11,
+  "disagree": 0,
+  "undecided": 0,
+  "unanswered": 0
+ },
+ "decoy": {
+  "items": 8,
+  "agree": 7,
+  "disagree": 1,
+  "undecided": 0,
+  "unanswered": 0
+ },
+ "disagreements": [
+  {
+   "id": "976b48ffd1",
+   "app": "event-booking-mean",
+   "from": "/my-Events",
+   "to": "/",
+   "kind": "decoy",
+   "expected": "spurious",
+   "reader": "real",
+   "reason": "src/app/user/login/login.component.ts:33 — The cited LoginComponent is not the witness, but header.component.html:13 renders Home href=\"\" on the shared Layout. src/index.html:6 sets base href=\"/\", so that anchor resolves to the root."
+  },
+  {
+   "id": "e7c9a1e17c",
+   "app": "ever-traduora",
+   "from": "/projects/:projectId",
+   "to": "/projects/:projectId/translations/:localeCode",
+   "kind": "miss",
+   "expected": "real",
+   "reader": "spurious",
+   "reason": "projects.module.ts:48 redirects bare :projectId to translations before any user can stay there. Locale cards at project-locales.component.html:17 are on /translations, not the bare source."
+  },
+  {
+   "id": "e9f0792924",
+   "app": "ever-traduora",
+   "from": "/projects/:projectId",
+   "to": "/projects/:projectId/labels",
+   "kind": "real",
+   "expected": "real",
+   "reader": "spurious",
+   "reason": "src/app/projects/components/project-container/project-container.component.html:50 — projects.module.ts:48 redirects bare :projectId to translations; the labels link is available on the resulting child screen, not while remaining at the bare redirect URL."
+  }
+ ]
+}

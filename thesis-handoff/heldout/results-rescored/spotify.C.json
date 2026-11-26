@@ -1,0 +1,454 @@
+{
+  "appDir": "/Users/kanetran29/personal/uigraph-work/heldout/spotify/apps/angular-spotify",
+  "db": "/Users/kanetran29/personal/uigraph-work/heldout/spotify.attr.db",
+  "filesParsed": 447,
+  "declaredRoutesTotal": 35,
+  "byKind": {
+    "SCREEN": 15,
+    "PREFIX": 18,
+    "REDIRECT": 2
+  },
+  "uniqueScreenPaths": 14,
+  "guardedScreenPaths": 0,
+  "blindSpots": [],
+  "excluded": {
+    "storybookFiles": 0
+  },
+  "comparison": {
+    "declaredScreens": 14,
+    "graphNodes": 0,
+    "matched": 0,
+    "coverage": 0,
+    "missing": [
+      {
+        "path": "/",
+        "at": "../../libs/web/home/feature/src/lib/home.module.ts:22",
+        "guards": []
+      },
+      {
+        "path": "/browse",
+        "at": "../../libs/web/browse/feature/categories/src/lib/categories.module.ts:13",
+        "guards": []
+      },
+      {
+        "path": "/browse/:categoryId",
+        "at": "../../libs/web/browse/feature/category/src/lib/category.module.ts:15",
+        "guards": []
+      },
+      {
+        "path": "/search",
+        "at": "../../libs/web/search/feature/src/lib/search.module.ts:25",
+        "guards": []
+      },
+      {
+        "path": "/collection/playlists",
+        "at": "../../libs/web/playlist/feature/list/src/lib/playlists.module.ts:12",
+        "guards": []
+      },
+      {
+        "path": "/collection/tracks",
+        "at": "../../libs/web/tracks/feature/src/lib/tracks.module.ts:17",
+        "guards": []
+      },
+      {
+        "path": "/playlist/:playlistId",
+        "at": "../../libs/web/playlist/feature/detail/src/lib/playlist.module.ts:26",
+        "guards": []
+      },
+      {
+        "path": "/albums",
+        "at": "../../libs/web/album/feature/list/src/lib/albums.module.ts:15",
+        "guards": []
+      },
+      {
+        "path": "/albums/:albumId",
+        "at": "../../libs/web/album/feature/detail/src/lib/album.module.ts:21",
+        "guards": []
+      },
+      {
+        "path": "/artist/:artistId",
+        "at": "../../libs/web/artist/feature/src/lib/artist.module.ts:15",
+        "guards": []
+      },
+      {
+        "path": "/container-queries",
+        "at": "../../libs/web/container-queries/src/lib/container-queries.routes.ts:13",
+        "guards": []
+      },
+      {
+        "path": "/future-responsive",
+        "at": "../../libs/web/future-responsive/src/lib/future-responsive.routes.ts:5",
+        "guards": []
+      },
+      {
+        "path": "/visualizer",
+        "at": "../../libs/web/visualizer/feature/src/lib/visualizer.module.ts:14",
+        "guards": []
+      },
+      {
+        "path": "/lyrics",
+        "at": "../../libs/web/lyrics/feature/src/lib/lyrics.module.ts:14",
+        "guards": []
+      }
+    ],
+    "extraNodes": []
+  },
+  "routes": [
+    {
+      "path": "/",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 6,
+      "component": "LayoutComponent",
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 10,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/home/feature/src/lib/home.module.ts",
+      "line": 22,
+      "component": "HomeComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/browse",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 14,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/browse",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/browse/feature/shell/src/lib/browse-shell.module.ts",
+      "line": 20,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/browse",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/browse/feature/categories/src/lib/categories.module.ts",
+      "line": 13,
+      "component": "CategoriesComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/browse/:categoryId",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/browse/feature/shell/src/lib/browse-shell.module.ts",
+      "line": 25,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/browse/:categoryId",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/browse/feature/category/src/lib/category.module.ts",
+      "line": 15,
+      "component": "CategoryComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/search",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 19,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/search",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/search/feature/src/lib/search.module.ts",
+      "line": 25,
+      "component": "SearchComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/collection/playlists",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 23,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/collection/playlists",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/playlist/feature/list/src/lib/playlists.module.ts",
+      "line": 12,
+      "component": "PlaylistsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/collection/tracks",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 28,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/collection/tracks",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/tracks/feature/src/lib/tracks.module.ts",
+      "line": 17,
+      "component": "TracksComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/playlist",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 32,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/playlist/:playlistId",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/playlist/feature/detail/src/lib/playlist.module.ts",
+      "line": 26,
+      "component": "PlaylistComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/albums",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 37,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/albums",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/album/feature/shell/src/lib/album-shell.module.ts",
+      "line": 16,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/albums",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/album/feature/list/src/lib/albums.module.ts",
+      "line": 15,
+      "component": "AlbumsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/albums/:albumId",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/album/feature/shell/src/lib/album-shell.module.ts",
+      "line": 21,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/albums/:albumId",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/album/feature/detail/src/lib/album.module.ts",
+      "line": 21,
+      "component": "AlbumComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/artist",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 42,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/artist/:artistId",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/artist/feature/src/lib/artist.module.ts",
+      "line": 15,
+      "component": "ArtistComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/container-queries",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 46,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/container-queries",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/container-queries/src/lib/container-queries.routes.ts",
+      "line": 13,
+      "component": "./container-queries.component",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/container-queries/:albumId",
+      "kind": "PREFIX",
+      "guards": [
+        "[containerQueriesDetailGuard]"
+      ],
+      "file": "../../libs/web/container-queries/src/lib/container-queries.routes.ts",
+      "line": 18,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/future-responsive",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 51,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/future-responsive",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/future-responsive/src/lib/future-responsive.routes.ts",
+      "line": 5,
+      "component": "./future-responsive.component",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/future-responsive/:albumId",
+      "kind": "PREFIX",
+      "guards": [
+        "[redirectAlbumDetailGuard]"
+      ],
+      "file": "../../libs/web/future-responsive/src/lib/future-responsive.routes.ts",
+      "line": 10,
+      "component": null,
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/visualizer",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 56,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/visualizer",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/visualizer/feature/src/lib/visualizer.module.ts",
+      "line": 14,
+      "component": "VisualizerComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/lyrics",
+      "kind": "PREFIX",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 61,
+      "component": null,
+      "constantPath": false,
+      "lazy": false
+    },
+    {
+      "path": "/lyrics",
+      "kind": "SCREEN",
+      "guards": [],
+      "file": "../../libs/web/lyrics/feature/src/lib/lyrics.module.ts",
+      "line": 14,
+      "component": "LyricsComponent",
+      "constantPath": false,
+      "lazy": true
+    },
+    {
+      "path": "/collection",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 66,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "collection/playlists"
+    },
+    {
+      "path": "/",
+      "kind": "REDIRECT",
+      "guards": [],
+      "file": "../../libs/web/shell/feature/src/lib/web-shell.routes.ts",
+      "line": 73,
+      "component": null,
+      "constantPath": false,
+      "lazy": false,
+      "redirectTo": "collection"
+    }
+  ]
+}

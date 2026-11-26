@@ -1,0 +1,756 @@
+{
+  "harnessVersion": "mutate 1.9.2",
+  "extractor": "% Extractor bf1c3da, packages/ clean, harness with uncommitted changes when generated.",
+  "repoRoot": "/Users/kanetran29/personal/uigraph-work/corpus-rq4/realworld",
+  "appDir": "/Users/kanetran29/personal/uigraph-work/corpus-rq4/realworld",
+  "attribution": true,
+  "seed": 20261021,
+  "quota": 8,
+  "baseline": {
+    "nodes": 12,
+    "edges": 61,
+    "routes": 10
+  },
+  "discovered": {
+    "RENAME_PATH": 6,
+    "REMOVE_GUARD": 5,
+    "CHANGE_NAV_TARGET": 9,
+    "DELETE_ROUTERLINK": 6
+  },
+  "sampled": {
+    "CHANGE_NAV_TARGET": 8,
+    "DELETE_ROUTERLINK": 6,
+    "REMOVE_GUARD": 5,
+    "RENAME_PATH": 6
+  },
+  "perOperator": {
+    "CHANGE_NAV_TARGET": {
+      "discovered": 9,
+      "sampled": 8,
+      "detected": 8,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 0,
+      "broke": 0,
+      "skip": 0
+    },
+    "DELETE_ROUTERLINK": {
+      "discovered": 6,
+      "sampled": 6,
+      "detected": 6,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 0,
+      "broke": 0,
+      "skip": 0
+    },
+    "REMOVE_GUARD": {
+      "discovered": 5,
+      "sampled": 5,
+      "detected": 5,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 0,
+      "broke": 0,
+      "skip": 0
+    },
+    "RENAME_PATH": {
+      "discovered": 6,
+      "sampled": 6,
+      "detected": 6,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 0,
+      "broke": 0,
+      "skip": 0
+    }
+  },
+  "detectionRate": 1,
+  "scored": 25,
+  "detected": 25,
+  "results": [
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/features/article/pages/article/article.component.ts",
+      "line": 117,
+      "subject": "/ => /settings",
+      "predict": "the edges this line witnesses go to /settings and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/article/:slug -> /settings (navigate)"
+        ],
+        "edgesRemoved": [
+          "/article/:slug -> / (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/features/profile/components/follow-button.component.ts",
+      "line": 59,
+      "subject": "/login => /editor",
+      "predict": "the edges this line witnesses go to /editor and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 6,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/article/:slug -> /editor (navigate)",
+          "/profile/:username -> /editor (navigate)",
+          "/profile/:username/favorites -> /editor (navigate)"
+        ],
+        "edgesRemoved": [
+          "/article/:slug -> /login (navigate)",
+          "/profile/:username -> /login (navigate)",
+          "/profile/:username/favorites -> /login (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/features/article/pages/editor/editor.component.ts",
+      "line": 89,
+      "subject": "/article => /register",
+      "predict": "the edges this line witnesses go to /register and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/editor -> /register (navigate)",
+          "/editor/:slug -> /register (navigate)"
+        ],
+        "edgesRemoved": [
+          "/editor -> /article/:slug (navigate)",
+          "/editor/:slug -> /article/:slug (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/features/settings/settings.component.ts",
+      "line": 72,
+      "subject": "/profile => /login",
+      "predict": "the edges this line witnesses go to /login and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/settings -> /login (navigate)"
+        ],
+        "edgesRemoved": [
+          "/settings -> /profile/:username (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/features/article/components/favorite-button.component.ts",
+      "line": 57,
+      "subject": "/register => /editor",
+      "predict": "the edges this line witnesses go to /editor and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 10,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/article/:slug -> /editor (navigate)",
+          "/profile/:username -> /editor (navigate)",
+          "/profile/:username/favorites -> /editor (navigate)",
+          "/ -> /editor (navigate)"
+        ],
+        "edgesRemoved": [
+          "/article/:slug -> /register (navigate)",
+          "/profile/:username -> /register (navigate)",
+          "/profile/:username/favorites -> /register (navigate)",
+          "/ -> /register (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/core/auth/services/user.service.ts",
+      "line": 86,
+      "subject": "/ => /editor",
+      "predict": "the edges this line witnesses go to /editor and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/settings -> /editor (navigate)"
+        ],
+        "edgesRemoved": [
+          "/settings -> / (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/features/article/pages/home/home.component.ts",
+      "line": 53,
+      "subject": "/login => /editor",
+      "predict": "the edges this line witnesses go to /editor and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/ -> /editor (navigate)",
+          "/tag/:tag -> /editor (navigate)"
+        ],
+        "edgesRemoved": [
+          "/ -> /login (navigate)",
+          "/tag/:tag -> /login (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/app/core/auth/auth.component.ts",
+      "line": 76,
+      "subject": "/ => /register",
+      "predict": "the edges this line witnesses go to /register and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/login -> /register (navigate)",
+          "/register -> /register (navigate)"
+        ],
+        "edgesRemoved": [
+          "/login -> / (navigate)",
+          "/register -> / (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/core/layout/header.component.html",
+      "line": 14,
+      "subject": "/login",
+      "predict": "the graph stops citing this line, and the edge to /login disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/core/layout/header.component.html:14"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "n_scope_shell -> /login (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/core/layout/header.component.html",
+      "line": 39,
+      "subject": "/settings",
+      "predict": "the graph stops citing this line, and the edge to /settings disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/core/layout/header.component.html:39"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/core/layout/header.component.html",
+      "line": 71,
+      "subject": "/settings",
+      "predict": "the graph stops citing this line, and the edge to /settings disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/core/layout/header.component.html:71"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/core/layout/header.component.html",
+      "line": 18,
+      "subject": "/register",
+      "predict": "the graph stops citing this line, and the edge to /register disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/core/layout/header.component.html:18"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "n_scope_shell -> /register (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/core/layout/header.component.html",
+      "line": 33,
+      "subject": "/editor",
+      "predict": "the graph stops citing this line, and the edge to /editor disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/core/layout/header.component.html:33"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "DELETE_ROUTERLINK",
+      "file": "src/app/core/layout/header.component.html",
+      "line": 65,
+      "subject": "/editor",
+      "predict": "the graph stops citing this line, and the edge to /editor disappears unless another construct also produces it",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/core/layout/header.component.html:65"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/app.routes.ts",
+      "line": 26,
+      "subject": "path \"login\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 9,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/ -> /login: guard fn#ddb96242->null, modality may->may",
+          "/tag/:tag -> /login: guard fn#ddb96242->null, modality may->may",
+          "/login -> /login: guard fn#ddb96242->null, modality may->may",
+          "/register -> /login: guard fn#ddb96242->null, modality may->may",
+          "/article/:slug -> /login: guard fn#ddb96242->null, modality may->may",
+          "/article/:slug -> /login: guard fn#ddb96242->null, modality may->may",
+          "/profile/:username -> /login: guard fn#ddb96242->null, modality may->may",
+          "/profile/:username/favorites -> /login: guard fn#ddb96242->null, modality may->may",
+          "n_scope_shell -> /login: guard fn#ddb96242->null, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/app.routes.ts",
+      "line": 48,
+      "subject": "path \"\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "n_scope_shell -> /editor: guard requireAuth->null, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/app.routes.ts",
+      "line": 36,
+      "subject": "path \"settings\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 3,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/profile/:username -> /settings: guard requireAuth->null, modality may->may",
+          "n_scope_subtree__n_profile_username -> /settings: guard requireAuth->null, modality may->may",
+          "n_scope_shell -> /settings: guard requireAuth->null, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/app.routes.ts",
+      "line": 31,
+      "subject": "path \"register\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 9,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/login -> /register: guard fn#ddb96242->null, modality may->may",
+          "/register -> /register: guard fn#ddb96242->null, modality may->may",
+          "/article/:slug -> /register: guard fn#ddb96242->null, modality may->may",
+          "/article/:slug -> /register: guard fn#ddb96242->null, modality may->may",
+          "/profile/:username -> /register: guard fn#ddb96242->null, modality may->may",
+          "/profile/:username/favorites -> /register: guard fn#ddb96242->null, modality may->may",
+          "/ -> /register: guard fn#ddb96242->null, modality may->may",
+          "/tag/:tag -> /register: guard fn#ddb96242->null, modality may->may",
+          "n_scope_shell -> /register: guard fn#ddb96242->null, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/app/app.routes.ts",
+      "line": 53,
+      "subject": "path \":slug\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/article/:slug -> /editor/:slug: guard requireAuth->null, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/app.routes.ts",
+      "line": 34,
+      "subject": "settings",
+      "predict": "a node route containing \"settings\" becomes \"settings-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 14,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/features/profile/pages/profile/profile.component.html:23",
+          "src/app/core/layout/header.component.html:39",
+          "src/app/core/layout/header.component.html:71"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/settings-mutated"
+        ],
+        "nodesRemoved": [
+          "/settings"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/settings-mutated -> /profile/:username (navigate)",
+          "/settings-mutated -> / (click:routerLink)",
+          "/settings-mutated -> / (navigate)"
+        ],
+        "edgesRemoved": [
+          "/settings -> /profile/:username (navigate)",
+          "/profile/:username -> /settings (click:routerLink)",
+          "n_scope_subtree__n_profile_username -> /settings (click:routerLink)",
+          "/settings -> / (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/app.routes.ts",
+      "line": 39,
+      "subject": "profile",
+      "predict": "a node route containing \"profile\" becomes \"profile-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 46,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/features/settings/settings.component.ts:72",
+          "src/app/features/profile/pages/profile/profile.component.html:42",
+          "src/app/features/article/components/article-meta.component.ts:11",
+          "src/app/features/article/components/article-meta.component.ts:16",
+          "src/app/features/profile/pages/profile/profile.component.html:52",
+          "src/app/features/article/components/article-comment.component.ts:21",
+          "src/app/features/article/components/article-comment.component.ts:25",
+          "src/app/core/layout/header.component.html:46"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/profile-mutated/:username",
+          "/profile-mutated/:username/favorites",
+          "n_scope_subtree__n_profile-mutated_username"
+        ],
+        "nodesRemoved": [
+          "/profile/:username",
+          "/profile/:username/favorites",
+          "n_scope_subtree__n_profile_username"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/profile-mutated/:username -> /settings (click:routerLink)",
+          "n_scope_subtree__n_profile-mutated_username -> /settings (click:routerLink)",
+          "n_scope_subtree__n_profile-mutated_username -> / (click:routerLink)",
+          "/profile-mutated/:username -> /article/:slug (click:routerLink)"
+        ],
+        "edgesRemoved": [
+          "/settings -> /profile/:username (navigate)",
+          "/profile/:username -> /settings (click:routerLink)",
+          "/profile/:username -> /profile/:username (click:routerLink)",
+          "/profile/:username -> /profile/:username/favorites (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/features/profile/profile.routes.ts",
+      "line": 17,
+      "subject": "favorites",
+      "predict": "a node route containing \"favorites\" becomes \"favorites-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 15,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/features/profile/pages/profile/profile.component.html:52"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/profile/:username/favorites-mutated"
+        ],
+        "nodesRemoved": [
+          "/profile/:username/favorites"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/profile/:username/favorites-mutated -> /article/:slug (click:routerLink)",
+          "/profile/:username/favorites-mutated -> /profile/:username (click:routerLink)",
+          "/profile/:username/favorites-mutated -> /register (navigate)",
+          "/profile/:username/favorites-mutated -> /login (navigate)"
+        ],
+        "edgesRemoved": [
+          "/profile/:username -> /profile/:username/favorites (click:routerLink)",
+          "n_scope_subtree__n_profile_username -> /profile/:username/favorites (click:routerLink)",
+          "/profile/:username/favorites -> /article/:slug (click:routerLink)",
+          "/profile/:username/favorites -> /profile/:username (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/app.routes.ts",
+      "line": 43,
+      "subject": "editor",
+      "predict": "a node route containing \"editor\" becomes \"editor-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 22,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/features/article/pages/article/article.component.html:19",
+          "src/app/features/article/pages/article/article.component.html:66",
+          "src/app/core/layout/header.component.html:33",
+          "src/app/core/layout/header.component.html:65"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/editor-mutated",
+          "/editor-mutated/:slug"
+        ],
+        "nodesRemoved": [
+          "/editor",
+          "/editor/:slug"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/editor-mutated -> / (navigate)",
+          "/editor-mutated -> /article/:slug (navigate)",
+          "/editor-mutated/:slug -> / (navigate)",
+          "/editor-mutated/:slug -> /article/:slug (navigate)"
+        ],
+        "edgesRemoved": [
+          "/editor -> / (navigate)",
+          "/editor -> /article/:slug (navigate)",
+          "/editor/:slug -> / (navigate)",
+          "/editor/:slug -> /article/:slug (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/app.routes.ts",
+      "line": 24,
+      "subject": "login",
+      "predict": "a node route containing \"login\" becomes \"login-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 21,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/features/article/pages/home/home.component.ts:53",
+          "src/app/core/auth/auth.component.html:8",
+          "src/app/features/profile/components/follow-button.component.ts:59",
+          "src/app/core/layout/header.component.html:14"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/login-mutated"
+        ],
+        "nodesRemoved": [
+          "/login"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/login-mutated -> /register (click:routerLink)",
+          "/login-mutated -> / (navigate)",
+          "/login-mutated -> / (click:routerLink)"
+        ],
+        "edgesRemoved": [
+          "/ -> /login (navigate)",
+          "/tag/:tag -> /login (navigate)",
+          "/login -> /login (click:routerLink)",
+          "/login -> /register (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/app/app.routes.ts",
+      "line": 29,
+      "subject": "register",
+      "predict": "a node route containing \"register\" becomes \"register-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 20,
+      "delta": {
+        "witnessLinesRemoved": [
+          "src/app/core/auth/auth.component.html:12",
+          "src/app/features/article/components/favorite-button.component.ts:57",
+          "src/app/core/layout/header.component.html:18"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/register-mutated"
+        ],
+        "nodesRemoved": [
+          "/register"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/register-mutated -> /login (click:routerLink)",
+          "/register-mutated -> / (navigate)",
+          "/register-mutated -> / (click:routerLink)"
+        ],
+        "edgesRemoved": [
+          "/login -> /register (click:routerLink)",
+          "/register -> /login (click:routerLink)",
+          "/register -> /register (click:routerLink)",
+          "/register -> / (navigate)"
+        ],
+        "guardChanged": []
+      }
+    }
+  ]
+}

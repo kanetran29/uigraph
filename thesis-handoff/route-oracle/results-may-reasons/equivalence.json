@@ -1,0 +1,42 @@
+{
+  "comparison": "graph doc of flagged DB with every reasons key deleted vs graph doc of corpus DB, deep-equal and text-equal",
+  "apps": {
+    "realworld": {
+      "identical": true,
+      "textIdentical": true,
+      "mayWitnesses": 72,
+      "mayWithoutReasons": 0
+    },
+    "alfresco": {
+      "identical": true,
+      "textIdentical": true,
+      "mayWitnesses": 45,
+      "mayWithoutReasons": 0
+    },
+    "ghostfolio": {
+      "identical": true,
+      "textIdentical": true,
+      "mayWitnesses": 879,
+      "mayWithoutReasons": 0
+    },
+    "k8sdash": {
+      "identical": true,
+      "textIdentical": true,
+      "mayWitnesses": 284,
+      "mayWithoutReasons": 0
+    },
+    "bitwarden": {
+      "identical": true,
+      "textIdentical": true,
+      "mayWitnesses": 921,
+      "mayWithoutReasons": 0
+    },
+    "mifos": {
+      "identical": true,
+      "textIdentical": true,
+      "mayWitnesses": 45428,
+      "mayWithoutReasons": 0
+    }
+  },
+  "unsetRealworldGraphByteIdentical": true
+}

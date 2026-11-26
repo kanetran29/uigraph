@@ -1,0 +1,239 @@
+{
+ "sheet": "/Users/kanetran29/personal/uigraph/thesis-handoff/author-blind/must-sheet.json",
+ "verdicts": {
+  "087acf8d1a": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/chrome/component.ts:82 — chrome/template.html renders the toolbar link/button outside the loading switch; chrome/component.ts resolves the absolute target. chrome/routing.ts retains the existing authenticated shell; target has no additional blocker.",
+   "at": "2026-11-12T08:17:23.840990Z"
+  },
+  "18c532857b": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/system/system.component.html:294 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841124Z"
+  },
+  "2b1f6a578a": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/system/system.component.html:606 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841126Z"
+  },
+  "2b44d95556": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/groups/create-group/create-group.component.html:169 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841127Z"
+  },
+  "33d021d882": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/organization/working-days/working-days.component.html:45 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841129Z"
+  },
+  "3f2e635a2f": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/accounting/accounting.component.html:212 — Source and route declarations establish the target when this conditional trigger is available. Ancestor mat-list-item requires READ_ACCOUNTINGRULE; accounting-routing.module.ts also resolves the target list.",
+   "at": "2026-11-12T08:17:23.841130Z"
+  },
+  "4e62659a74": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/centers/create-center/create-center.component.html:163 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841131Z"
+  },
+  "579717348c": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/organization/password-preferences/password-preferences.component.html:35 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841132Z"
+  },
+  "5a711b55c4": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/system/system.component.html:572 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841133Z"
+  },
+  "5e92b4d347": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/accounting/accounting-rules/view-rule/view-rule.component.html:11 — Source and route declarations establish the target when this conditional trigger is available. UPDATE_ACCOUNTINGRULE condition and edit target resolver in accounting-routing.module.ts.",
+   "at": "2026-11-12T08:17:23.841134Z"
+  },
+  "5ec3e5ae6c": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/chrome/template.html:30 — chrome/template.html renders the toolbar link/button outside the loading switch; chrome/component.ts resolves the absolute target. chrome/routing.ts retains the existing authenticated shell; target has no additional blocker.",
+   "at": "2026-11-12T08:17:23.841135Z"
+  },
+  "5fe21f9a53": {
+   "target": "no",
+   "always": "no",
+   "reason": "../../libs/components/src/landing-layout/landing-header.component.html:4 — Source and route declarations establish the target when this conditional trigger is available. Logo is inside @if (!hideLogo()); oss-routing.module.ts root uses redirectGuard to vault/login/lock. The command is /, but root is a redirectGuard entry, not a landing screen (oss-routing.module.ts:127-130).",
+   "at": "2026-11-12T08:17:23.841136Z"
+  },
+  "6782891b23": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/system/system.component.html:296 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841137Z"
+  },
+  "74f393e1f4": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/accounting/create-journal-entry/create-journal-entry.component.html:212 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841138Z"
+  },
+  "7bf95c4b75": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/tasks/checker-inbox-and-tasks/checker-inbox-and-tasks.component.html:77 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841139Z"
+  },
+  "828886aba8": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/features/profile/pages/profile/profile.component.html:42 — Source and route declarations establish the target when this conditional trigger is available. The enclosing @if(profile(); as p) at profile.component.html:11 can omit the whole link.",
+   "at": "2026-11-12T08:17:23.841140Z"
+  },
+  "925c7aaa2d": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/clients/clients-view/clients-view.component.html:264 — Source and route declarations establish the target when this conditional trigger is available. CREATE_LOAN permission and mat-menu gate the trigger; target loads loan template resolvers.",
+   "at": "2026-11-12T08:17:23.841141Z"
+  },
+  "9867ae43a8": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/accounting/accounting-rules/create-rule/create-rule.component.html:146 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841142Z"
+  },
+  "9c71deb13f": {
+   "target": "no",
+   "always": "no",
+   "reason": "src/app/vault/components/setup-extension/setup-extension.component.html:63 — Source and route declarations establish the target when this conditional trigger is available. Inside @if(showSuccessUI), and /vault has redirect guards in oss-routing.module.ts. The highlighted link targets /vault, not /; /vault has premium/setup redirect guards.",
+   "at": "2026-11-12T08:17:23.841143Z"
+  },
+  "9cecd5d9ec": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/core/layout/header.component.html:3 — Source and route declarations establish the target when this conditional trigger is available.",
+   "at": "2026-11-12T08:17:23.841144Z"
+  },
+  "a2778d9e17": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/organization/bulk-loan-reassignmnet/bulk-loan-reassignmnet.component.html:163 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841145Z"
+  },
+  "a2bfa49aa4": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/home/home.component.html:12 — Source and route declarations establish the target when this conditional trigger is available. Enclosing @if(enableGlobalDashboard) at home.component.html:9.",
+   "at": "2026-11-12T08:17:23.841146Z"
+  },
+  "a34b774d5a": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/accounting/periodic-accruals/periodic-accruals.component.html:37 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841147Z"
+  },
+  "ac90ee04bc": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/system/system.component.html:538 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841148Z"
+  },
+  "adb05a8530": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/account-transfers/make-account-transfers/make-account-transfers.component.html:225 — Source and route declarations establish the target when this conditional trigger is available. Cancel is in the first mat-step of a linear stepper, not always visible; recurring deposit parent has data resolution.",
+   "at": "2026-11-12T08:17:23.841149Z"
+  },
+  "be49f56f54": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/system/system.component.html:574 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841150Z"
+  },
+  "c127f8259c": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/accounting/financial-activity-mappings/view-financial-activity-mapping/view-financial-activity-mapping.component.html:13 — Source and route declarations establish the target when this conditional trigger is available. UPDATE_FINANCIALACTIVITYACCOUNT condition; edit route has a resolver.",
+   "at": "2026-11-12T08:17:23.841151Z"
+  },
+  "c26d1a38d5": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/organization/exchange-rates/view-exchange-rate/view-exchange-rate.component.html:55 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841152Z"
+  },
+  "cc1b6e6562": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/accounting/frequent-postings/frequent-postings.component.html:226 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841153Z"
+  },
+  "cd1863276b": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/features/profile/pages/profile/profile.component.html:23 — Source and route declarations establish the target when this conditional trigger is available. Enclosing @if(isUser()) and @if(profile()); /settings also has requireAuth.",
+   "at": "2026-11-12T08:17:23.841154Z"
+  },
+  "db0d34043b": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/products/collaterals/collaterals.component.html:51 — Source and route declarations establish the target when this conditional trigger is available. matRowDef needs a data row; an empty table supplies no trigger; product detail also resolves data.",
+   "at": "2026-11-12T08:17:23.841157Z"
+  },
+  "e2fa85354c": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/core/layout/footer.component.html:3 — Source and route declarations establish the target when this conditional trigger is available.",
+   "at": "2026-11-12T08:17:23.841158Z"
+  },
+  "ea4809b59b": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/features/article/pages/home/home.component.html:35 — Source and route declarations establish the target when this conditional trigger is available.",
+   "at": "2026-11-12T08:17:23.841159Z"
+  },
+  "eaf43caac3": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/system/system.component.html:608 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841160Z"
+  },
+  "ecb3831b89": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/features/article/pages/home/home.component.html:61 — Source and route declarations establish the target when this conditional trigger is available. @for(tag of tags) inside *rxLet produces no links for empty/unavailable tags.",
+   "at": "2026-11-12T08:17:23.841161Z"
+  },
+  "f240778d06": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/secrets-manager/secrets-manager-landing/request-sm-access.component.html:32 — Unconditional Cancel button to /sm-landing; both routes share the retained UserLayout/auth parent in oss-routing.module.ts:681-731, with no target-specific guard.",
+   "at": "2026-11-12T08:17:23.841162Z"
+  },
+  "f414297163": {
+   "target": "yes",
+   "always": "yes",
+   "reason": "src/app/system/system.component.html:540 — Relative routerLink resolves to the listed target in its feature routing module; trigger has no enclosing visibility condition or target resolver/guard. Existing shell is retained (Route.withShell guard is on the unchanged parent).",
+   "at": "2026-11-12T08:17:23.841163Z"
+  },
+  "f992c5059d": {
+   "target": "yes",
+   "always": "no",
+   "reason": "src/app/system/system.component.html:470 — Source and route declarations establish the target when this conditional trigger is available. The highlighted mat-list-item requires READ_CONFIGURATION.",
+   "at": "2026-11-12T08:17:23.841164Z"
+  },
+  "fc5bed006a": {
+   "target": "no",
+   "always": "no",
+   "reason": "src/resource/cluster/persistentvolume/detail/template.html:54 — Source and route declarations establish the target when this conditional trigger is available. Enclosing *ngIf(persistentVolume?.claim), also outer resource initialization condition. getClaimHref in persistentvolume/detail/component.ts:92-100 returns a PVC URL or an empty relative URL, not /.",
+   "at": "2026-11-12T08:17:23.841165Z"
+  }
+ }
+}

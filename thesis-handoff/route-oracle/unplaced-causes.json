@@ -1,0 +1,155 @@
+{
+ "_note": "One cause for each owner file of an unplaced construct (class ACCOUNTED_UNPLACED in the *.fin.L.json ledgers), keyed by the ledger's owner path. Written 24 Nov 2026 by the AI assistant after the results were known, from the route file or the opening site, following D.3 of FABLE-FINAL-PASS-24NOV.md; post hoc, not blind. Causes: conditionalTable, outsideTs, twoDeclarations, namedOutlet, matcherOrBuilt, programmatic. round2-to-latex.mjs refuses an unplaced construct whose owner is not listed and a listed owner with no unplaced construct.",
+ "src/app/users/create-user/create-user.component.ts": {
+  "cause": "conditionalTable",
+  "note": "mifos users-routing.module.ts:127 picks its children by a condition the sources do not fix; both users/ and zitadel/users/ component trees are unplaced"
+ },
+ "src/app/users/edit-user/edit-user.component.ts": {
+  "cause": "conditionalTable",
+  "note": "mifos users-routing.module.ts:127 picks its children by a condition the sources do not fix; both users/ and zitadel/users/ component trees are unplaced"
+ },
+ "src/app/users/users.component.ts": {
+  "cause": "conditionalTable",
+  "note": "mifos users-routing.module.ts:127 picks its children by a condition the sources do not fix; both users/ and zitadel/users/ component trees are unplaced"
+ },
+ "src/app/users/view-user/view-user.component.ts": {
+  "cause": "conditionalTable",
+  "note": "mifos users-routing.module.ts:127 picks its children by a condition the sources do not fix; both users/ and zitadel/users/ component trees are unplaced"
+ },
+ "src/app/zitadel/users/create-user/create-user.component.ts": {
+  "cause": "conditionalTable",
+  "note": "mifos users-routing.module.ts:127 picks its children by a condition the sources do not fix; both users/ and zitadel/users/ component trees are unplaced"
+ },
+ "src/app/zitadel/users/edit-user/edit-user.component.ts": {
+  "cause": "conditionalTable",
+  "note": "mifos users-routing.module.ts:127 picks its children by a condition the sources do not fix; both users/ and zitadel/users/ component trees are unplaced"
+ },
+ "src/app/zitadel/users/users.component.ts": {
+  "cause": "conditionalTable",
+  "note": "mifos users-routing.module.ts:127 picks its children by a condition the sources do not fix; both users/ and zitadel/users/ component trees are unplaced"
+ },
+ "src/app/zitadel/users/view-user/view-user.component.ts": {
+  "cause": "conditionalTable",
+  "note": "mifos users-routing.module.ts:127 picks its children by a condition the sources do not fix; both users/ and zitadel/users/ component trees are unplaced"
+ },
+ "about/src/about.component.ts": {
+  "cause": "outsideTs",
+  "note": "composition outside TypeScript (extension JSON) or in an uninstalled library (@alfresco/adf-core shell)"
+ },
+ "viewer/src/lib/components/preview/preview.component.ts": {
+  "cause": "outsideTs",
+  "note": "composition outside TypeScript (extension JSON) or in an uninstalled library (@alfresco/adf-core shell)"
+ },
+ "src/lib/components/common/user-info/user-info.component.ts": {
+  "cause": "outsideTs",
+  "note": "composition outside TypeScript (extension JSON) or in an uninstalled library (@alfresco/adf-core shell)"
+ },
+ "src/lib/components/sidenav/components/sidenav-header.component.ts": {
+  "cause": "outsideTs",
+  "note": "composition outside TypeScript (extension JSON) or in an uninstalled library (@alfresco/adf-core shell)"
+ },
+ "src/lib/components/sidenav/directives/action.directive.ts": {
+  "cause": "outsideTs",
+  "note": "composition outside TypeScript (extension JSON) or in an uninstalled library (@alfresco/adf-core shell)"
+ },
+ "src/lib/components/sidenav/directives/expansion-panel.directive.ts": {
+  "cause": "outsideTs",
+  "note": "composition outside TypeScript (extension JSON) or in an uninstalled library (@alfresco/adf-core shell)"
+ },
+ "src/lib/components/sidenav/directives/menu-panel.directive.ts": {
+  "cause": "outsideTs",
+  "note": "composition outside TypeScript (extension JSON) or in an uninstalled library (@alfresco/adf-core shell)"
+ },
+ "src/app/billing/individual/premium/cloud-hosted-premium.component.ts": {
+  "cause": "twoDeclarations",
+  "note": "two routes at one address: canMatch twins at individual-billing-routing.module.ts:31-64, or a conditional component at organization-billing-routing.module.ts:23-25; the model keeps the first"
+ },
+ "src/app/billing/individual/subscription/cloud-hosted-account-subscription.component.ts": {
+  "cause": "twoDeclarations",
+  "note": "two routes at one address: canMatch twins at individual-billing-routing.module.ts:31-64, or a conditional component at organization-billing-routing.module.ts:23-25; the model keeps the first"
+ },
+ "src/app/billing/organizations/organization-subscription-cloud.component.ts": {
+  "cause": "twoDeclarations",
+  "note": "two routes at one address: canMatch twins at individual-billing-routing.module.ts:31-64, or a conditional component at organization-billing-routing.module.ts:23-25; the model keeps the first"
+ },
+ "viewer/src/lib/components/viewer/viewer.component.ts": {
+  "cause": "namedOutlet",
+  "note": "mounted in a named outlet, which the model does not admit (H6)"
+ },
+ "src/app/tools/send/send-access/send-access-explainer.component.ts": {
+  "cause": "namedOutlet",
+  "note": "mounted in a named outlet, which the model does not admit (H6)"
+ },
+ "src/common/components/actionbar/detailactions/delete/component.ts": {
+  "cause": "namedOutlet",
+  "note": "mounted in a named outlet, which the model does not admit (H6)"
+ },
+ "src/common/components/actionbar/detailactions/exec/component.ts": {
+  "cause": "namedOutlet",
+  "note": "mounted in a named outlet, which the model does not admit (H6)"
+ },
+ "src/common/components/actionbar/detailactions/logs/component.ts": {
+  "cause": "namedOutlet",
+  "note": "mounted in a named outlet, which the model does not admit (H6)"
+ },
+ "src/resource/cluster/namespace/detail/actionbar/component.ts": {
+  "cause": "namedOutlet",
+  "note": "mounted in a named outlet, which the model does not admit (H6)"
+ },
+ "src/app/components/admin-users/admin-users.component.ts": {
+  "cause": "matcherOrBuilt",
+  "note": "route with a matcher (ghostfolio admin-page.routes.ts:82-83), routes built by map (personal-finance-tools-page.routes.ts:16) or by a helper call (bitwarden vault-routing.module.ts:20)"
+ },
+ "src/app/pages/resources/personal-finance-tools/product-page.component.ts": {
+  "cause": "matcherOrBuilt",
+  "note": "route with a matcher (ghostfolio admin-page.routes.ts:82-83), routes built by map (personal-finance-tools-page.routes.ts:16) or by a helper call (bitwarden vault-routing.module.ts:20)"
+ },
+ "src/app/vault/individual-vault/vault-header/vault-header.component.ts": {
+  "cause": "matcherOrBuilt",
+  "note": "route with a matcher (ghostfolio admin-page.routes.ts:82-83), routes built by map (personal-finance-tools-page.routes.ts:16) or by a helper call (bitwarden vault-routing.module.ts:20)"
+ },
+ "src/app/vault/individual-vault/vault.component.ts": {
+  "cause": "matcherOrBuilt",
+  "note": "route with a matcher (ghostfolio admin-page.routes.ts:82-83), routes built by map (personal-finance-tools-page.routes.ts:16) or by a helper call (bitwarden vault-routing.module.ts:20)"
+ },
+ "src/app/components/subscription-interstitial-dialog/subscription-interstitial-dialog.component.ts": {
+  "cause": "programmatic",
+  "note": "component opened through a static or exported helper, from a service (ghostfolio user.service.ts:163), or created from a registry or column definition"
+ },
+ "src/common/components/list/column/menu/component.ts": {
+  "cause": "programmatic",
+  "note": "component opened through a static or exported helper, from a service (ghostfolio user.service.ts:163), or created from a registry or column definition"
+ },
+ "src/app/admin-console/organizations/policies/policy-edit-definitions/auto-confirm-policy.component.ts": {
+  "cause": "programmatic",
+  "note": "component opened through a static or exported helper, from a service (ghostfolio user.service.ts:163), or created from a registry or column definition"
+ },
+ "src/app/billing/individual/upgrade/premium-org-upgrade-dialog/premium-org-upgrade-dialog.component.ts": {
+  "cause": "programmatic",
+  "note": "component opened through a static or exported helper, from a service (ghostfolio user.service.ts:163), or created from a registry or column definition"
+ },
+ "src/app/billing/individual/upgrade/unified-upgrade-dialog/unified-upgrade-dialog.component.ts": {
+  "cause": "programmatic",
+  "note": "component opened through a static or exported helper, from a service (ghostfolio user.service.ts:163), or created from a registry or column definition"
+ },
+ "src/app/billing/individual/upgrade/upgrade-payment/upgrade-payment.component.ts": {
+  "cause": "programmatic",
+  "note": "component opened through a static or exported helper, from a service (ghostfolio user.service.ts:163), or created from a registry or column definition"
+ },
+ "src/app/billing/organizations/change-plan-dialog.component.ts": {
+  "cause": "programmatic",
+  "note": "component opened through a static or exported helper, from a service (ghostfolio user.service.ts:163), or created from a registry or column definition"
+ },
+ "src/app/dirt/event-logs/components/entity-events/entity-events.component.ts": {
+  "cause": "programmatic",
+  "note": "component opened through a static or exported helper, from a service (ghostfolio user.service.ts:163), or created from a registry or column definition"
+ },
+ "src/app/vault/settings/purge-vault.component.ts": {
+  "cause": "programmatic",
+  "note": "component opened through a static or exported helper, from a service (ghostfolio user.service.ts:163), or created from a registry or column definition"
+ },
+ "src/app/copilot/components/copilot-panel/copilot-panel.component.ts": {
+  "cause": "programmatic",
+  "note": "mifos shell.component.ts:110-111 imports the component lazily and creates it with copilotHost.createComponent; it is on no route and in no template (read from source). Not part of the users route tables"
+ }
+}

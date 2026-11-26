@@ -1,0 +1,1608 @@
+{
+ "_note": "Fourth pass (24 Nov 2026): readings of results-v4/reading-todo.json. readers: one blind reading per pair from the source. gate: a second, separate pass over every pair not read real and every sixth real one (in reading-todo order), with both verdicts; reader and re-reader were the same model (Claude Opus 5.5), see DEVIATIONS.txt.",
+ "readers": [
+  {
+   "slug": "ever-traduora",
+   "from": "/projects/:projectId/translations",
+   "to": "/projects/:projectId/translations/:localeCode",
+   "verdict": "real",
+   "site": "src/app/projects/components/project-locales/project-locales.component.html:17",
+   "reason": "The translations route renders ProjectLocalesComponent (projects.module.ts:51). Each locale card has [routerLink]=\"[locale.locale.code]\", relative to the current URL, which lands on translations/:localeCode (projects.module.ts:52). Shown whenever the project has at least one locale."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/",
+   "to": "/view",
+   "verdict": "spurious",
+   "site": "src/lib/store/effects/viewer.effects.ts:85",
+   "reason": "The primary route /view (aca-content.routes.ts:61) is entered only by ViewNodeAction with a `path` extra or with none (viewer.effects.ts:85, 90). Every in-app dispatcher passes { location } (showPreview callers, view-node.component.ts:95, search-results-row.component.ts:162, viewer.component.ts:254/263, content-management.service.ts:202), which keeps the primary route and opens the viewer outlet. The only extra-less dispatch is checkout or cancel-checkout from a viewer URL without a location query (node.effects.ts:483, 508), and no in-app navigation produces such a URL; `path` is set by no code."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/favorite/libraries/:folderId",
+   "to": "/view",
+   "verdict": "spurious",
+   "site": "src/lib/store/effects/viewer.effects.ts:85",
+   "reason": "Opening a file in this folder list calls showPreview with { location } (files.component.ts:247), so the viewer opens as an outlet over this route. The primary route /view (aca-content.routes.ts:61) is entered only by ViewNodeAction with a `path` extra or with none (viewer.effects.ts:85, 90). Every in-app dispatcher passes { location } (showPreview callers, view-node.component.ts:95, search-results-row.component.ts:162, viewer.component.ts:254/263, content-management.service.ts:202), which keeps the primary route and opens the viewer outlet. The only extra-less dispatch is checkout or cancel-checkout from a viewer URL without a location query (node.effects.ts:483, 508), and no in-app navigation produces such a URL; `path` is set by no code."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/libraries/:folderId",
+   "to": "/personal-files/:folderId",
+   "verdict": "real",
+   "site": "src/lib/services/content-management.service.ts:509",
+   "reason": "In a library folder (FilesComponent) the toolbar and context menu show 'Locate linked item' for a selected link node (app.extensions.json:559-575; isLibraries is false for /libraries/<id>, navigation.rules.ts:85). LOCATE_LINKED_ITEM runs navigateToLinkTarget, which dispatches NavigateToParentFolder for the link's original (node.effects.ts:322); for an original under User Homes that navigates to ['/personal-files', parent.id] (router.effects.ts:138, 145)."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/personal-files",
+   "to": "/view",
+   "verdict": "spurious",
+   "site": "src/lib/store/effects/viewer.effects.ts:85",
+   "reason": "Opening a file calls showPreview with { location: router.url } (files.component.ts:247), so the primary route stays /personal-files. The primary route /view (aca-content.routes.ts:61) is entered only by ViewNodeAction with a `path` extra or with none (viewer.effects.ts:85, 90). Every in-app dispatcher passes { location } (showPreview callers, view-node.component.ts:95, search-results-row.component.ts:162, viewer.component.ts:254/263, content-management.service.ts:202), which keeps the primary route and opens the viewer outlet. The only extra-less dispatch is checkout or cancel-checkout from a viewer URL without a location query (node.effects.ts:483, 508), and no in-app navigation produces such a URL; `path` is set by no code."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/personal-files/details/:nodeId/:activeTab",
+   "to": "/view",
+   "verdict": "spurious",
+   "site": "src/lib/store/effects/viewer.effects.ts:85",
+   "reason": "The details page's view action passes { location } (view-node.component.ts:94-95); getNavigationCommands drops the details segments, so the viewer opens over /personal-files. The primary route /view (aca-content.routes.ts:61) is entered only by ViewNodeAction with a `path` extra or with none (viewer.effects.ts:85, 90). Every in-app dispatcher passes { location } (showPreview callers, view-node.component.ts:95, search-results-row.component.ts:162, viewer.component.ts:254/263, content-management.service.ts:202), which keeps the primary route and opens the viewer outlet. The only extra-less dispatch is checkout or cancel-checkout from a viewer URL without a location query (node.effects.ts:483, 508), and no in-app navigation produces such a URL; `path` is set by no code."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/preview/s/:id",
+   "to": "/personal-files/:folderId",
+   "verdict": "spurious",
+   "site": "src/lib/components/shared-link-view/shared-link-view.component.html:4",
+   "reason": "The shared-link route sits outside the shell (aca-content.routes.ts:49) and shows only adf-alfresco-viewer with go-back disabled and the shared viewer toolbar, whose actions are full screen and download (app.extensions.json features.viewer.shared). Nothing on it navigates to a folder."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/profile",
+   "to": "/personal-files/:folderId",
+   "verdict": "spurious",
+   "site": "src/lib/components/view-profile/view-profile.component.ts:141",
+   "reason": "The profile's back button goes to /personal-files without a folder id (view-profile.component.ts:141). Folder navigation (NavigateToFolder, NavigateToParentFolder, the restore snackbar) is dispatched only from the favorites, details, search, trashcan and list location links, none of which the profile screen or the shell shows."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/recent-files",
+   "to": "/personal-files/:folderId",
+   "verdict": "real",
+   "site": "src/lib/components/common/location-link/location-link.component.ts:77",
+   "reason": "The recent files list has a Location column rendered by app-location-link (app.extensions.json documentList.recent, app.columns.location -> LocationLinkComponent, aca-content.module.ts:117). Clicking it dispatches NavigateToParentFolder (location-link.component.ts:77), which for a file under User Homes navigates to ['/personal-files', parent.id] (router.effects.ts:138, 145)."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/search",
+   "to": "/personal-files/:folderId",
+   "verdict": "real",
+   "site": "src/lib/components/search/search-results-row/search-results-row.component.html:17",
+   "reason": "A folder result's name is a link that calls navigate(), dispatching NavigateToFolder(node) (search-results-row.component.ts:168); double-click does the same (search-results.component.ts:308). For a folder under User Homes, or one without path information, that navigates to ['/personal-files', id] (router.effects.ts:113-123)."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/search",
+   "to": "/view",
+   "verdict": "spurious",
+   "site": "src/lib/store/effects/viewer.effects.ts:85",
+   "reason": "A file result opens the viewer with { location: router.url } (search-results-row.component.ts:162, search-results.component.ts:312), so the primary route stays /search. The primary route /view (aca-content.routes.ts:61) is entered only by ViewNodeAction with a `path` extra or with none (viewer.effects.ts:85, 90). Every in-app dispatcher passes { location } (showPreview callers, view-node.component.ts:95, search-results-row.component.ts:162, viewer.component.ts:254/263, content-management.service.ts:202), which keeps the primary route and opens the viewer outlet. The only extra-less dispatch is checkout or cancel-checkout from a viewer URL without a location query (node.effects.ts:483, 508), and no in-app navigation produces such a URL; `path` is set by no code."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/trashcan",
+   "to": "/personal-files/:folderId",
+   "verdict": "real",
+   "site": "src/lib/services/content-management.service.ts:1057",
+   "reason": "Restoring a single node from the trashcan shows a snackbar whose View action dispatches NavigateRouteAction(['/personal-files', parent.id]) for content outside a site (content-management.service.ts:1047-1057), navigated by router.effects.ts:61. The trashcan's Location column (app-location-link) also dispatches NavigateToParentFolder."
+  },
+  {
+   "slug": "alfresco",
+   "from": "/view",
+   "to": "/personal-files/:folderId",
+   "verdict": "spurious",
+   "site": "viewer/src/lib/components/viewer/viewer.component.ts:278",
+   "reason": "On /view only the shell and the viewer outlet are shown. Closing or deleting returns to the `path`/`location` query parameter or to the primary outlet itself (viewer.component.ts:164, 276-283), and on /view only an externally supplied `path` exists. The viewer toolbar has no locate or folder action, and the shell's links go to area roots, not to a folder."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/about/oss-friends",
+   "to": "/start",
+   "verdict": "real",
+   "site": "src/app/components/header/header.component.html:341",
+   "reason": "For a signed-out visitor the header logo links to '/', which the '**' route redirects to home (app.routes.ts:141-143). AuthGuard on home fails to fetch the user and, the URL being neither public nor /start, navigates to /start (auth.guard.ts:54-55)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/account/access",
+   "to": "/zen",
+   "verdict": "real",
+   "site": "src/app/components/header/header.component.html:29",
+   "reason": "The signed-in header's logo and Overview links go to '/', redirected to /home (app.routes.ts:141-143). For a user whose viewMode is ZEN, AuthGuard on /home navigates to /zen (auth.guard.ts:83-87)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/account/access/create",
+   "to": "/about/terms-of-service",
+   "verdict": "spurious",
+   "site": "src/app/components/footer/footer.component.html:61",
+   "reason": "Terms of Service is linked only from the footer, the About page tabs and the registration dialog. The footer is rendered only when the first URL segment is blog, features, markets, open, p, pricing, register or start, and not on mobile (app.component.ts:184-193). The account route shows none of them, and the assistant offers internal routes only."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/account/access/create",
+   "to": "/demo",
+   "verdict": "spurious",
+   "site": "src/app/core/auth.guard.ts:35",
+   "reason": "/demo is linked only from the landing page; the guard's navigation to it runs only when a signed-out visitor enters a guarded route with utm_source=ios, during that navigation. A user on this signed-in screen has no link carrying utm_source and no /demo link."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/accounts/:accountId",
+   "to": "/about/privacy-policy",
+   "verdict": "spurious",
+   "site": "src/app/components/footer/footer.component.html:54",
+   "reason": "Privacy Policy is linked only from the footer and the About page tabs. The footer is rendered only when the first URL segment is blog, features, markets, open, p, pricing, register or start, and not on mobile (app.component.ts:184-193). The accounts route shows neither, and the assistant offers internal routes only."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/accounts/:accountId/update",
+   "to": "/home",
+   "verdict": "real",
+   "site": "../../libs/ui/src/lib/assistant/assistant-list-item/assistant-list-item.html:5",
+   "reason": "This route is a dialog host child of its page; the page and header lie under the modal dialog's backdrop, so their links are not operable while the dialog is open. The signed-in header's assistant (opened by its button or the '/' hotkey, header.component.ts:159-171) offers quick links to every internal route with a fixed router link and its direct sub-routes (assistant.component.ts:705-735), rendered as routerLink items (assistant-list-item.html:5). Its quick link Overview is internalRoutes.home, ['/home'] (routes.ts:137-139), which lands on /home for a user in the default view mode."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/accounts/:accountId/update",
+   "to": "/register",
+   "verdict": "spurious",
+   "site": "src/app/app.component.html:7",
+   "reason": "The Live Demo banner's Create Account link (app.component.html:7) and the signed-out header's Get Started link are the triggers to /register. This route is a dialog host child of its page; the page and header lie under the modal dialog's backdrop, so their links are not operable while the dialog is open. The assistant offers internal routes only, and the guard's utm_source=trusted-web-activity branch runs only during a signed-out navigation into a guarded route."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/blog/2021/07/hallo-ghostfolio",
+   "to": "/webauthn",
+   "verdict": "real",
+   "site": "src/app/core/http-response.interceptor.ts:139",
+   "reason": "A signed-in user on a blog page sees the header and its assistant, whose search fetches accounts, holdings and asset profiles from the API (assistant.component.ts:601-666). When the session token has expired the request returns 401, and the HTTP interceptor navigates to /webauthn when a WebAuthn device is registered (http-response.interceptor.ts:136-139). Real only behind that condition."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/blog/2022/01/ghostfolio-first-months-in-open-source",
+   "to": "/pricing",
+   "verdict": "real",
+   "site": "src/app/pages/blog/2022/01/first-months-in-open-source/first-months-in-open-source-page.html:89",
+   "reason": "The post's text links 'Ghostfolio Premium' with [routerLink]=\"routerLinkPricing\" (line 88-89). The footer, rendered on blog pages, also links to Pricing when subscriptions are enabled (footer.component.html:49)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/blog/2022/07/ghostfolio-meets-internet-identity",
+   "to": "/about/privacy-policy",
+   "verdict": "real",
+   "site": "src/app/components/footer/footer.component.html:54",
+   "reason": "The footer is shown on blog pages: it is rendered only when the first URL segment is blog, features, markets, open, p, pricing, register or start, and not on mobile (app.component.ts:184-193). Its Privacy Policy link is shown when subscriptions are enabled (hasPermissionForSubscription, the hosted instance)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/blog/2022/07/how-do-i-get-my-finances-in-order",
+   "to": "/markets",
+   "verdict": "real",
+   "site": "src/app/components/footer/footer.component.html:11",
+   "reason": "The footer is shown on blog pages (app.component.ts:184-193) and links to Markets when the Fear and Greed index is enabled (footer.component.html:9-11); the signed-out header has the same link (header.component.html:397-407)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/blog/2022/12/the-importance-of-tracking-your-personal-finances",
+   "to": "/about/license",
+   "verdict": "real",
+   "site": "src/app/components/footer/footer.component.html:39",
+   "reason": "The footer is shown on blog pages (app.component.ts:184-193) and links to License when subscriptions are disabled, i.e. on a self-hosted instance (footer.component.html:37-39)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/blog/2023/09/hacktoberfest-2023",
+   "to": "/accounts/create",
+   "verdict": "real",
+   "site": "../../libs/ui/src/lib/assistant/assistant-list-item/assistant-list-item.html:5",
+   "reason": "A signed-in user reading a blog post sees the signed-in header. The signed-in header's assistant (opened by its button or the '/' hotkey, header.component.ts:159-171) offers quick links to every internal route with a fixed router link and its direct sub-routes (assistant.component.ts:705-735), rendered as routerLink items (assistant-list-item.html:5). Add Account is internalRoutes.accounts.subRoutes.create with router link ['/accounts', 'create'] (routes.ts:98-101)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/blog/2023/11/black-week-2023",
+   "to": "/features",
+   "verdict": "real",
+   "site": "src/app/pages/blog/2023/11/black-week-2023/black-week-2023-page.html:44",
+   "reason": "The post links 'features' with [routerLink]=\"routerLinkFeatures\" (line 44); the footer, shown on blog pages, links there too (footer.component.html:29)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/blog/2023/11/black-week-2023",
+   "to": "/register",
+   "verdict": "real",
+   "site": "src/app/components/header/header.component.html:436",
+   "reason": "For a signed-out visitor the header shows Get Started, routerLink to register, on every route but register when user creation is allowed (header.component.html:429-436). The Live Demo banner's Create Account link does the same for the demo user (app.component.html:7)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/demo",
+   "to": "/webauthn",
+   "verdict": "spurious",
+   "site": "src/app/pages/demo/demo-page.component.ts:38",
+   "reason": "The demo page stores the demo token and navigates to '/' in ngOnInit (demo-page.component.ts:27-38), so the user never stays on /demo. Any 401 that sends the interceptor to /webauthn comes from requests of the following page, not from a trigger shown on /demo."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/home/holdings",
+   "to": "/accounts/create",
+   "verdict": "real",
+   "site": "../../libs/ui/src/lib/assistant/assistant-list-item/assistant-list-item.html:5",
+   "reason": "The header is shown on /home/holdings for the signed-in user. The signed-in header's assistant (opened by its button or the '/' hotkey, header.component.ts:159-171) offers quick links to every internal route with a fixed router link and its direct sub-routes (assistant.component.ts:705-735), rendered as routerLink items (assistant-list-item.html:5). Add Account is internalRoutes.accounts.subRoutes.create, ['/accounts', 'create'] (routes.ts:98-101)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/home/holdings",
+   "to": "/register",
+   "verdict": "real",
+   "site": "src/app/app.component.html:7",
+   "reason": "For the Live Demo user (canCreateAccount, app.component.ts:216-219) the shell shows the banner 'You are using the Live Demo. Create Account', an anchor with [routerLink]=\"routerLinkRegister\" (app.component.html:6-7), on every route including /home/holdings."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/home/markets",
+   "to": "/about/license",
+   "verdict": "spurious",
+   "site": "src/app/components/footer/footer.component.html:39",
+   "reason": "License is linked only from the footer and the About page tabs (about-page.component.ts:70-71). The footer is rendered only when the first URL segment is blog, features, markets, open, p, pricing, register or start, and not on mobile (app.component.ts:184-193). The home route shows neither, and the header links only to /about."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/home/markets",
+   "to": "/demo",
+   "verdict": "spurious",
+   "site": "src/app/core/auth.guard.ts:35",
+   "reason": "/home/markets is guarded, so the user is signed in. /demo is linked only from the landing page, and the guard's navigation there runs only for a failed user fetch with utm_source=ios during a navigation. Nothing on this screen leads there."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/p/:id",
+   "to": "/about/license",
+   "verdict": "real",
+   "site": "src/app/components/footer/footer.component.html:39",
+   "reason": "The public portfolio route's first segment is 'p', so the footer is rendered (app.component.ts:189) and, on a self-hosted instance without subscriptions, shows the License link (footer.component.html:37-39)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/portfolio/activities/:activityId/clone",
+   "to": "/about",
+   "verdict": "spurious",
+   "site": "src/app/components/footer/footer.component.html:20",
+   "reason": "The footer is not rendered on portfolio routes (app.component.ts:184-193). The header's About links (header.component.html:123, 326) lie under the clone dialog's backdrop. This route is a dialog host child of its page; the page and header lie under the modal dialog's backdrop, so their links are not operable while the dialog is open. The assistant offers internal routes only, and /about is public."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/portfolio/activities/:activityId/update",
+   "to": "/zen",
+   "verdict": "real",
+   "site": "../../libs/ui/src/lib/assistant/assistant-list-item/assistant-list-item.html:5",
+   "reason": "This route is a dialog host child of its page; the page and header lie under the modal dialog's backdrop, so their links are not operable while the dialog is open. The signed-in header's assistant (opened by its button or the '/' hotkey, header.component.ts:159-171) offers quick links to every internal route with a fixed router link and its direct sub-routes (assistant.component.ts:705-735), rendered as routerLink items (assistant-list-item.html:5). Its quick link Overview goes to ['/home'], and AuthGuard sends a ZEN-viewMode user on to /zen (auth.guard.ts:83-87)."
+  },
+  {
+   "slug": "ghostfolio",
+   "from": "/portfolio/allocations",
+   "to": "/register",
+   "verdict": "real",
+   "site": "src/app/app.component.html:7",
+   "reason": "For the Live Demo user (canCreateAccount) the shell banner's Create Account anchor links to register (app.component.html:6-7); /portfolio/allocations is not a dialog route, so it is operable."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/",
+   "to": "/error",
+   "verdict": "spurious",
+   "site": "src/index.routing.ts:21",
+   "reason": "'/' only matches {path:'', redirectTo:'/workloads', pathMatch:'full'} (index.routing.ts:21, chrome/routing.ts:21); no component is shown there, so no trigger exists while the user stays on it."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/clusterrole",
+   "to": "/clusterrole/:resourceName",
+   "verdict": "real",
+   "site": "src/common/components/resourcelist/clusterrole/template.html:66",
+   "reason": "The cluster role list (kd-cluster-role-list, the only content of the list route) links each row's name with [routerLink]=\"getDetailsHref(role.objectMeta.name)\", which is clusterrole/<name> (common/resources/list.ts:139-141). A cluster always has cluster roles."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/clusterrole",
+   "to": "/error",
+   "verdict": "real",
+   "site": "src/error/handler.ts:65",
+   "reason": "GlobalErrorHandler navigates to /error for any HttpErrorResponse other than 401 that reaches it unhandled (error/handler.ts:53-69). /clusterrole shows kd-cluster-role-list. The list is a ResourceListBase: its paginator, sort headers, card filter and the chrome's namespace selector re-run the list request through switchMap, and the subscription has no error callback (common/resources/list.ts:110-136), so a failed request (for example a 403 after switching to a namespace the user may not read) reaches the handler. Real only on a failed request."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/clusterrole/:resourceName",
+   "to": "/error",
+   "verdict": "spurious",
+   "site": "src/error/handler.ts:65",
+   "reason": "GlobalErrorHandler navigates to /error for any HttpErrorResponse other than 401 that reaches it unhandled (error/handler.ts:53-69). The cluster role detail shows only object metadata and the policy rules (no request of its own beyond the automatic refresh poll), and its action bar's edit, delete and pin requests have error handlers (verber.ts:59-74, pinner.ts:56). The chrome's controls navigate or handle their errors (namespace selector, component.ts:172-190). No control shown here issues a request whose failure reaches the handler."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/customresourcedefinition/:crdName",
+   "to": "/customresourcedefinition/:crdName/:objectName",
+   "verdict": "real",
+   "site": "src/common/components/resourcelist/crdobject/template.html:64",
+   "reason": "The CRD detail page lists the definition's objects (crd/detail/template.html:159). Each row links with getDetailsHref(name, namespace) under state customresourcedefinition/<crdName> (crdobject/component.ts:44); for a cluster-scoped definition the namespace is empty, giving customresourcedefinition/<crd>/<object> (crd/routing.ts:66)."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/job/:resourceNamespace/:resourceName",
+   "to": "/error",
+   "verdict": "real",
+   "site": "src/error/handler.ts:65",
+   "reason": "GlobalErrorHandler navigates to /error for any HttpErrorResponse other than 401 that reaches it unhandled (error/handler.ts:53-69). The job detail shows kd-pod-list and kd-event-list (job/detail/template.html:126-128), both ResourceListBase lists. The list is a ResourceListBase: its paginator, sort headers, card filter and the chrome's namespace selector re-run the list request through switchMap, and the subscription has no error callback (common/resources/list.ts:110-136), so a failed request (for example a 403 after switching to a namespace the user may not read) reaches the handler. Real only on a failed request."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/namespace/:resourceName",
+   "to": "/create",
+   "verdict": "real",
+   "site": "src/chrome/template.html:56",
+   "reason": "The chrome toolbar, shown on every routed screen, has the 'Create new resource' button whose click runs goToCreateState(), router.navigate(['create']) (chrome/component.ts:81-83)."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/replicationcontroller",
+   "to": "/error",
+   "verdict": "real",
+   "site": "src/error/handler.ts:65",
+   "reason": "GlobalErrorHandler navigates to /error for any HttpErrorResponse other than 401 that reaches it unhandled (error/handler.ts:53-69). The replication controller list route shows a ResourceListBase list. The list is a ResourceListBase: its paginator, sort headers, card filter and the chrome's namespace selector re-run the list request through switchMap, and the subscription has no error callback (common/resources/list.ts:110-136), so a failed request (for example a 403 after switching to a namespace the user may not read) reaches the handler. Real only on a failed request."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/secret",
+   "to": "/error",
+   "verdict": "real",
+   "site": "src/error/handler.ts:65",
+   "reason": "GlobalErrorHandler navigates to /error for any HttpErrorResponse other than 401 that reaches it unhandled (error/handler.ts:53-69). The secret list route shows a ResourceListBase list. The list is a ResourceListBase: its paginator, sort headers, card filter and the chrome's namespace selector re-run the list request through switchMap, and the subscription has no error callback (common/resources/list.ts:110-136), so a failed request (for example a 403 after switching to a namespace the user may not read) reaches the handler. Real only on a failed request."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/settings",
+   "to": "/error",
+   "verdict": "spurious",
+   "site": "src/settings/global/component.ts:130",
+   "reason": "GlobalErrorHandler navigates to /error for any HttpErrorResponse other than 401 that reaches it unhandled (error/handler.ts:53-69). On the settings page Save catches its error and opens an alert (global/component.ts:120-160); Reload's canI() catches its error (globalsettings.ts:93-97) and load() takes an error callback. The chrome's controls navigate or handle their errors. No control here issues a request whose failure reaches the handler."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/shell/:resourceNamespace/:resourceName",
+   "to": "/error",
+   "verdict": "spurious",
+   "site": "src/shell/component.ts:82",
+   "reason": "Without a container in the URL the shell component loads the pod's containers and navigates at once to /shell/<ns>/<pod>/<first container> (shell/component.ts:76-83, 119-122), another route (shell/routing.ts:24). The user does not stay on this screen, and its requests are made on entry, not by a control."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/storageclass",
+   "to": "/error",
+   "verdict": "real",
+   "site": "src/error/handler.ts:65",
+   "reason": "GlobalErrorHandler navigates to /error for any HttpErrorResponse other than 401 that reaches it unhandled (error/handler.ts:53-69). The storage class list route shows a ResourceListBase list. The list is a ResourceListBase: its paginator, sort headers, card filter and the chrome's namespace selector re-run the list request through switchMap, and the subscription has no error callback (common/resources/list.ts:110-136), so a failed request (for example a 403 after switching to a namespace the user may not read) reaches the handler. Real only on a failed request."
+  },
+  {
+   "slug": "k8sdash",
+   "from": "/storageclass",
+   "to": "/storageclass/:resourceName",
+   "verdict": "real",
+   "site": "src/common/components/resourcelist/storageclass/template.html:70",
+   "reason": "The storage class list links each row's name with [routerLink]=\"getDetailsHref(sc.objectMeta.name, sc.objectMeta.namespace)\", i.e. storageclass/<name> for these cluster-scoped objects (common/resources/list.ts:139-141). Real when the cluster has a storage class."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/2fa",
+   "to": "/set-initial-password",
+   "verdict": "real",
+   "site": "../../libs/auth/src/angular/two-factor-auth/two-factor-auth.component.ts:585",
+   "reason": "Submitting the two-factor code runs handleAuthResult after login. Without trusted-device encryption, a user with no master password and no key connector (a new SSO user) is sent to handleChangePasswordRequired (two-factor-auth.component.ts:485-491), which navigates to set-initial-password (line 584-585), a route of the web app (oss-routing.module.ts:367-369). Real for that kind of account."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/create-organization",
+   "to": "/organizations/:organizationId",
+   "verdict": "spurious",
+   "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+   "reason": "Submitting the plan form navigates to '/organizations/' + orgId (organization-plans.component.ts:845), but the bare organization URL is not a resting screen: its '' child runs organizationRedirectGuard, which redirects to vault for the creating owner, or to another tab (organization-routing.module.ts:29-34, 76-93). The same holds for the product switcher's link. No navigation lands on /organizations/:organizationId itself."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/create-organization",
+   "to": "/organizations/:organizationId/billing/history",
+   "verdict": "spurious",
+   "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+   "reason": "Submitting the plan form navigates to '/organizations/' + orgId (organization-plans.component.ts:845), which the redirect guard turns into the new organization's vault. The screen sits under UserLayoutComponent (oss-routing.module.ts:681-848), whose side nav shows the product switcher; its Admin Console entry links to ['/organizations', acOrg.id] (product-switcher.service.ts:255, navigation-switcher.component.html:61). /organizations/<id> has only a redirecting '' child: organizationRedirectGuard(getOrganizationRoute) sends the user to vault, members, groups, reporting or settings, the first the user may access (organization-routing.module.ts:29-34, 76-93). Billing is never a redirect target, and billing history is opened from the organization's own navigation, not shown here."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/create-organization",
+   "to": "/organizations/:organizationId/reporting/reports/inactive-two-factor-report",
+   "verdict": "spurious",
+   "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+   "reason": "Submitting the plan form navigates to '/organizations/' + orgId (organization-plans.component.ts:845), redirected to the vault. The screen sits under UserLayoutComponent (oss-routing.module.ts:681-848), whose side nav shows the product switcher; its Admin Console entry links to ['/organizations', acOrg.id] (product-switcher.service.ts:255, navigation-switcher.component.html:61). /organizations/<id> has only a redirecting '' child: organizationRedirectGuard(getOrganizationRoute) sends the user to vault, members, groups, reporting or settings, the first the user may access (organization-routing.module.ts:29-34, 76-93). Reporting's default child redirects to events or to the reports home (organization-reporting-routing.module.ts:34-36, 112-120); the individual reports are children of reports/ opened from that page. The user layout's own Reports item goes to the individual /reports, not to an organization's. No trigger on this screen lands on this report."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/create-organization",
+   "to": "/organizations/:organizationId/settings/policies",
+   "verdict": "real",
+   "site": "src/app/layouts/product-switcher/navigation-switcher/navigation-switcher.component.html:61",
+   "reason": "The screen sits under UserLayoutComponent (oss-routing.module.ts:681-848), whose side nav shows the product switcher; its Admin Console entry links to ['/organizations', acOrg.id] (product-switcher.service.ts:255, navigation-switcher.component.html:61). /organizations/<id> has only a redirecting '' child: organizationRedirectGuard(getOrganizationRoute) sends the user to vault, members, groups, reporting or settings, the first the user may access (organization-routing.module.ts:29-34, 76-93). For a custom-role admin who may manage policies but cannot open vault, members, groups or reporting, the guard picks settings, whose own redirect guard sends a non-owner who can manage policies to 'policies' (organization-settings-routing.module.ts:20-22, 81-87). Real only through those redirects."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/settings/add-plan",
+   "to": "/organizations/:organizationId/groups",
+   "verdict": "real",
+   "site": "src/app/layouts/product-switcher/navigation-switcher/navigation-switcher.component.html:61",
+   "reason": "The screen sits under UserLayoutComponent (oss-routing.module.ts:681-848), whose side nav shows the product switcher; its Admin Console entry links to ['/organizations', acOrg.id] (product-switcher.service.ts:255, navigation-switcher.component.html:61). /organizations/<id> has only a redirecting '' child: organizationRedirectGuard(getOrganizationRoute) sends the user to vault, members, groups, reporting or settings, the first the user may access (organization-routing.module.ts:29-34, 76-93). For an admin who can manage groups but cannot open the vault or members tabs, the guard redirects to 'groups' (line 83-84). Real only through that redirect."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/settings/add-plan",
+   "to": "/organizations/:organizationId/reporting/reports/exposed-passwords-report",
+   "verdict": "spurious",
+   "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+   "reason": "Submitting the plan form navigates to '/organizations/' + orgId (organization-plans.component.ts:845), redirected to the vault. The screen sits under UserLayoutComponent (oss-routing.module.ts:681-848), whose side nav shows the product switcher; its Admin Console entry links to ['/organizations', acOrg.id] (product-switcher.service.ts:255, navigation-switcher.component.html:61). /organizations/<id> has only a redirecting '' child: organizationRedirectGuard(getOrganizationRoute) sends the user to vault, members, groups, reporting or settings, the first the user may access (organization-routing.module.ts:29-34, 76-93). Reporting's default child redirects to events or to the reports home (organization-reporting-routing.module.ts:34-36, 112-120); the individual reports are children of reports/ opened from that page. The user layout's own Reports item goes to the individual /reports, not to an organization's. No trigger on this screen lands on this report."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/settings/add-plan",
+   "to": "/organizations/:organizationId/reporting/reports/passkey-report",
+   "verdict": "spurious",
+   "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+   "reason": "Submitting the plan form navigates to '/organizations/' + orgId (organization-plans.component.ts:845), redirected to the vault. The screen sits under UserLayoutComponent (oss-routing.module.ts:681-848), whose side nav shows the product switcher; its Admin Console entry links to ['/organizations', acOrg.id] (product-switcher.service.ts:255, navigation-switcher.component.html:61). /organizations/<id> has only a redirecting '' child: organizationRedirectGuard(getOrganizationRoute) sends the user to vault, members, groups, reporting or settings, the first the user may access (organization-routing.module.ts:29-34, 76-93). Reporting's default child redirects to events or to the reports home (organization-reporting-routing.module.ts:34-36, 112-120); the individual reports are children of reports/ opened from that page. The user layout's own Reports item goes to the individual /reports, not to an organization's. No trigger on this screen lands on this report."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/settings/add-plan",
+   "to": "/organizations/:organizationId/reporting/reports/unsecured-websites-report",
+   "verdict": "spurious",
+   "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+   "reason": "Submitting the plan form navigates to '/organizations/' + orgId (organization-plans.component.ts:845), redirected to the vault. The screen sits under UserLayoutComponent (oss-routing.module.ts:681-848), whose side nav shows the product switcher; its Admin Console entry links to ['/organizations', acOrg.id] (product-switcher.service.ts:255, navigation-switcher.component.html:61). /organizations/<id> has only a redirecting '' child: organizationRedirectGuard(getOrganizationRoute) sends the user to vault, members, groups, reporting or settings, the first the user may access (organization-routing.module.ts:29-34, 76-93). Reporting's default child redirects to events or to the reports home (organization-reporting-routing.module.ts:34-36, 112-120); the individual reports are children of reports/ opened from that page. The user layout's own Reports item goes to the individual /reports, not to an organization's. No trigger on this screen lands on this report."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/setup/families-for-enterprise",
+   "to": "/organizations/:organizationId/reporting/reports/inactive-two-factor-report",
+   "verdict": "spurious",
+   "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+   "reason": "The families-for-enterprise setup embeds the plan form while accepting a sponsorship, and the navigation at organization-plans.component.ts:842-845 is skipped when acceptingSponsorship is set. The screen sits under UserLayoutComponent (oss-routing.module.ts:681-848), whose side nav shows the product switcher; its Admin Console entry links to ['/organizations', acOrg.id] (product-switcher.service.ts:255, navigation-switcher.component.html:61). /organizations/<id> has only a redirecting '' child: organizationRedirectGuard(getOrganizationRoute) sends the user to vault, members, groups, reporting or settings, the first the user may access (organization-routing.module.ts:29-34, 76-93). Reporting's default child redirects to events or to the reports home (organization-reporting-routing.module.ts:34-36, 112-120); the individual reports are children of reports/ opened from that page. The user layout's own Reports item goes to the individual /reports, not to an organization's. No trigger on this screen lands on this report."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/setup/families-for-enterprise",
+   "to": "/organizations/:organizationId/reporting/reports/passkey-report",
+   "verdict": "spurious",
+   "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+   "reason": "The families-for-enterprise setup embeds the plan form while accepting a sponsorship, and the navigation at organization-plans.component.ts:842-845 is skipped when acceptingSponsorship is set. The screen sits under UserLayoutComponent (oss-routing.module.ts:681-848), whose side nav shows the product switcher; its Admin Console entry links to ['/organizations', acOrg.id] (product-switcher.service.ts:255, navigation-switcher.component.html:61). /organizations/<id> has only a redirecting '' child: organizationRedirectGuard(getOrganizationRoute) sends the user to vault, members, groups, reporting or settings, the first the user may access (organization-routing.module.ts:29-34, 76-93). Reporting's default child redirects to events or to the reports home (organization-reporting-routing.module.ts:34-36, 112-120); the individual reports are children of reports/ opened from that page. The user layout's own Reports item goes to the individual /reports, not to an organization's. No trigger on this screen lands on this report."
+  },
+  {
+   "slug": "bitwarden",
+   "from": "/sso",
+   "to": "/set-initial-password",
+   "verdict": "real",
+   "site": "../../libs/auth/src/angular/sso/sso.component.ts:554",
+   "reason": "Continue on /sso sends the user to the identity provider (sso.component.ts:316-338), which returns to /sso with code and state. The component then exchanges the code (ngOnInit, lines 156-160, 253-260) and, for a user with no master password and no key connector, calls handleChangePasswordRequired (lines 482-488), which navigates to set-initial-password (line 553-554). Real through that identity-provider round trip, for a new SSO user."
+  },
+  {
+   "slug": "mifos",
+   "from": "/centers/:centerId/savings-accounts/:savingAccountId/charges",
+   "to": "/clients/:clientId/fixed-deposits-accounts/create",
+   "verdict": "spurious",
+   "site": "src/app/shared/notifications-tray/notifications-tray.component.ts:218",
+   "reason": "The toolbar's notifications tray (shown on every shell screen) navigates for an account notification to the account view's root, /<clients|groups>/<entityId>/<kind>-accounts/<accountId>, with the numeric account id the notification names (notifications-tray.component.ts:193-241, notifications.service.ts:46-103). For a fixed deposit that is fixed-deposits-accounts/<id>, the account view, never the literal create route. No other trigger on a center savings account's charges tab leads to creating a client's fixed deposit."
+  },
+  {
+   "slug": "mifos",
+   "from": "/centers/:centerId/savings-accounts/:savingAccountId/dashboard",
+   "to": "/centers/create",
+   "verdict": "spurious",
+   "site": "src/app/savings/savings-account-view/savings-account-view.component.ts:301",
+   "reason": "Deleting the account navigates to '../../' relative to the savings account route (savings-account-view.component.ts:300-301), i.e. back to /centers/<centerId>, the center view. Nothing on the savings dashboard links to /centers/create; the shell links to /centers, the list."
+  },
+  {
+   "slug": "mifos",
+   "from": "/centers/:centerId/savings-accounts/:savingAccountId/notes",
+   "to": "/centers/:centerId/savings-accounts/:savingAccountId/datatables/:datatableName",
+   "verdict": "real",
+   "site": "src/app/savings/savings-account-view/savings-account-view.component.html:220",
+   "reason": "The savings account view's tab bar, shown on every tab including notes when the account is active (savings-account-view.component.html:146; isActive, .ts:135), has a tab per registered data table, [routerLink]=\"['./datatables', savingsDatatable.registeredTableName]\" (line 216-220), the datatables/:datatableName child (savings-routing.module.ts:140-144). Real when a data table is registered for savings accounts."
+  },
+  {
+   "slug": "mifos",
+   "from": "/centers/:centerId/savings-accounts/:savingAccountId/transactions",
+   "to": "/centers/:centerId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view",
+   "verdict": "spurious",
+   "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+   "reason": "A transfer row on the transactions tab opens ../transfer-funds/account-transfers/<id> (transactions-tab.component.ts:209), the account-transfer view, which the 'account-transfers' route matches before ':standingInstructionsId' (account-transfers-routing.module.ts:68-92). Standing-instruction views are linked only from a standing-instructions list ('../', id, 'view', list-standing-instructions.component.html:166) and from the checker inbox's rows ([row.id, 'view'], relative to /checker-inbox-and-tasks/checker-inbox, checker-inbox.component.html:205), neither of which is shown here; the shell has no such link."
+  },
+  {
+   "slug": "mifos",
+   "from": "/centers/:centerId/savings-accounts/:savingAccountId/transactions/:id/edit",
+   "to": "/clients/:clientId/shares-accounts/:shareAccountId/dividends",
+   "verdict": "spurious",
+   "site": "src/app/products/share-products/view-share-product/share-product-general-tab/share-product-general-tab.component.html:14",
+   "reason": "The cited link is on a share product's general tab. The savings transaction edit form has only its submit and cancel back to the savings account; nothing shown here links to a client's share account dividends."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/charges/:chargeId",
+   "to": "/templates",
+   "verdict": "real",
+   "site": "src/app/core/shell/toolbar/toolbar.component.html:226",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The toolbar's Admin menu has Templates, routerLink=\"/templates\", for READ_TEMPLATE (toolbar.component.html:226)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/client-collateral/:collateralId",
+   "to": "/clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view",
+   "verdict": "spurious",
+   "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+   "reason": "The client collateral view shows the collateral and its own actions. Standing-instruction views are linked only from a standing-instructions list ('../', id, 'view', list-standing-instructions.component.html:166) and from the checker inbox's rows ([row.id, 'view'], relative to /checker-inbox-and-tasks/checker-inbox, checker-inbox.component.html:205), neither of which is shown here; the shell has no such link."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/client-collateral/:collateralId/edit",
+   "to": "/self-service",
+   "verdict": "spurious",
+   "site": "src/app/users/users.component.html:10",
+   "reason": "The cited link is on the users page. The collateral edit form has only submit and cancel back to the collateral, and the shell's admin menu goes to /appusers, not /self-service."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/charges",
+   "to": "/organization",
+   "verdict": "real",
+   "site": "src/app/core/shell/toolbar/toolbar.component.html:217",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The toolbar's Admin menu has Organization, [routerLink]=\"['/organization']\", for READ_OFFICE (toolbar.component.html:217)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/interest-rate-chart",
+   "to": "/centers/:centerId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view",
+   "verdict": "spurious",
+   "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+   "reason": "A client's fixed deposit tab has no link into a center's savings account. Standing-instruction views are linked only from a standing-instructions list ('../', id, 'view', list-standing-instructions.component.html:166) and from the checker inbox's rows ([row.id, 'view'], relative to /checker-inbox-and-tasks/checker-inbox, checker-inbox.component.html:205), neither of which is shown here; the shell has no such link."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/transactions/:id",
+   "to": "/clients/:clientId/loans-accounts/:loanId/charges/:id",
+   "verdict": "spurious",
+   "site": "src/app/clients/clients-view/general-tab/general-tab.component.html:102",
+   "reason": "The cited links are on the client view's general tab, which is not rendered on the fixed deposit transaction view (a sibling route outside ClientsViewComponent, clients-routing.module.ts:219-306). The transaction view links only back to its account."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/transactions/account-transfers/:standingInstructionsId/view",
+   "to": "/clients/:clientId/loans-accounts/create",
+   "verdict": "spurious",
+   "site": "src/app/shared/notifications-tray/notifications-tray.component.ts:198",
+   "reason": "The toolbar's notifications tray (shown on every shell screen) navigates for an account notification to the account view's root, /<clients|groups>/<entityId>/<kind>-accounts/<accountId>, with the numeric account id the notification names (notifications-tray.component.ts:193-241, notifications.service.ts:46-103). For a loan that is loans-accounts/<id>, the loan view, never the create route. Nothing else on this page links to creating a loan."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/loans-accounts/:loanId/loan-documents",
+   "to": "/clients/:clientId/loans-accounts/:loanId/breach-actions",
+   "verdict": "real",
+   "site": "src/app/loans/loans-view/loans-view.component.html:425",
+   "reason": "The loan view's tab bar is shown on every tab, loan documents included. For a working-capital loan in breach or near breach it shows the Breach Actions tab, [routerLink]=\"['./breach-actions']\" (loans-view.component.html:383, 422-425), the breach-actions child (loans-routing.module.ts:175). Real for such a loan."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/loans-accounts/:loanId/loan-tranche-details",
+   "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+   "verdict": "spurious",
+   "site": "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+   "reason": "Nothing on this screen links to a client collateral's edit page: the cited relative 'edit' links belong to family members, exchange rates, offices, payment types, product and system pages, none rendered here, and the shell links only to module roots."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/loans-accounts/:loanId/notes",
+   "to": "/clients/create",
+   "verdict": "spurious",
+   "site": "src/app/loans/loans-view/loans-view.component.ts:808",
+   "reason": "Deleting the loan navigates to '../../' relative to the loan route (loans-view.component.ts:807-808), i.e. /clients/<clientId>, the client view. Nothing on the loan's notes tab links to /clients/create; the shell links to /clients, the list."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/loans-accounts/:loanId/original-schedule",
+   "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/general",
+   "verdict": "real",
+   "site": "src/app/shared/notifications-tray/notifications-tray.component.ts:228",
+   "reason": "The toolbar's notifications tray (shown on every shell screen) navigates for an account notification to the account view's root, /<clients|groups>/<entityId>/<kind>-accounts/<accountId>, with the numeric account id the notification names (notifications-tray.component.ts:193-241, notifications.service.ts:46-103). For a recurring deposit notification that is recurring-deposits-accounts/<id>, whose '' child redirects to 'general' (recurring-deposits-routing.module.ts:52-70). Real when such a notification is in the tray."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/loans-accounts/:loanId/repayment-schedule",
+   "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/transfer-funds/:standingInstructionsId/view",
+   "verdict": "spurious",
+   "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+   "reason": "A loan's repayment schedule tab has no link into a recurring deposit account. Standing-instruction views are linked only from a standing-instructions list ('../', id, 'view', list-standing-instructions.component.html:166) and from the checker inbox's rows ([row.id, 'view'], relative to /checker-inbox-and-tasks/checker-inbox, checker-inbox.component.html:205), neither of which is shown here; the shell has no such link."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/list-account-transactions",
+   "to": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/datatables/:datatableName",
+   "verdict": "spurious",
+   "site": "src/app/clients/clients-view/clients-view.component.html:538",
+   "reason": "The cited links are data-table tabs of other views (centers, clients, groups, offices, products, a savings transaction). The standing instruction's transaction list shows only that list; nothing on it links to a fixed deposit's data table."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/view",
+   "to": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/edit",
+   "verdict": "real",
+   "site": "src/app/account-transfers/view-standing-instructions/view-standing-instructions.component.html:10",
+   "reason": "The standing instruction view's Edit button has [routerLink]=\"['../', 'edit']\" (view-standing-instructions.component.html:10), relative to the 'view' route, so it lands on :standingInstructionsId/edit (account-transfers-routing.module.ts:86-100)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/view",
+   "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/standing-instructions/:standingInstructionsId/view",
+   "verdict": "spurious",
+   "site": "src/app/account-transfers/view-standing-instructions/view-standing-instructions.component.html:10",
+   "reason": "The standing instruction view's only links are Edit and View Transactions History, both relative to this instruction under the loan (view-standing-instructions.component.html:10-17). Standing-instruction views are linked only from a standing-instructions list ('../', id, 'view', list-standing-instructions.component.html:166) and from the checker inbox's rows ([row.id, 'view'], relative to /checker-inbox-and-tasks/checker-inbox, checker-inbox.component.html:205), neither of which is shown here; the shell has no such link."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/list-standing-instructions",
+   "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+   "verdict": "spurious",
+   "site": "src/app/account-transfers/list-standing-instructions/list-standing-instructions.component.html:138",
+   "reason": "The list's row links go to an instruction's edit and view pages under transfer-funds (list-standing-instructions.component.html:138, 166). Nothing on this screen links to a client collateral's edit page: the cited relative 'edit' links belong to family members, exchange rates, offices, payment types, product and system pages, none rendered here, and the shell links only to module roots."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/standing-instructions-tab",
+   "to": "/notifications",
+   "verdict": "real",
+   "site": "src/app/core/shell/sidenav/sidenav.component.html:163",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The side nav has Notifications, [routerLink]=\"['/notifications']\", for READ_NOTIFICATION (sidenav.component.html:163-168)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/transfer-funds/create-standing-instructions",
+   "to": "/accounting",
+   "verdict": "real",
+   "site": "src/app/core/shell/toolbar/toolbar.component.html:55",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The toolbar's Accounting tab, [routerLink]=\"['/accounting']\", shown with the accounting permissions (toolbar.component.html:55)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/savings-accounts/:savingAccountId/datatables/:datatableName",
+   "to": "/clients/create",
+   "verdict": "spurious",
+   "site": "src/app/savings/savings-account-view/savings-account-view.component.ts:301",
+   "reason": "Deleting the savings account navigates to '../../' relative to the account route (savings-account-view.component.ts:300-301), i.e. /clients/<clientId>, the client view. Nothing on the data-table tab links to /clients/create."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/account-transfers/:transferid",
+   "to": "/self-service",
+   "verdict": "spurious",
+   "site": "src/app/users/users.component.html:10",
+   "reason": "The cited link is on the users page. The account-transfer view shows the transfer only, and the shell's admin menu goes to /appusers, not /self-service."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/create-standing-instructions",
+   "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+   "verdict": "spurious",
+   "site": "src/app/account-transfers/create-standing-instructions/create-standing-instructions.component.html:347",
+   "reason": "The create form's cancel goes to '../' and its submit to '../../' (create-standing-instructions.component.html:347, .ts:377). Nothing on this screen links to a client collateral's edit page: the cited relative 'edit' links belong to family members, exchange rates, offices, payment types, product and system pages, none rendered here, and the shell links only to module roots."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/savings-accounts/gsim-account/create",
+   "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/standing-instructions/:standingInstructionsId/view",
+   "verdict": "spurious",
+   "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+   "reason": "The GSIM create form leads only to the created GSIM account or back. Standing-instruction views are linked only from a standing-instructions list ('../', id, 'view', list-standing-instructions.component.html:166) and from the checker inbox's rows ([row.id, 'view'], relative to /checker-inbox-and-tasks/checker-inbox, checker-inbox.component.html:205), neither of which is shown here; the shell has no such link."
+  },
+  {
+   "slug": "mifos",
+   "from": "/clients/:clientId/shares-accounts/:shareAccountId/general",
+   "to": "/clients/:clientId/shares-accounts/:shareAccountId/actions/:name",
+   "verdict": "real",
+   "site": "src/app/shares/shares-account-view/shares-account-view.component.ts:163",
+   "reason": "The share account view's action buttons and menu call doAction (shares-account-view.component.html:95, 108); Approve, Reject, Close, Activate and the other share actions navigate to actions/<name> relative to the account (shares-account-view.component.ts:152-163), the actions/:name route (shares-routing.module.ts:93-95). Shown on the general tab."
+  },
+  {
+   "slug": "mifos",
+   "from": "/groups/:groupId/loans-accounts/:loanId/breach-schedule",
+   "to": "/organization/exchange-rates/convert",
+   "verdict": "spurious",
+   "site": "src/app/organization/exchange-rates/exchange-rates.component.html:10",
+   "reason": "The cited link is on the exchange rates page. The loan's breach schedule tab and the loan view's tabs and actions have no link to the currency converter, and the shell links to /organization, not to this sub-page."
+  },
+  {
+   "slug": "mifos",
+   "from": "/groups/:groupId/loans-accounts/:loanId/term-variations",
+   "to": "/accounting/journal-entries/frequent-postings",
+   "verdict": "real",
+   "site": "src/app/core/shell/sidenav/sidenav.component.html:176",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The side nav has Frequent Postings, [routerLink]=\"['/accounting/journal-entries/frequent-postings']\", for CREATE_JOURNALENTRY (sidenav.component.html:176-181)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/groups/:groupId/loans-accounts/:loanId/term-variations",
+   "to": "/clients",
+   "verdict": "real",
+   "site": "src/app/core/shell/toolbar/toolbar.component.html:150",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The toolbar's Institution menu has Clients, routerLink=\"/clients\", for READ_CLIENT (toolbar.component.html:150)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/groups/:groupId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/view",
+   "to": "/groups/:groupId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/list-account-transactions",
+   "verdict": "spurious",
+   "site": "src/app/account-transfers/view-standing-instructions/view-standing-instructions.component.html:14",
+   "reason": "View Transactions History is [routerLink]=\"['../', 'list-account-transactions']\" relative to this instruction (view-standing-instructions.component.html:14-17), so it stays under the group's loan: .../loans-accounts/<loanId>/transfer-funds/<id>/list-account-transactions, not a savings account's."
+  },
+  {
+   "slug": "mifos",
+   "from": "/groups/:groupId/savings-accounts/:savingAccountId/transfer-funds/create-standing-instructions",
+   "to": "/groups/:groupId/loans-accounts/:loanId/notes",
+   "verdict": "spurious",
+   "site": "src/app/groups/groups-view/groups-view.component.html:312",
+   "reason": "The cited links are on the center, client and group views, not shown on this form. The create form's cancel goes to '../' and its submit to '../../' (create-standing-instructions.component.html:347, .ts:377); nothing here links to a loan's notes."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/:loanId/actions/:action",
+   "to": "/loans/:loanId/notes",
+   "verdict": "spurious",
+   "site": "src/app/loans/loans-view/loan-account-actions/loan-account-actions-base.component.ts:49",
+   "reason": "The action page is a sibling route of the loan view (loans-routing.module.ts:436-437), so the loan's tabs are not shown. Its completion and cancel go through gotoLoanViewTab to general or to charges, breach-actions, external-asset-owner, loan-collateral, originators, repayment-schedule, term-variations or transactions (loan-account-actions-base.component.ts:40-55 and its callers), never to notes."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/:loanId/breach-schedule",
+   "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+   "verdict": "spurious",
+   "site": "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+   "reason": "Nothing on this screen links to a client collateral's edit page: the cited relative 'edit' links belong to family members, exchange rates, offices, payment types, product and system pages, none rendered here, and the shell links only to module roots."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/:loanId/charges",
+   "to": "/loans/:loanId/repayment-schedule",
+   "verdict": "real",
+   "site": "src/app/loans/loans-view/loans-view.component.html:372",
+   "reason": "/loans/<id>/charges is the loan view's charges tab (loans-routing.module.ts:111-113, 290-292). The tab bar shows Repayment Schedule, [routerLink]=\"['./repayment-schedule']\", for a loan product (loans-view.component.html:369-372)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/:loanId/charges/:id",
+   "to": "/loans/:loanId/charges/:id/adjustment",
+   "verdict": "real",
+   "site": "src/app/loans/loans-view/view-charge/view-charge.component.ts:245",
+   "reason": "The loan charge view shows an Adjustment button for ADJUSTMENT_LOANCHARGE (view-charge.component.html:49-53) whose adjustmentCharge() navigates to 'adjustment' relative to the charge route (view-charge.component.ts:244-250), the :id/adjustment route (loans-routing.module.ts:425-427)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/:loanId/charges/:id/adjustment",
+   "to": "/loans/:loanId/charges/:id",
+   "verdict": "spurious",
+   "site": "src/app/loans/loans-view/loan-account-actions/adjust-loan-charge/adjust-loan-charge.component.ts:145",
+   "reason": "Submit and cancel call gotoLoanChargesView, gotoLoanView('../charges'), which navigates to '../../../charges' relative to the :id/adjustment route (adjust-loan-charge.component.ts:138-145, loan-account-actions-base.component.ts:48-53): /loans/<id>/charges, the charges tab. :id and :id/adjustment are sibling routes, so no breadcrumb names the charge view either."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/:loanId/notes",
+   "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+   "verdict": "spurious",
+   "site": "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+   "reason": "Nothing on this screen links to a client collateral's edit page: the cited relative 'edit' links belong to family members, exchange rates, offices, payment types, product and system pages, none rendered here, and the shell links only to module roots."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/:loanId/transactions/:id",
+   "to": "/loans/:loanId/notes",
+   "verdict": "spurious",
+   "site": "src/app/loans/loans-view/transactions/view-transaction/view-transaction.component.html:248",
+   "reason": "The transaction view is a sibling route of the loan view (loans-routing.module.ts:364-373), so the loan's tabs are not shown. Its Back button and its undo actions go to '../', the transactions tab (view-transaction.component.html:248, .ts:294); nothing links to notes."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/:loanId/transactions/:id",
+   "to": "/loans/:loanId/transactions",
+   "verdict": "real",
+   "site": "src/app/loans/loans-view/transactions/view-transaction/view-transaction.component.html:248",
+   "reason": "The Back button has [routerLink]=\"['../']\" (view-transaction.component.html:248), which drops the transaction id from /loans/<id>/transactions/<txId>, landing on the loan view's transactions tab (loans-routing.module.ts:184-192)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/:loanId/transfer-funds/:standingInstructionsId/list-account-transactions",
+   "to": "/settings",
+   "verdict": "real",
+   "site": "src/app/core/shell/sidenav/sidenav.component.html:33",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The side nav's user panel has a settings button, [routerLink]=\"['/settings']\" (sidenav.component.html:33), and the toolbar's application menu has Settings (toolbar.component.html:251)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/glim-account/create",
+   "to": "/loans/:loanId/notes",
+   "verdict": "spurious",
+   "site": "src/app/loans/glim-account/create-glim-account/create-glim-account.component.ts:313",
+   "reason": "On success the GLIM form navigates to ['../', glimId] relative to the create route (create-glim-account.component.ts:313-318), i.e. /loans/glim-account/<glimId>, which the glim-account/:glimId route matches (the loan view's ':loanId' children cannot consume it). Nothing on the form links to a loan's notes."
+  },
+  {
+   "slug": "mifos",
+   "from": "/loans/glim-account/create",
+   "to": "/loans/:loanId/original-schedule",
+   "verdict": "spurious",
+   "site": "src/app/loans/glim-account/create-glim-account/create-glim-account.component.ts:313",
+   "reason": "On success the GLIM form navigates to /loans/glim-account/<glimId> (create-glim-account.component.ts:313-318), the GLIM account view, not a loan's original schedule tab. Nothing else on the form leads there."
+  },
+  {
+   "slug": "mifos",
+   "from": "/organization",
+   "to": "/organization/bulk-import",
+   "verdict": "real",
+   "site": "src/app/organization/organization.component.html:561",
+   "reason": "The organization page lists its sub-pages; Bulk Import is [routerLink]=\"['bulk-import']\" for VIEW_BULKIMPORT (organization.component.html:559-561)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/organization",
+   "to": "/organization/provisioning-criteria",
+   "verdict": "real",
+   "site": "src/app/organization/organization.component.html:213",
+   "reason": "The organization page links Loan Provisioning Criteria with [routerLink]=\"['provisioning-criteria']\" for VIEW_PROVISIONS (organization.component.html:211-213)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/organization/holidays/:id",
+   "to": "/groups",
+   "verdict": "real",
+   "site": "src/app/core/shell/toolbar/toolbar.component.html:156",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The toolbar's Institution menu has Groups, routerLink=\"/groups\", for READ_GROUP (toolbar.component.html:156)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/organization/manage-funds/create",
+   "to": "/clients/:clientId/loans-accounts/create",
+   "verdict": "spurious",
+   "site": "src/app/shared/notifications-tray/notifications-tray.component.ts:198",
+   "reason": "The toolbar's notifications tray (shown on every shell screen) navigates for an account notification to the account view's root, /<clients|groups>/<entityId>/<kind>-accounts/<accountId>, with the numeric account id the notification names (notifications-tray.component.ts:193-241, notifications.service.ts:46-103). For a loan that is loans-accounts/<id>, the loan view, never the create route. The fund form has no link to creating a loan."
+  },
+  {
+   "slug": "mifos",
+   "from": "/products/loan-products/agriculture-loan",
+   "to": "/products/loan-products/mortgage-loan",
+   "verdict": "spurious",
+   "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+   "reason": "The template routes (personal-loan, home-loan, ... products-routing.module.ts) all render CreateLoanProductComponent with the wizard. On success the wizard navigates to ['/', 'products', 'loan-products', response.resourceId] (loan-product-wizard.component.ts:2536-2541), the numeric id of the new product, i.e. its view, never another template route or 'create'. The wizard's preview step only goes back to '../', the product list."
+  },
+  {
+   "slug": "mifos",
+   "from": "/products/loan-products/credit-card-emi-loan",
+   "to": "/products/loan-products/gold-loan",
+   "verdict": "spurious",
+   "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+   "reason": "The template routes (personal-loan, home-loan, ... products-routing.module.ts) all render CreateLoanProductComponent with the wizard. On success the wizard navigates to ['/', 'products', 'loan-products', response.resourceId] (loan-product-wizard.component.ts:2536-2541), the numeric id of the new product, i.e. its view, never another template route or 'create'. The wizard's preview step only goes back to '../', the product list."
+  },
+  {
+   "slug": "mifos",
+   "from": "/products/loan-products/credit-card-emi-loan",
+   "to": "/products/loan-products/home-loan",
+   "verdict": "spurious",
+   "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+   "reason": "The template routes (personal-loan, home-loan, ... products-routing.module.ts) all render CreateLoanProductComponent with the wizard. On success the wizard navigates to ['/', 'products', 'loan-products', response.resourceId] (loan-product-wizard.component.ts:2536-2541), the numeric id of the new product, i.e. its view, never another template route or 'create'. The wizard's preview step only goes back to '../', the product list."
+  },
+  {
+   "slug": "mifos",
+   "from": "/products/loan-products/home-loan",
+   "to": "/products/loan-products/create",
+   "verdict": "spurious",
+   "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+   "reason": "The template routes (personal-loan, home-loan, ... products-routing.module.ts) all render CreateLoanProductComponent with the wizard. On success the wizard navigates to ['/', 'products', 'loan-products', response.resourceId] (loan-product-wizard.component.ts:2536-2541), the numeric id of the new product, i.e. its view, never another template route or 'create'. The wizard's preview step only goes back to '../', the product list."
+  },
+  {
+   "slug": "mifos",
+   "from": "/products/loan-products/loan-against-securities",
+   "to": "/products/loan-products/personal-loan",
+   "verdict": "spurious",
+   "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+   "reason": "The template routes (personal-loan, home-loan, ... products-routing.module.ts) all render CreateLoanProductComponent with the wizard. On success the wizard navigates to ['/', 'products', 'loan-products', response.resourceId] (loan-product-wizard.component.ts:2536-2541), the numeric id of the new product, i.e. its view, never another template route or 'create'. The wizard's preview step only goes back to '../', the product list."
+  },
+  {
+   "slug": "mifos",
+   "from": "/products/loan-products/personal-loan",
+   "to": "/products/loan-products/jlg-loan",
+   "verdict": "spurious",
+   "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+   "reason": "The template routes (personal-loan, home-loan, ... products-routing.module.ts) all render CreateLoanProductComponent with the wizard. On success the wizard navigates to ['/', 'products', 'loan-products', response.resourceId] (loan-product-wizard.component.ts:2536-2541), the numeric id of the new product, i.e. its view, never another template route or 'create'. The wizard's preview step only goes back to '../', the product list."
+  },
+  {
+   "slug": "mifos",
+   "from": "/products/loan-products/two-wheeler-loan",
+   "to": "/products/loan-products/personal-loan",
+   "verdict": "spurious",
+   "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+   "reason": "The template routes (personal-loan, home-loan, ... products-routing.module.ts) all render CreateLoanProductComponent with the wizard. On success the wizard navigates to ['/', 'products', 'loan-products', response.resourceId] (loan-product-wizard.component.ts:2536-2541), the numeric id of the new product, i.e. its view, never another template route or 'create'. The wizard's preview step only goes back to '../', the product list."
+  },
+  {
+   "slug": "mifos",
+   "from": "/products/recurring-deposit-products/create",
+   "to": "/products/recurring-deposit-products/:productId/general",
+   "verdict": "real",
+   "site": "src/app/products/recurring-deposit-products/create-recurring-deposit-product/create-recurring-deposit-product.component.ts:151",
+   "reason": "After a successful create the component navigates to ['../', response.resourceId] relative to the create route (create-recurring-deposit-product.component.ts:150-157), i.e. /products/recurring-deposit-products/<id>, whose '' child redirects to 'general' (products-routing.module.ts, recurring-deposit-products/:productId)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/settings",
+   "to": "/accounting/journal-entries/create",
+   "verdict": "real",
+   "site": "src/app/core/shell/sidenav/sidenav.component.html:189",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The side nav has Create Journal Entries, [routerLink]=\"['/accounting/journal-entries/create']\", for CREATE_JOURNALENTRY (sidenav.component.html:189-194)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/system/hooks/:id/edit",
+   "to": "/system/hooks/create",
+   "verdict": "spurious",
+   "site": "src/app/system/manage-hooks/edit-hook/edit-hook.component.ts:294",
+   "reason": "Cancel ([routerLink]=\"['../']\", edit-hook.component.html:180) and a successful update (navigate(['../']), edit-hook.component.ts:294) both go from hooks/:id/edit to hooks/<id>, the hook view (system-routing.module.ts:313-345). Nothing on the edit form links to hooks/create."
+  },
+  {
+   "slug": "mifos",
+   "from": "/system/surveys/:id",
+   "to": "/groups",
+   "verdict": "real",
+   "site": "src/app/core/shell/toolbar/toolbar.component.html:156",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The toolbar's Institution menu has Groups, routerLink=\"/groups\", for READ_GROUP (toolbar.component.html:156)."
+  },
+  {
+   "slug": "mifos",
+   "from": "/system/system-information",
+   "to": "/clients",
+   "verdict": "real",
+   "site": "src/app/core/shell/toolbar/toolbar.component.html:150",
+   "reason": "Every feature module is wrapped in Route.withShell, so the shell's toolbar and side nav are shown on this screen. The toolbar's Institution menu has Clients, routerLink=\"/clients\", for READ_CLIENT (toolbar.component.html:150)."
+  }
+ ],
+ "gate": [
+  {
+   "slug": "alfresco",
+   "items": [
+    {
+     "from": "/",
+     "to": "/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/lib/store/effects/viewer.effects.ts:85",
+     "reason": "Re-read: searched every project and the app shell for navigations whose primary route is 'view': only viewer.effects.ts:85/90/144/149 build one, and only for a ViewNodeAction or ViewNodeVersionAction carrying `path` or no extras. No code sets a `path` query parameter, and every in-app dispatch carries a location (the location branch at line 79 keeps the primary route). The app root is a bare router-outlet. '/' is the home route; nothing on it opens the viewer without a location."
+    },
+    {
+     "from": "/favorite/libraries/:folderId",
+     "to": "/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/lib/store/effects/viewer.effects.ts:85",
+     "reason": "Re-read: searched every project and the app shell for navigations whose primary route is 'view': only viewer.effects.ts:85/90/144/149 build one, and only for a ViewNodeAction or ViewNodeVersionAction carrying `path` or no extras. No code sets a `path` query parameter, and every in-app dispatch carries a location (the location branch at line 79 keeps the primary route). The app root is a bare router-outlet. A library folder opens files with { location: router.url } (files.component.ts:247)."
+    },
+    {
+     "from": "/personal-files",
+     "to": "/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/lib/store/effects/viewer.effects.ts:85",
+     "reason": "Re-read: searched every project and the app shell for navigations whose primary route is 'view': only viewer.effects.ts:85/90/144/149 build one, and only for a ViewNodeAction or ViewNodeVersionAction carrying `path` or no extras. No code sets a `path` query parameter, and every in-app dispatch carries a location (the location branch at line 79 keeps the primary route). The app root is a bare router-outlet. Personal Files opens files with { location: router.url } (files.component.ts:247)."
+    },
+    {
+     "from": "/personal-files/details/:nodeId/:activeTab",
+     "to": "/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/lib/store/effects/viewer.effects.ts:85",
+     "reason": "Re-read: searched every project and the app shell for navigations whose primary route is 'view': only viewer.effects.ts:85/90/144/149 build one, and only for a ViewNodeAction or ViewNodeVersionAction carrying `path` or no extras. No code sets a `path` query parameter, and every in-app dispatch carries a location (the location branch at line 79 keeps the primary route). The app root is a bare router-outlet. The details page's view action takes params.location or router.url (view-node.component.ts:94-95)."
+    },
+    {
+     "from": "/preview/s/:id",
+     "to": "/personal-files/:folderId",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/lib/components/shared-link-view/shared-link-view.component.html:4",
+     "reason": "Re-read: the app root template is only <router-outlet /> (app/src/app/app.component.html), and the shared-link route has no shell, so the page is the ADF viewer with go-back disabled plus the shared toolbar (fullscreen, download). No folder navigation exists on it."
+    },
+    {
+     "from": "/profile",
+     "to": "/personal-files/:folderId",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/lib/components/view-profile/view-profile.component.ts:141",
+     "reason": "Re-read: the complete list of folder navigations is NavigateToFolder (favorites, details breadcrumb, search results), NavigateToParentFolder (location links, locate linked item, library restore) and the trashcan restore snackbar. None is rendered on the profile page or in the shell; the profile's own button goes to /personal-files without an id."
+    },
+    {
+     "from": "/search",
+     "to": "/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/lib/store/effects/viewer.effects.ts:85",
+     "reason": "Re-read: searched every project and the app shell for navigations whose primary route is 'view': only viewer.effects.ts:85/90/144/149 build one, and only for a ViewNodeAction or ViewNodeVersionAction carrying `path` or no extras. No code sets a `path` query parameter, and every in-app dispatch carries a location (the location branch at line 79 keeps the primary route). The app root is a bare router-outlet. Search results open files with { location: router.url } (search-results-row.component.ts:162)."
+    },
+    {
+     "from": "/view",
+     "to": "/personal-files/:folderId",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "viewer/src/lib/components/viewer/viewer.component.ts:278",
+     "reason": "Re-read: on /view the viewer's close and delete return to navigationPath (query `path` or `location`, viewer.component.ts:164) or to the primary outlet itself; previewLocation is 'view' (line 202), so the error fallback stays on /view. The viewer toolbar has no locate action (LOCATE_LINKED_ITEM appears only in the content toolbar and context menu), and its permissions action goes to personal-files/details/<id>/permissions, a details screen."
+    }
+   ]
+  },
+  {
+   "slug": "ghostfolio",
+   "items": [
+    {
+     "from": "/about/oss-friends",
+     "to": "/start",
+     "readerVerdict": "real",
+     "verdict": "real",
+     "site": "src/app/components/header/header.component.html:341",
+     "reason": "Re-read: the header renders on every route (app.component.html:30); for a signed-out visitor its logo is [routerLink]=\"['/']\" (header.component.html:341). There is no '' route, so '**' redirects to home (app.routes.ts:141-143), whose route has AuthGuard (home-page.routes.ts:16). The anonymous user fetch fails and the guard navigates to /start (auth.guard.ts:54-55)."
+    },
+    {
+     "from": "/account/access/create",
+     "to": "/about/terms-of-service",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/components/footer/footer.component.html:61",
+     "reason": "Re-read: termsOfService.routerLink is used only by the footer, the About page's tabs and the registration dialog. The footer is not rendered for the 'account' route (app.component.ts:184-193), and the access dialog's backdrop also covers the header."
+    },
+    {
+     "from": "/account/access/create",
+     "to": "/demo",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/core/auth.guard.ts:35",
+     "reason": "Re-read: publicRoutes.demo is linked only from the landing page (landing-page.html:49, 352) and navigated to only by the guard's catchError branch for utm_source=ios, which needs a failed user fetch. A signed-in user on this dialog route has neither."
+    },
+    {
+     "from": "/accounts/:accountId",
+     "to": "/about/privacy-policy",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/components/footer/footer.component.html:54",
+     "reason": "Re-read: privacyPolicy.routerLink is used only by the footer and the About tabs (about-page.component.ts:80). The footer is not rendered on 'accounts', and the account detail route is a modal dialog."
+    },
+    {
+     "from": "/accounts/:accountId/update",
+     "to": "/register",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/app.component.html:7",
+     "reason": "Re-read: register links are the Live Demo banner, the signed-out header, the landing page and the SaaS FAQ. On this dialog route the banner and header sit at z-index 999 (app.component.scss:15, header.component.scss:3), below the CDK overlay's backdrop, so they cannot be clicked; the assistant offers internal routes only."
+    },
+    {
+     "from": "/blog/2022/07/how-do-i-get-my-finances-in-order",
+     "to": "/markets",
+     "readerVerdict": "real",
+     "verdict": "real",
+     "site": "src/app/components/footer/footer.component.html:11",
+     "reason": "Re-read: blog routes render the footer on desktop (app.component.ts:185), which links Markets when the Fear and Greed index is enabled (footer.component.html:9-11); a signed-out visitor also has the header's Markets link (header.component.html:397-407)."
+    },
+    {
+     "from": "/demo",
+     "to": "/webauthn",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/pages/demo/demo-page.component.ts:38",
+     "reason": "Re-read: the demo page's ngOnInit saves the demo token and immediately navigates to '/' (demo-page.component.ts:27-38); the user cannot act on /demo before it leaves."
+    },
+    {
+     "from": "/home/holdings",
+     "to": "/register",
+     "readerVerdict": "real",
+     "verdict": "real",
+     "site": "src/app/app.component.html:7",
+     "reason": "Re-read: the DEMO role holds createUserAccount (permissions.ts:125-129), so the shell shows the Live Demo banner with its register link (app.component.html:6-7) on every route; /home/holdings is not a dialog route."
+    },
+    {
+     "from": "/home/markets",
+     "to": "/about/license",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/components/footer/footer.component.html:39",
+     "reason": "Re-read: license.routerLink is used only by the footer (footer.component.html:39) and the About tabs (about-page.component.ts:70-71). The footer is not rendered on 'home', and the header's About link goes to /about."
+    },
+    {
+     "from": "/home/markets",
+     "to": "/demo",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/core/auth.guard.ts:35",
+     "reason": "Re-read: /demo is linked only from the landing page and reached otherwise only through the guard's utm_source=ios branch on a failed user fetch; /home/markets is guarded, so its user is signed in."
+    },
+    {
+     "from": "/portfolio/activities/:activityId/clone",
+     "to": "/about",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/components/footer/footer.component.html:20",
+     "reason": "Re-read: the clone route opens a modal MatDialog (activity-dialog-host.component.ts:180) over the activities page; the header's About links lie under its backdrop, the footer is not rendered on 'portfolio', and the assistant lists internal routes only."
+    }
+   ]
+  },
+  {
+   "slug": "k8sdash",
+   "items": [
+    {
+     "from": "/",
+     "to": "/error",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/index.routing.ts:21",
+     "reason": "Re-read: '/' matches only the full-path redirect to /workloads (index.routing.ts:21-22, chrome/routing.ts:21); no screen is shown there."
+    },
+    {
+     "from": "/clusterrole/:resourceName",
+     "to": "/error",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/error/handler.ts:65",
+     "reason": "Re-read: on the cluster role detail the controls are the default action bar's edit and delete (actionbars/routing.ts:23-27); delete goes through the verber, which handles errors (verber.ts:59), and the edit dialog fetches the YAML through a promise (editresource/dialog.ts:46-51), whose rejection reaches the handler wrapped by zone.js, not as an HttpErrorResponse. The rule list is client-side (policyrule/component.ts:47-48). Only the automatic refresh poll could fail into the handler."
+    },
+    {
+     "from": "/customresourcedefinition/:crdName",
+     "to": "/customresourcedefinition/:crdName/:objectName",
+     "readerVerdict": "real",
+     "verdict": "real",
+     "site": "src/common/components/resourcelist/crdobject/template.html:64",
+     "reason": "Re-read: the CRD detail page renders kd-crd-object-list (crd/detail/template.html:159); its rows link with getDetailsHref, which KdStateService.href turns into /customresourcedefinition/<crd>/<name> when the object has no namespace (state.ts:35-47), the :crdName/:objectName route (crd/routing.ts:66-70)."
+    },
+    {
+     "from": "/settings",
+     "to": "/error",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/settings/global/component.ts:130",
+     "reason": "Re-read: the settings page's user-triggered requests are Save (catchError, global/component.ts:130) and Reload (canI catches, globalsettings.ts:93-97; load takes an error callback). The namespace settings fetch runs on init (namespace/component.ts:109-113), not on a control, and the add/edit fallback dialogs are local."
+    },
+    {
+     "from": "/shell/:resourceNamespace/:resourceName",
+     "to": "/error",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/shell/component.ts:82",
+     "reason": "Re-read: the screen loads the pod's containers and forwards to /shell/<ns>/<pod>/<container> (shell/component.ts:76-83, 119-122); the user does not stay, and the shell session request is awaited as a promise, which would not reach the handler as an HttpErrorResponse."
+    },
+    {
+     "from": "/storageclass",
+     "to": "/storageclass/:resourceName",
+     "readerVerdict": "real",
+     "verdict": "real",
+     "site": "src/common/components/resourcelist/storageclass/template.html:70",
+     "reason": "Re-read: the storage class list's name links use getDetailsHref with state 'storageclass' (storageclass/template.html:70), giving /storageclass/<name> (state.ts:44-46), the detail route."
+    }
+   ]
+  },
+  {
+   "slug": "bitwarden",
+   "items": [
+    {
+     "from": "/create-organization",
+     "to": "/organizations/:organizationId",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+     "reason": "Re-read: /organizations/<id> has only a '' child guarded by organizationRedirectGuard, which always returns a redirect: to a tab, to '/', or to the same URL (org-redirect.guard.ts:50-64). The submit's navigation therefore ends on the new organization's vault, never on the bare URL."
+    },
+    {
+     "from": "/create-organization",
+     "to": "/organizations/:organizationId/billing/history",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+     "reason": "Re-read: billing/history is linked only from the organization layout's nav (organization-layout.component.html:77), which is not shown under the user layout, and no redirect guard selects billing."
+    },
+    {
+     "from": "/create-organization",
+     "to": "/organizations/:organizationId/reporting/reports/inactive-two-factor-report",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+     "reason": "Re-read: the organization reports are relative routes of the report cards (reports.ts:33-75) on an organization's reports home; reporting's redirect picks events or the reports home (organization-reporting-routing.module.ts:112-120). The user layout's Reports item is the individual /reports. Nothing here lands on an organization's report page."
+    },
+    {
+     "from": "/settings/add-plan",
+     "to": "/organizations/:organizationId/reporting/reports/exposed-passwords-report",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+     "reason": "Re-read: the organization reports are relative routes of the report cards (reports.ts:33-75) on an organization's reports home; reporting's redirect picks events or the reports home (organization-reporting-routing.module.ts:112-120). The user layout's Reports item is the individual /reports. Nothing here lands on an organization's report page."
+    },
+    {
+     "from": "/settings/add-plan",
+     "to": "/organizations/:organizationId/reporting/reports/passkey-report",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+     "reason": "Re-read: the organization reports are relative routes of the report cards (reports.ts:33-75) on an organization's reports home; reporting's redirect picks events or the reports home (organization-reporting-routing.module.ts:112-120). The user layout's Reports item is the individual /reports. Nothing here lands on an organization's report page."
+    },
+    {
+     "from": "/settings/add-plan",
+     "to": "/organizations/:organizationId/reporting/reports/unsecured-websites-report",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+     "reason": "Re-read: the organization reports are relative routes of the report cards (reports.ts:33-75) on an organization's reports home; reporting's redirect picks events or the reports home (organization-reporting-routing.module.ts:112-120). The user layout's Reports item is the individual /reports. Nothing here lands on an organization's report page."
+    },
+    {
+     "from": "/setup/families-for-enterprise",
+     "to": "/organizations/:organizationId/reporting/reports/inactive-two-factor-report",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+     "reason": "Re-read: the organization reports are relative routes of the report cards (reports.ts:33-75) on an organization's reports home; reporting's redirect picks events or the reports home (organization-reporting-routing.module.ts:112-120). The user layout's Reports item is the individual /reports. Nothing here lands on an organization's report page."
+    },
+    {
+     "from": "/setup/families-for-enterprise",
+     "to": "/organizations/:organizationId/reporting/reports/passkey-report",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/billing/organizations/organization-plans.component.ts:845",
+     "reason": "Re-read: the organization reports are relative routes of the report cards (reports.ts:33-75) on an organization's reports home; reporting's redirect picks events or the reports home (organization-reporting-routing.module.ts:112-120). The user layout's Reports item is the individual /reports. Nothing here lands on an organization's report page."
+    }
+   ]
+  },
+  {
+   "slug": "mifos",
+   "items": [
+    {
+     "from": "/centers/:centerId/savings-accounts/:savingAccountId/charges",
+     "to": "/clients/:clientId/fixed-deposits-accounts/create",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/shared/notifications-tray/notifications-tray.component.ts:218",
+     "reason": "Re-read: the tray builds fixed-deposits-accounts/<objectId> with the notification's numeric id (notifications.service.ts:78-86), which matches the account view, not the literal 'create'. Neither the shell, the global shortcuts (keyboards-shortcut-config.ts) nor the center savings view offers a client fixed-deposit creation."
+    },
+    {
+     "from": "/centers/:centerId/savings-accounts/:savingAccountId/dashboard",
+     "to": "/centers/create",
+     "readerVerdict": "spurious",
+     "verdict": "real",
+     "site": "src/app/web-app.component.ts:388",
+     "reason": "Re-read: the root component WebAppComponent listens to window keydown and, for a configured combination without an id, navigates to its route relative to the root (web-app.component.ts:352-388); the configuration has no id for Create Center, Ctrl+Q, route 'centers/create' (keyboards-shortcut-config.ts:82-89), so the shortcut works on every screen, this savings dashboard included, and lands on /centers/create. (Deleting the account still goes to '../../', the center view.)"
+    },
+    {
+     "from": "/centers/:centerId/savings-accounts/:savingAccountId/transactions",
+     "to": "/centers/:centerId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+     "reason": "Re-read: CheckerInboxComponent is routed only in the tasks module (tasks-routing.module.ts:49), so its rows are not shown here. The transactions tab opens account-transfers/<id> (transactions-tab.component.ts:209), and a center's savings account has no standing-instructions tab (shown only with a clientId, savings-account-view.component.html:204)."
+    },
+    {
+     "from": "/centers/:centerId/savings-accounts/:savingAccountId/transactions/:id/edit",
+     "to": "/clients/:clientId/shares-accounts/:shareAccountId/dividends",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/products/share-products/view-share-product/share-product-general-tab/share-product-general-tab.component.html:14",
+     "reason": "Re-read: the edit-transaction form and the shell reach no client share account; the shortcuts' routes are module roots and create pages (keyboards-shortcut-config.ts)."
+    },
+    {
+     "from": "/clients/:clientId/charges/:chargeId",
+     "to": "/templates",
+     "readerVerdict": "real",
+     "verdict": "real",
+     "site": "src/app/core/shell/toolbar/toolbar.component.html:226",
+     "reason": "Re-read: the clients routes are wrapped in Route.withShell (clients-routing.module.ts:64), so the toolbar's admin menu with Templates (routerLink=\"/templates\", READ_TEMPLATE) is available on the charge view; the side nav's frequently-accessed list can also hold /templates (frequent-activities.ts:56)."
+    },
+    {
+     "from": "/clients/:clientId/client-collateral/:collateralId",
+     "to": "/clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+     "reason": "Re-read: standing-instruction views are linked from list-standing-instructions rows and the checker inbox only (routed in the tasks module, tasks-routing.module.ts:49); the shell and the global shortcuts do not name them."
+    },
+    {
+     "from": "/clients/:clientId/client-collateral/:collateralId/edit",
+     "to": "/self-service",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/users/users.component.html:10",
+     "reason": "Re-read: no shell, shortcut or collateral component links to /self-service; the only link is on the users page."
+    },
+    {
+     "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/interest-rate-chart",
+     "to": "/centers/:centerId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+     "reason": "Re-read: standing-instruction views are linked from list-standing-instructions rows and the checker inbox only (routed in the tasks module, tasks-routing.module.ts:49); the shell and the global shortcuts do not name them."
+    },
+    {
+     "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/transactions/:id",
+     "to": "/clients/:clientId/loans-accounts/:loanId/charges/:id",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/clients/clients-view/general-tab/general-tab.component.html:102",
+     "reason": "Re-read: account routes are siblings of ClientsViewComponent (clients-routing.module.ts:219-306), so the client general tab's loan charge links are not on the fixed deposit transaction view, and nothing else here names a loan charge."
+    },
+    {
+     "from": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/transactions/account-transfers/:standingInstructionsId/view",
+     "to": "/clients/:clientId/loans-accounts/create",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/shared/notifications-tray/notifications-tray.component.ts:198",
+     "reason": "Re-read: the tray's loan target is loans-accounts/<numeric id> (notifications.service.ts:46-52), the loan view; no shortcut or link here opens loan creation."
+    },
+    {
+     "from": "/clients/:clientId/loans-accounts/:loanId/loan-tranche-details",
+     "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+     "reason": "Re-read: searched loans, savings and account-transfers for client-collateral links and found none; the shell and the shortcuts link only module roots and create pages."
+    },
+    {
+     "from": "/clients/:clientId/loans-accounts/:loanId/notes",
+     "to": "/clients/create",
+     "readerVerdict": "spurious",
+     "verdict": "real",
+     "site": "src/app/web-app.component.ts:388",
+     "reason": "Re-read: the root component WebAppComponent listens to window keydown and, for a configured combination without an id, navigates to its route relative to the root (web-app.component.ts:352-388); the configuration has no id for Create Client, Alt+C, route 'clients/create' (keyboards-shortcut-config.ts:64-71), so it works on every screen, the loan's notes tab included, and lands on /clients/create. (Deleting the loan still goes to '../../', the client view.)"
+    },
+    {
+     "from": "/clients/:clientId/loans-accounts/:loanId/repayment-schedule",
+     "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/transfer-funds/:standingInstructionsId/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+     "reason": "Re-read: standing-instruction views are linked from list-standing-instructions rows and the checker inbox only (routed in the tasks module, tasks-routing.module.ts:49); the shell and the global shortcuts do not name them."
+    },
+    {
+     "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/list-account-transactions",
+     "to": "/clients/:clientId/fixed-deposits-accounts/:fixedDepositAccountId/datatables/:datatableName",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/clients/clients-view/clients-view.component.html:538",
+     "reason": "Re-read: ListTransactionsComponent shows the instruction's transactions only; the data-table tabs cited belong to other views not rendered here."
+    },
+    {
+     "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/view",
+     "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/standing-instructions/:standingInstructionsId/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/account-transfers/view-standing-instructions/view-standing-instructions.component.html:10",
+     "reason": "Re-read: the view's two links are relative to this instruction ('../edit', '../list-account-transactions'); standing-instruction views are linked from list-standing-instructions rows and the checker inbox only (routed in the tasks module, tasks-routing.module.ts:49); the shell and the global shortcuts do not name them."
+    },
+    {
+     "from": "/clients/:clientId/loans-accounts/:loanId/transfer-funds/list-standing-instructions",
+     "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/account-transfers/list-standing-instructions/list-standing-instructions.component.html:138",
+     "reason": "Re-read: searched loans, savings and account-transfers for client-collateral links and found none; the shell and the shortcuts link only module roots and create pages."
+    },
+    {
+     "from": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/transfer-funds/create-standing-instructions",
+     "to": "/accounting",
+     "readerVerdict": "real",
+     "verdict": "real",
+     "site": "src/app/core/shell/toolbar/toolbar.component.html:55",
+     "reason": "Re-read: the recurring deposit's transfer-funds route is a lazy child of the shell-wrapped clients routes (recurring-deposits-routing.module.ts:174-176), so the toolbar's Accounting tab ([routerLink]=\"['/accounting']\") is shown; the Accounting shortcut leads there too (keyboards-shortcut-config.ts:134)."
+    },
+    {
+     "from": "/clients/:clientId/savings-accounts/:savingAccountId/datatables/:datatableName",
+     "to": "/clients/create",
+     "readerVerdict": "spurious",
+     "verdict": "real",
+     "site": "src/app/web-app.component.ts:388",
+     "reason": "Re-read: the root component WebAppComponent listens to window keydown and, for a configured combination without an id, navigates to its route relative to the root (web-app.component.ts:352-388); the configuration has no id for Create Client, Alt+C, route 'clients/create' (keyboards-shortcut-config.ts:64-71), available on this data-table tab like everywhere else. (Deleting the account goes to '../../', the client view.)"
+    },
+    {
+     "from": "/clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/account-transfers/:transferid",
+     "to": "/self-service",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/users/users.component.html:10",
+     "reason": "Re-read: no shell, shortcut or account-transfer component links to /self-service."
+    },
+    {
+     "from": "/clients/:clientId/savings-accounts/:savingAccountId/transfer-funds/create-standing-instructions",
+     "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/account-transfers/create-standing-instructions/create-standing-instructions.component.html:347",
+     "reason": "Re-read: searched loans, savings and account-transfers for client-collateral links and found none; the shell and the shortcuts link only module roots and create pages."
+    },
+    {
+     "from": "/clients/:clientId/savings-accounts/gsim-account/create",
+     "to": "/clients/:clientId/recurring-deposits-accounts/:recurringDepositAccountId/standing-instructions/:standingInstructionsId/view",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/tasks/checker-inbox-and-tasks-tabs/checker-inbox/checker-inbox.component.html:205",
+     "reason": "Re-read: standing-instruction views are linked from list-standing-instructions rows and the checker inbox only (routed in the tasks module, tasks-routing.module.ts:49); the shell and the global shortcuts do not name them."
+    },
+    {
+     "from": "/groups/:groupId/loans-accounts/:loanId/breach-schedule",
+     "to": "/organization/exchange-rates/convert",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/organization/exchange-rates/exchange-rates.component.html:10",
+     "reason": "Re-read: exchange-rates/convert is linked only from the exchange rates page; the shell and shortcuts do not name it."
+    },
+    {
+     "from": "/groups/:groupId/loans-accounts/:loanId/transfer-funds/:standingInstructionsId/view",
+     "to": "/groups/:groupId/savings-accounts/:savingAccountId/transfer-funds/:standingInstructionsId/list-account-transactions",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/account-transfers/view-standing-instructions/view-standing-instructions.component.html:14",
+     "reason": "Re-read: '../list-account-transactions' resolves against this instruction under the group's loan, so it cannot reach a savings account's transfer-funds path."
+    },
+    {
+     "from": "/groups/:groupId/savings-accounts/:savingAccountId/transfer-funds/create-standing-instructions",
+     "to": "/groups/:groupId/loans-accounts/:loanId/notes",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/groups/groups-view/groups-view.component.html:312",
+     "reason": "Re-read: the group view's loan links are not rendered on the create form; its navigations are '../' and '../../' (create-standing-instructions.component.html:347, .ts:377)."
+    },
+    {
+     "from": "/loans/:loanId/actions/:action",
+     "to": "/loans/:loanId/notes",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/loans/loans-view/loan-account-actions/loan-account-actions-base.component.ts:49",
+     "reason": "Re-read: every gotoLoanView call names general or one of charges, breach-actions, external-asset-owner, loan-collateral, originators, repayment-schedule, term-variations, transactions; none names notes, and the action page shows no loan tabs."
+    },
+    {
+     "from": "/loans/:loanId/breach-schedule",
+     "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+     "reason": "Re-read: searched loans, savings and account-transfers for client-collateral links and found none; the shell and the shortcuts link only module roots and create pages."
+    },
+    {
+     "from": "/loans/:loanId/charges/:id/adjustment",
+     "to": "/loans/:loanId/charges/:id",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/loans/loans-view/loan-account-actions/adjust-loan-charge/adjust-loan-charge.component.ts:145",
+     "reason": "Re-read: '../../../charges' from the :id/adjustment route drops adjustment, the charge id and charges, then appends charges: /loans/<id>/charges, the tab. The breadcrumb's charge level carries the current adjustment URL, since :id and :id/adjustment are siblings (loans-routing.module.ts:415-431)."
+    },
+    {
+     "from": "/loans/:loanId/notes",
+     "to": "/clients/:clientId/client-collateral/:collateralId/edit",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/clients/clients-view/family-members-tab/family-members-tab.component.html:35",
+     "reason": "Re-read: searched loans, savings and account-transfers for client-collateral links and found none; the shell and the shortcuts link only module roots and create pages."
+    },
+    {
+     "from": "/loans/:loanId/transactions/:id",
+     "to": "/loans/:loanId/notes",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/loans/loans-view/transactions/view-transaction/view-transaction.component.html:248",
+     "reason": "Re-read: the transaction view's navigations are Back and the undo actions, all to '../' (the transactions tab); the loan tabs are not shown on this sibling route."
+    },
+    {
+     "from": "/loans/:loanId/transactions/:id",
+     "to": "/loans/:loanId/transactions",
+     "readerVerdict": "real",
+     "verdict": "real",
+     "site": "src/app/loans/loans-view/transactions/view-transaction/view-transaction.component.html:248",
+     "reason": "Re-read: [routerLink]=\"['../']\" on the Back button removes one segment from /loans/<id>/transactions/<txId>, giving /loans/<id>/transactions, which the loan view's transactions tab matches (loans-routing.module.ts:184-192)."
+    },
+    {
+     "from": "/loans/glim-account/create",
+     "to": "/loans/:loanId/notes",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/loans/glim-account/create-glim-account/create-glim-account.component.ts:313",
+     "reason": "Re-read: the GLIM form's success navigation goes to glim-account/<glimId>; no shortcut or link reaches a loan's notes."
+    },
+    {
+     "from": "/loans/glim-account/create",
+     "to": "/loans/:loanId/original-schedule",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/loans/glim-account/create-glim-account/create-glim-account.component.ts:313",
+     "reason": "Re-read: the GLIM form's success navigation goes to glim-account/<glimId>, matched by the glim-account/:glimId route, not by a loan's original-schedule tab."
+    },
+    {
+     "from": "/organization/manage-funds/create",
+     "to": "/clients/:clientId/loans-accounts/create",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/shared/notifications-tray/notifications-tray.component.ts:198",
+     "reason": "Re-read: the tray's loan target is the loan view by numeric id; no shortcut or fund-page link opens loan creation."
+    },
+    {
+     "from": "/products/loan-products/agriculture-loan",
+     "to": "/products/loan-products/mortgage-loan",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+     "reason": "Re-read: the wizard's only navigation is to the new product's numeric id (loan-product-wizard.component.ts:2536-2541); the preview step's [routerLink]=\"['../']\" goes to the product list, and no shell or shortcut link names a loan product template or 'create'."
+    },
+    {
+     "from": "/products/loan-products/credit-card-emi-loan",
+     "to": "/products/loan-products/gold-loan",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+     "reason": "Re-read: the wizard's only navigation is to the new product's numeric id (loan-product-wizard.component.ts:2536-2541); the preview step's [routerLink]=\"['../']\" goes to the product list, and no shell or shortcut link names a loan product template or 'create'."
+    },
+    {
+     "from": "/products/loan-products/credit-card-emi-loan",
+     "to": "/products/loan-products/home-loan",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+     "reason": "Re-read: the wizard's only navigation is to the new product's numeric id (loan-product-wizard.component.ts:2536-2541); the preview step's [routerLink]=\"['../']\" goes to the product list, and no shell or shortcut link names a loan product template or 'create'."
+    },
+    {
+     "from": "/products/loan-products/home-loan",
+     "to": "/products/loan-products/create",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+     "reason": "Re-read: the wizard's only navigation is to the new product's numeric id (loan-product-wizard.component.ts:2536-2541); the preview step's [routerLink]=\"['../']\" goes to the product list, and no shell or shortcut link names a loan product template or 'create'."
+    },
+    {
+     "from": "/products/loan-products/loan-against-securities",
+     "to": "/products/loan-products/personal-loan",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+     "reason": "Re-read: the wizard's only navigation is to the new product's numeric id (loan-product-wizard.component.ts:2536-2541); the preview step's [routerLink]=\"['../']\" goes to the product list, and no shell or shortcut link names a loan product template or 'create'."
+    },
+    {
+     "from": "/products/loan-products/personal-loan",
+     "to": "/products/loan-products/jlg-loan",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+     "reason": "Re-read: the wizard's only navigation is to the new product's numeric id (loan-product-wizard.component.ts:2536-2541); the preview step's [routerLink]=\"['../']\" goes to the product list, and no shell or shortcut link names a loan product template or 'create'."
+    },
+    {
+     "from": "/products/loan-products/two-wheeler-loan",
+     "to": "/products/loan-products/personal-loan",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/products/loan-products/wizard/loan-product-wizard.component.ts:2536",
+     "reason": "Re-read: the wizard's only navigation is to the new product's numeric id (loan-product-wizard.component.ts:2536-2541); the preview step's [routerLink]=\"['../']\" goes to the product list, and no shell or shortcut link names a loan product template or 'create'."
+    },
+    {
+     "from": "/settings",
+     "to": "/accounting/journal-entries/create",
+     "readerVerdict": "real",
+     "verdict": "real",
+     "site": "src/app/core/shell/sidenav/sidenav.component.html:189",
+     "reason": "Re-read: /settings is shell-wrapped (settings-routing.module.ts); the side nav links Create Journal Entries for CREATE_JOURNALENTRY (sidenav.component.html:189-194), and the global shortcut for journal entries leads there too (keyboards-shortcut-config.ts:116)."
+    },
+    {
+     "from": "/system/hooks/:id/edit",
+     "to": "/system/hooks/create",
+     "readerVerdict": "spurious",
+     "verdict": "spurious",
+     "site": "src/app/system/manage-hooks/edit-hook/edit-hook.component.ts:294",
+     "reason": "Re-read: Cancel and a successful update both go '../' from hooks/:id/edit, i.e. to hooks/<id> (system-routing.module.ts:313-345); nothing links to hooks/create."
+    }
+   ]
+  }
+ ]
+}

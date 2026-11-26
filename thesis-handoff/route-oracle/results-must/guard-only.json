@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "slug": "realworld",
+      "must": 9,
+      "unguarded": 9,
+      "guarded": 0,
+      "sourceBehind": 0,
+      "sites": 3
+    },
+    {
+      "slug": "alfresco",
+      "must": 1,
+      "unguarded": 0,
+      "guarded": 1,
+      "sourceBehind": 1,
+      "sites": 1
+    },
+    {
+      "slug": "ghostfolio",
+      "must": 0,
+      "unguarded": 0,
+      "guarded": 0,
+      "sourceBehind": 0,
+      "sites": 0
+    },
+    {
+      "slug": "k8sdash",
+      "must": 128,
+      "unguarded": 125,
+      "guarded": 3,
+      "sourceBehind": 0,
+      "sites": 2
+    },
+    {
+      "slug": "bitwarden",
+      "must": 0,
+      "unguarded": 0,
+      "guarded": 0,
+      "sourceBehind": 0,
+      "sites": 0
+    },
+    {
+      "slug": "mifos",
+      "must": 1191,
+      "unguarded": 77,
+      "guarded": 1114,
+      "sourceBehind": 1114,
+      "sites": 32
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+ "mifos": {
+  "all": {
+   "items": 40,
+   "agree": 39,
+   "disagree": 0,
+   "undecided": 1,
+   "unanswered": 0
+  },
+  "real": {
+   "items": 11,
+   "agree": 11,
+   "disagree": 0,
+   "undecided": 0,
+   "unanswered": 0
+  },
+  "spurious": {
+   "items": 28,
+   "agree": 28,
+   "disagree": 0,
+   "undecided": 0,
+   "unanswered": 0
+  }
+ },
+ "rima": {
+  "all": {
+   "items": 10,
+   "agree": 8,
+   "disagree": 2,
+   "undecided": 0,
+   "unanswered": 0
+  },
+  "real": {
+   "items": 8,
+   "agree": 6,
+   "disagree": 2,
+   "undecided": 0,
+   "unanswered": 0
+  },
+  "spurious": {
+   "items": 2,
+   "agree": 2,
+   "disagree": 0,
+   "undecided": 0,
+   "unanswered": 0
+  }
+ },
+ "disagreements": [
+  {
+   "id": "616243a7d2",
+   "app": "mifos",
+   "from": "/organization/employees/create",
+   "to": "/remittances/process",
+   "group": "mifos",
+   "ai": "unclear",
+   "reader": "real",
+   "reason": "src/app/core/shell/sidenav/sidenav.component.html:151 — Shell includes mifosx-sidenav; its :149-151 remittance link is rendered when mifosRemittanceEnabled. remittances-routing.module.ts allows /process when the matching feature guard passes."
+  },
+  {
+   "id": "e9daf733a2",
+   "app": "airbus-inventory",
+   "from": "/dashboard",
+   "to": "/update",
+   "group": "rima",
+   "ai": "real",
+   "reader": "spurious",
+   "reason": "src/app/get-all-products/get-all-products.component.html:60; src/app/services/router.service.ts:24 — Dashboard template renders only main-nav and an empty child outlet; GetAllProducts is a separate top-level route, so its updateProduct trigger is absent on /dashboard."
+  },
+  {
+   "id": "fade3ab7d0",
+   "app": "ever-traduora",
+   "from": "/projects/:projectId",
+   "to": "/projects/:projectId/export",
+   "group": "rima",
+   "ai": "real",
+   "reader": "spurious",
+   "reason": "src/app/projects/components/project-container/project-container.component.html:72; src/app/projects/components/project-container/project-container.component.html:74 — projects.module.ts:48 immediately redirects bare :projectId to translations. The container export link is available on child screens, not while staying on that redirect-only source."
+  }
+ ]
+}

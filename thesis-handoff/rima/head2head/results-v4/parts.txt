@@ -1,0 +1,47 @@
+app                       part                            size  carried  drawn  earlier  toRead
+posts-users-ui-ng         both/both                         39       12      0        0       0
+heroes-angular            both/both                          6        6      0        0       0
+airbus-inventory          both/both                         20       12      0        0       0
+airbus-inventory          theirs/theirs                      3        3      0        0       0
+spring-petclinic-angular  both/both                        163       12      0        0       0
+spring-petclinic-angular  theirs/theirs                      6        6      0        0       0
+spring-petclinic-angular  (carried, left the pool)                    2
+ever-traduora             both/both                        111       12      0        0       0
+ever-traduora             theirs/fresh                       1        0      1        0       1
+ever-traduora             theirs/theirs                      1        1      0        0       0
+ever-traduora             (carried, left the pool)                    1
+angular-jumpstart         both/both                         30       12      0        0       0
+angular-jumpstart         ours/ours                         10       10      0        0       0
+event-booking-mean        both/both                         16       12      0        0       0
+event-booking-mean        ours/ours                          1        1      0        0       0
+event-booking-mean        theirs/theirs                      4        4      0        0       0
+realworld                 both/both                         63       12      0        0       0
+realworld                 theirs/theirs                      3        3      0        0       0
+alfresco                  both/both                          2        2      0        0       0
+alfresco                  ours/fresh                        52        0     12        0      12
+alfresco                  ours/ours                         27       12      0        0       0
+alfresco                  theirs/theirs                     21       12      0        0       0
+ghostfolio                both/both                          3        3      0        0       0
+ghostfolio                oursOther/fresh                  280        0     12        0      12
+ghostfolio                oursOther/oursOther              235       12      0        0       0
+ghostfolio                oursShell/fresh                  953        0     12        0      12
+ghostfolio                oursShell/oursShell              776       12      0        0       0
+ghostfolio                theirs/theirs                      7        7      0        0       0
+k8sdash                   both/both                          3        3      0        0       0
+k8sdash                   ours/fresh                        76        0     12        0      12
+k8sdash                   ours/ours                        324       11      1        0       1
+k8sdash                   theirs/theirs                      2        2      0        0       0
+k8sdash                   (carried, left the pool)                    1
+bitwarden                 both/both                          1        1      0        0       0
+bitwarden                 ours/fresh                        62        0     12        0      12
+bitwarden                 ours/ours                        559       12      0        0       0
+bitwarden                 theirs/theirs                    112       12      0        0       0
+mifos                     both/both                       6743        6      6        0       6
+mifos                     both/fresh                         4        0      4        0       4
+mifos                     oursOther/fresh                  572        0     12        0      12
+mifos                     oursOther/oursOther             3129        3      9        0       9
+mifos                     oursOther/oursShell            19752        2     10        0      10
+mifos                     theirs/both                     2565        1     11        0      11
+mifos                     theirs/theirs                   1783        4      8        0       8
+mifos                     (carried, left the pool)                   24
+sample 357 pairs, of which 122 to read blind

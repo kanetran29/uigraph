@@ -1,0 +1,20 @@
+checked 247 cited sites, 19 failed
+  spring-petclinic-angular /pets/:id/visits/add -> /visits/:id/edit: no navigation near src/app/visits/visit-add/visit-add.component.html:91
+  spring-petclinic-angular /visits/add -> /visits/:id/edit: no navigation near src/app/visits/visit-add/visit-add.component.html:91
+  alfresco /favorite/libraries -> /search: no navigation near assets/app.extensions.json:381
+  alfresco /favorite/libraries/:folderId -> /search: no navigation near assets/app.extensions.json:381
+  alfresco /libraries -> /search: no navigation near assets/app.extensions.json:381
+  alfresco /personal-files -> /search: no navigation near assets/app.extensions.json:381
+  alfresco /personal-files/details/:nodeId/:activeTab -> /search: no navigation near assets/app.extensions.json:381
+  alfresco /profile -> /search: no navigation near src/lib/components/search/search-save/sidenav/save-search-sidenav.component.ts:76
+  alfresco /repository -> /search: no navigation near assets/app.extensions.json:381
+  alfresco /repository/:folderId -> /search: no navigation near assets/app.extensions.json:381
+  alfresco /view -> /search: no navigation near src/lib/components/search/search-save/sidenav/save-search-sidenav.component.ts:80
+  ghostfolio /blog/2024/11/black-weeks-2024 -> /accounts/transfer-cash-balance: no navigation near ../../libs/ui/src/lib/assistant/assistant.component.ts:705
+  ghostfolio /home/holdings -> /accounts/transfer-cash-balance: no navigation near ../../libs/ui/src/lib/assistant/assistant.component.ts:705
+  ghostfolio /portfolio/activities/:activityId/update -> /accounts/transfer-cash-balance: no navigation near ../../libs/ui/src/lib/assistant/assistant.component.ts:705
+  k8sdash /login -> /overview: no navigation near src/login/component.ts:53
+  k8sdash /login -> /search: no navigation near src/login/component.ts:53
+  bitwarden /organizations/:organizationId/reporting/reports/exposed-passwords-report -> /organizations/:organizationId/billing/subscription: no navigation near src/app/admin-console/organizations/layouts/organization-layout.component.html:71
+  bitwarden /reports/breach-report -> /vault: no navigation near src/app/layouts/user-layout.component.html:48
+  bitwarden /settings/security/password -> /vault: no navigation near src/app/layouts/user-layout.component.html:48

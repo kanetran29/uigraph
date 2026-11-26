@@ -1,0 +1,1080 @@
+{
+ "note": "Each demotion rule the thesis lists deleted in turn from a copy of packages/adapter-angular at 4eb5817, the full adapter suite run against it by mutation-sweep.mjs; a mutant survives when the suite still passes. 62 of 119 survived or did not run.",
+ "commit": "4eb5817",
+ "srcTree": "49dcc4aee47a6c76188bd6df14c924b024dddc2e",
+ "baseline": "Tests  1559 passed (1559)",
+ "partial": true,
+ "mutants": [
+  {
+   "id": "25",
+   "rule": "control-flow block (@if, @for, @switch, @defer) not held (the block region of the parser)",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"region(node, 'control-flow block')\" -> \"\"",
+   "result": "Tests  2 failed | 637 passed (798)",
+   "survived": false,
+   "killedBy": "src/callgraph.test.ts > a layout whose address an earlier route holds > demotes a page it wraps when its outlet is under a condition"
+  },
+  {
+   "id": "26",
+   "rule": "structural directive: a star-directive template not held",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (node instanceof TmplAstTemplate) return 'structural directive'\" -> \"\"",
+   "result": "Tests  1 failed | 287 passed (791)",
+   "survived": false,
+   "killedBy": "src/modality-b3.test.ts > M6: single-quoted event bindings and host listeners are handlers > still holds a single-quoted binding under a template condition at may"
+  },
+  {
+   "id": "27",
+   "rule": "ng-template arm removed",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (name === 'ng-template') return 'ng-template'\" -> \"\"",
+   "result": "Tests  1 failed | 1483 passed (1493)",
+   "survived": false,
+   "killedBy": "src/conditions.test.ts > the reason a condition reader gives > names the construct that makes a site conditional"
+  },
+  {
+   "id": "28",
+   "rule": "ICU case not held at may",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"region(node, 'ICU case')\" -> \"\"",
+   "result": "Tests  1 failed | 840 passed (849)",
+   "survived": false,
+   "killedBy": "src/conditions.test.ts > templateCondition on markup a scan can misread > reports a link inside an ICU case, where Angular instantiates no directive"
+  },
+  {
+   "id": "29",
+   "rule": "lazy container arm removed",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (LAZY_CONTAINERS.has(name)) return 'lazy container'\" -> \"\"",
+   "result": "Tests  1 failed | 1213 passed (1237)",
+   "survived": false,
+   "killedBy": "src/panel3.test.ts > commands and calls the router reads otherwise > reads a link inside a lazy container as conditional"
+  },
+  {
+   "id": "30",
+   "rule": "a template Angular reports errors for is read as unread (unmatched brace, unmatched close tag, unclosed block)",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"unread: !!ast.errors?.length\" -> \"unread: false\"",
+   "result": "Tests  1 failed | 825 passed (910)",
+   "survived": false,
+   "killedBy": "src/conditions.test.ts > templateConditional > fails safe on a brace it cannot match"
+  },
+  {
+   "id": "55",
+   "rule": "controls: the control's own template condition dropped",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"const controlWhy = [controlCondition, c.unreadBindings ? 'unreadable template control' : null]\" -> \"const controlWhy = [c.unreadBindings ? 'unreadable template control' : null]\"",
+   "result": "Tests  1 failed | 1525 passed (1557)",
+   "survived": false,
+   "killedBy": "src/extract.test.ts > extractGraph — controls mode demotes a conditional control or handler > demotes a control under a structural directive and a handler that navigates in a callback"
+  },
+  {
+   "id": "56",
+   "rule": "controls: a handler that is not a bare call dropped",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"...(!isBareCall(expr) ? ['handler condition'] : [])\" -> \"...[]\"",
+   "result": "Tests  1 failed | 1076 passed (1085)",
+   "survived": false,
+   "killedBy": "src/extract.test.ts > extractGraph — controls mode reads a guarded binding as conditional > holds a control whose binding guards the call at may, and keeps a bare one on must"
+  },
+  {
+   "id": "66",
+   "rule": "a link that binds its own relativeTo is not a firm base",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"baseUnknown: linkBindsRelativeTo(el) || rebindsRoute\" -> \"baseUnknown: rebindsRoute\"",
+   "result": "Tests  1 failed | 744 passed (756)",
+   "survived": false,
+   "killedBy": "src/extract.test.ts > extractGraph — a relative base is trusted only when it is the component's own route > holds a call relative to an alias of another route, and a link that binds relativeTo, at may"
+  },
+  {
+   "id": "69",
+   "rule": "an interpolated routerLink is read as a literal",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"ti: interpolatedLinkTarget(ast, source, sf), changed }\" -> \"ti: { kind: 'literal', value: source }, changed }\"",
+   "result": "Tests  1 failed | 490 passed (661)",
+   "survived": false,
+   "killedBy": "src/routes-b2.test.ts > B2 matching order: the first route in declaration order answers (R1, M1, G4, G6) > G4: a hole target keeps the literal declared before the parameter and drops the shadowed one"
+  },
+  {
+   "id": "71",
+   "rule": "firmTags: a tag on a conditional element is firm",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (elementFirm && part.tag === tag) firmTags.add(part.tag)\" -> \"if (part.tag === tag) firmTags.add(part.tag)\"",
+   "result": "Tests  1 failed | 680 passed (716)",
+   "survived": false,
+   "killedBy": "src/callgraph.test.ts > a layout and the outlets above it > demotes what is below when the component holding the outlet is placed under a condition"
+  },
+  {
+   "id": "72",
+   "rule": "elementFirm = true (a component or directive on a conditional element is firm)",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"const elementFirm = !parsed.unread && listedTag && templateCondition(template, offset, a.cls.getProject(), a.cls) === null\" -> \"const elementFirm = true\"",
+   "result": "Tests  2 failed | 439 passed (816)",
+   "survived": false,
+   "killedBy": "src/extract.test.ts > extractGraph — a navigation to the address its source already displays is never must > holds the links of a component mounted under a template condition at may on that screen"
+  },
+  {
+   "id": "77",
+   "rule": "capMay: effect at the shell not held at may",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"scopes.registeredEffects.has(f))) {\\n        const before = edges.length\\n        emitTargets(SHELL_NODE_ID, ts, file, true, true)\" -> \"scopes.registeredEffects.has(f))) {\\n        const before = edges.length\\n        emitTargets(SHELL_NODE_ID, ts, file, true)\"",
+   "result": "Tests  1 failed | 784 passed (820)",
+   "survived": false,
+   "killedBy": "src/mayreasons.test.ts > the may-reason measurement flag in attribution mode > names the shell placement of an NgRx effect attribution scope uncertain, whatever else holds it at may"
+  },
+  {
+   "id": "181",
+   "rule": "RAW_TEXT: content of textarea, title and script not held",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (RAW_TEXT.has(name)) return 'raw text'\" -> \"\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "182",
+   "rule": "disabled control (G22): the site and the content of a disabled element not held",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (DISABLEABLE.has(name) && (\\n    node.attributes.some((attr) => attr.name.toLowerCase() === 'disabled') ||\\n    node.inputs.some((input) => input.name.toLowerCase() === 'disabled' && (input.type === BindingType.Property || input.type === BindingType.TwoWay || input.type === BindingType.Attribute))\\n  )) return 'disabled element'\" -> \"\"",
+   "result": "Tests  2 failed | 321 passed (417)",
+   "survived": false,
+   "killedBy": "src/modality-b5.test.ts > B5: element state the template fixes > demotes a click handler on a disabled button (G22)"
+  },
+  {
+   "id": "184",
+   "rule": "closed recipient: content projected into no slot not held",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (closed && isClosedHost(closed, node)) return 'projected into no slot'\" -> \"\"",
+   "result": "Tests  1 failed | 272 passed (372)",
+   "survived": false,
+   "killedBy": "src/g20-round1.test.ts > B8 text in a quoted attribute value is no element > sees no slot for <ng-content> inside a title value"
+  },
+  {
+   "id": "195",
+   "rule": "attribute-directive join: a join over directives none imported firm",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (listed.length > 1) firmListed = listed.filter((c) => importsCandidate(a, c, imports!))\" -> \"\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "196",
+   "rule": "conditional shell: an outlet holder the root renders only under a condition is a firm shell",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if ((hasLocalRoot || rootHoldsOutlet || rootMayHaveObscuredOutlet) && !firmFromRoot.has(c.key)) continue\" -> \"\"",
+   "result": "Tests  2 failed | 1313 passed (1417)",
+   "survived": false,
+   "killedBy": "src/scopes-b4b.test.ts > B5: a shell rendered under a condition of the root is no firm shell (s5_alt_layouts) > holds the link of a layout under @if at may"
+  },
+  {
+   "id": "197",
+   "rule": "closed recipient: a slot under a condition does not close the recipient",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (!held && c.slots.some(isDefaultSlot)) continue\" -> \"if (c.slots.some(isDefaultSlot)) continue\"",
+   "result": "Tests  1 failed | 798 passed (892)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > demotes content that a conditional selecting slot may take, though a default slot exists"
+  },
+  {
+   "id": "212",
+   "rule": "closed recipient (E): the attribute part of a recipient selector is not read",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"CssSelector.parse(text || 'ng-component').map(foldSelector)\" -> \"CssSelector.parse(text || 'ng-component').map((s) => { s.attrs = []; return foldSelector(s) })\"",
+   "result": "Tests  1 failed | 845 passed (861)",
+   "survived": false,
+   "killedBy": "src/shown-forms.test.ts > unread selector and template: no must > (control) content of a slotless literal-template component is held at may, as the rule says"
+  },
+  {
+   "id": "213",
+   "rule": "closed recipient (E): an element is a host only by its tag, not by an attribute it carries",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"const selector = foldSelector(createCssSelectorFromNode(node))\" -> \"const selector = foldSelector(((s) => { s.setElement(node instanceof TmplAstTemplate ? 'ng-template' : node.name); return s })(new CssSelector()))\"",
+   "result": "Tests  1 failed | 748 passed (764)",
+   "survived": false,
+   "killedBy": "src/shown-forms.test.ts > unread selector and template: no must > (control) content of a slotless literal-template component is held at may, as the rule says"
+  },
+  {
+   "id": "228",
+   "rule": "routerLink interpolation (J): the source file is not passed, so no constant is substituted",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"interpolationValue(source.slice(expr.span.start, expr.span.end).trim(), sf)\" -> \"interpolationValue(source.slice(expr.span.start, expr.span.end).trim())\"",
+   "result": "Tests  2 failed | 627 passed (803)",
+   "survived": false,
+   "killedBy": "src/extract.test.ts > control units (F-angular-controls) > substitutes a shown-constant component field in a control routerLink interpolation (G18)"
+  },
+  {
+   "id": "245",
+   "rule": "selector: one attribute of a compound selector is enough (listed placement)",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"part.attrs.every((attr) => names.has(attr)) && scopeOf(c) !== 'no') hitFor(name)\" -> \"part.attrs.some((attr) => names.has(attr)) && scopeOf(c) !== 'no') hitFor(name)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "246",
+   "rule": "selector: an attribute value does not make the placement inexact",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"exact: bare === alt.trim() && !(m[2] ?? '').includes('=')\" -> \"exact: bare === alt.trim()\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "248",
+   "rule": "selector: a :not part does not make the placement inexact",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"exact: bare === alt.trim() && !(m[2] ?? '').includes('=')\" -> \"exact: !(m[2] ?? '').includes('=')\"",
+   "result": "Tests  1 failed | 1536 passed (1539)",
+   "survived": false,
+   "killedBy": "src/nesting-r4.test.ts > R4: a selector part the reader cannot match exactly never places firmly > places div:not([off]) on a plain <div> at may, since the :not is not evaluated"
+  },
+  {
+   "id": "249",
+   "rule": "selector: an attribute, class or style binding ([attr.x], [class.x], [style.x]) is matched as an attribute of the host",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"const selector = foldSelector(createCssSelectorFromNode(node))\" -> \"const selector = foldSelector(((s) => { for (const i of node.inputs) if (i.type === BindingType.Attribute || i.type === BindingType.Class || i.type === BindingType.Style) s.addAttribute(i.name, ''); return s })(createCssSelectorFromNode(node)))\"",
+   "result": "Tests  1 failed | 879 passed (962)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > keeps content when the slotless component's selector does not select the element: an attribute binding"
+  },
+  {
+   "id": "250",
+   "rule": "selector the reader cannot read (dynamic) selects nothing",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"return anyElementSelector()\\n}\" -> \"return []\\n}\"",
+   "result": "Tests  1 failed | 775 passed (805)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > demotes content of a slotless component whose metadata is wrapped in as"
+  },
+  {
+   "id": "257",
+   "rule": "control routerLink (G18): a bound link is read without the component's file",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"return { ti: classifyBoundLink(source, sf), changed: source !== raw }\" -> \"return { ti: classifyBoundLink(source), changed: source !== raw }\"",
+   "result": "Tests  2 failed | 169 passed (801)",
+   "survived": false,
+   "killedBy": "src/regressions.test.ts > adapter regressions — a wrong destination is worse than none > still follows a field nothing writes"
+  },
+  {
+   "id": "270",
+   "rule": "nesting scope: a component is placed in a template that does not import it",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"const cands = [...new Set(bySelector.get(tag))].filter((c) => scopeOf(c) !== 'no')\" -> \"const cands = [...new Set(bySelector.get(tag))]\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "271",
+   "rule": "nesting scope: a matched selector part is placed in a template that does not import it",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (scope === 'no') return\" -> \"\"",
+   "result": "Tests  1 failed | 739 passed (801)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > does not place an attribute-selected component in a standalone template that does not import it"
+  },
+  {
+   "id": "277",
+   "rule": "nesting scope: a placement whose scope is only possible is firm (element)",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"&& scopeOf(chosen[0]!) === 'yes'\" -> \"\"",
+   "result": "Tests  1 failed | 795 passed (798)",
+   "survived": false,
+   "killedBy": "src/callgraph.test.ts > navigation in guards, interceptors and error handlers (full) > reads a list that holds a list (not a shown form, G20) the same, whichever is asked first, and holds it at may"
+  },
+  {
+   "id": "278",
+   "rule": "nesting scope: a placement whose scope is only possible is firm (attribute)",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"part.exact && scope === 'yes' &&\" -> \"part.exact &&\"",
+   "result": "Tests  1 failed | 750 passed (801)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > holds at may an attribute-selected class the template may or may not import"
+  },
+  {
+   "id": "365",
+   "rule": "closed recipients: a component whose metadata is not shown is not a wildcard recipient",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (!arg || !plainObject(arg)) { closed.push({ cls, parts: recipientSelectors(null, true) }); continue }\" -> \"if (!arg || !plainObject(arg)) continue\"",
+   "result": "Tests  2 failed | 926 passed (1108)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > demotes content of a slotless component whose metadata is wrapped in as"
+  },
+  {
+   "id": "366",
+   "rule": "closed recipients: a component whose template cannot be read is not a recipient",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (!tpl || !parsed || parsed.unread) { closed.push({ cls, parts }); continue }\" -> \"if (!tpl || !parsed || parsed.unread) continue\"",
+   "result": "Tests  1 failed | 1093 passed (1097)",
+   "survived": false,
+   "killedBy": "src/g20-round2.test.ts > G4 text inside an interpolation or an attribute value is no markup > sees no slot for <ng-content> inside an interpolation"
+  },
+  {
+   "id": "376",
+   "rule": "host directives: an entry object that is not plain is shown",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"Node.isObjectLiteralExpression(x) && plainObject(x) && x.getProperties().length === 1\" -> \"Node.isObjectLiteralExpression(x) && x.getProperties().length === 1\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "393",
+   "rule": "closed recipients (B9): a slot inside a closed host is judged without the closed hosts",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"templateCondition(c.text, s.startSourceSpan.start.offset + 1, undefined, c.cls, closed)\" -> \"templateCondition(c.text, s.startSourceSpan.start.offset + 1)\"",
+   "result": "Tests  1 failed | 925 passed (955)",
+   "survived": false,
+   "killedBy": "src/g20-round1.test.ts > B9 a slot inside a closed host is not a default slot > gives no must for a slot inside <x-inner>, which has no slot of its own"
+  },
+  {
+   "id": "394",
+   "rule": "closed recipients (B10): a missing or empty selector is not the element ng-component",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"CssSelector.parse(text || 'ng-component')\" -> \"CssSelector.parse(text ?? '')\"",
+   "result": "Tests  1 failed | 715 passed (744)",
+   "survived": false,
+   "killedBy": "src/g20-round1.test.ts > B10 a component with no selector is an element named ng-component > gives no must for content of <ng-component> when NoSel has no selector and no slot"
+  },
+  {
+   "id": "399",
+   "rule": "header (G1): a backslash in a control-flow block header leaves the rest of the template unreadable",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"if (node.startSourceSpan.toString().includes('\\\\\\\\')) {\" -> \"if (false) {\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "401",
+   "rule": "primary outlet (G2): only a static name attribute names an outlet, not [name], (name) or #name",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"const associated = [...node.attributes, ...node.inputs, ...node.outputs, ...node.references]\" -> \"const associated = [...node.attributes]\"",
+   "result": "Tests  1 failed | 1399 passed (1423)",
+   "survived": false,
+   "killedBy": "src/g20-round2.test.ts > G2 an outlet that carries a name is not the primary outlet > gives no must for <router-outlet [name]=\"\\'side\\'\"></router-outlet>"
+  },
+  {
+   "id": "408",
+   "rule": "@if / @else branch not held",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"block(branch)\\n          expression(branch.expression)\\n          if (branch.expressionAlias)\" -> \"expression(branch.expression)\\n          if (branch.expressionAlias)\"",
+   "result": "Tests  2 failed | 693 passed (878)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > demotes content that a conditional selecting slot may take, though a default slot exists"
+  },
+  {
+   "id": "409",
+   "rule": "@for block not held",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"} else if (node instanceof TmplAstForLoopBlock) {\\n        block(node)\" -> \"} else if (node instanceof TmplAstForLoopBlock) {\"",
+   "result": "Tests  1 failed | 1234 passed (1373)",
+   "survived": false,
+   "killedBy": "src/conditions.test.ts > templateConditional > reports a loop body, since it can run zero times"
+  },
+  {
+   "id": "410",
+   "rule": "@switch block not held",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"} else if (node instanceof TmplAstSwitchBlock) {\\n        block(node)\" -> \"} else if (node instanceof TmplAstSwitchBlock) {\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "411",
+   "rule": "@case / @default branch not held",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"block(branch)\\n          expression(branch.expression)\\n          visit(branch.children, parentEnd)\" -> \"expression(branch.expression)\\n          visit(branch.children, parentEnd)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "412",
+   "rule": "@defer block not held",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"} else if (node instanceof TmplAstDeferredBlock) {\\n        block(node)\" -> \"} else if (node instanceof TmplAstDeferredBlock) {\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "413",
+   "rule": "structural directive: an explicit [ngIf] or [ngForOf] input on an element not held",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (node.inputs.some((input) => input.type === BindingType.Property && ['ngIf', 'ngForOf'].includes(input.name))) return 'structural directive'\" -> \"\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "414",
+   "rule": "disabled control: any element with disabled, not only a disableable one, is disabled",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"DISABLEABLE.has(name) && (\" -> \"(\"",
+   "result": "Tests  1 failed | 989 passed (1039)",
+   "survived": false,
+   "killedBy": "src/modality-b5.test.ts > B5: element state the template fixes > keeps a link that carries disabled, which an anchor ignores"
+  },
+  {
+   "id": "415",
+   "rule": "disabled control: the attribute name is case-sensitive (DISABLED)",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"attr.name.toLowerCase() === 'disabled'\" -> \"attr.name === 'disabled'\"",
+   "result": "Tests  1 failed | 1427 passed (1449)",
+   "survived": false,
+   "killedBy": "src/template-parser.test.ts > Angular template parser regressions > keeps a button with an uppercase DISABLED attribute off must"
+  },
+  {
+   "id": "416",
+   "rule": "disabled control: the bound input name is case-sensitive ([DISABLED])",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"input.name.toLowerCase() === 'disabled'\" -> \"input.name === 'disabled'\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "417",
+   "rule": "disabled control: [attr.disabled] is not a disabled binding",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"input.type === BindingType.Property || input.type === BindingType.TwoWay || input.type === BindingType.Attribute\" -> \"input.type === BindingType.Property || input.type === BindingType.TwoWay\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "418",
+   "rule": "disabled control: [(disabled)] is not a disabled binding",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"input.type === BindingType.Property || input.type === BindingType.TwoWay || input.type === BindingType.Attribute\" -> \"input.type === BindingType.Property || input.type === BindingType.Attribute\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "419",
+   "rule": "disabled control: a static disabled attribute is not a disabled element",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"node.attributes.some((attr) => attr.name.toLowerCase() === 'disabled') ||\" -> \"\"",
+   "result": "Tests  1 failed | 788 passed (801)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > demotes a click handler inside a disabled button (G22)"
+  },
+  {
+   "id": "420",
+   "rule": "closed recipient: the site on a closed host is held like its content",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (offset < node.startSourceSpan.end.offset) continue\" -> \"\"",
+   "result": "Tests  2 failed | 193 passed (784)",
+   "survived": false,
+   "killedBy": "src/regressions.test.ts > adapter regressions — a wrong destination is worse than none > does not take a sibling application for the shell, yet still attributes a shared library the application renders"
+  },
+  {
+   "id": "421",
+   "rule": "default slot: a selecting <ng-content select=\"...\"> is a default slot",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (slot.selector !== '*') return false\" -> \"\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "422",
+   "rule": "closed recipient: a component with no default slot is not closed",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (!held && c.slots.some(isDefaultSlot)) continue\" -> \"if (!held) continue\"",
+   "result": "Tests  1 failed | 708 passed (801)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > demotes content given to a component an attribute selector picks, which has no slot (finding E)"
+  },
+  {
+   "id": "423",
+   "rule": "closed recipient: a selector the reader cannot read is not a wildcard",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"const parts = recipientSelectors(selector, selector === null && !!propNamed(arg, 'selector'))\" -> \"const parts = recipientSelectors(selector, false)\"",
+   "result": "Tests  1 failed | 774 passed (801)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > demotes content of any element when the selector of a slotless component cannot be read"
+  },
+  {
+   "id": "424",
+   "rule": "closed recipient: a selector Angular cannot parse selects nothing",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"return anyElementSelector()\\n    }\" -> \"return []\\n    }\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "425",
+   "rule": "closed recipients: a template that does not compile is not a recipient",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (!tpl || !parsed || parsed.unread) { closed.push({ cls, parts }); continue }\" -> \"if (!tpl || !parsed) { closed.push({ cls, parts }); continue }\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "426",
+   "rule": "unread template: no site in it earns must (templateCondition)",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"if (parsed.unread) return 'unreadable template'\" -> \"\"",
+   "result": "Tests  1 failed | 1314 passed (1341)",
+   "survived": false,
+   "killedBy": "src/conditions.test.ts > templateConditional > fails safe on a brace it cannot match"
+  },
+  {
+   "id": "427",
+   "rule": "slot: an <ng-content> element is a slot of its template",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"reading.slots.push(node)\" -> \"\"",
+   "result": "Tests  1 failed | 759 passed (777)",
+   "survived": false,
+   "killedBy": "src/modality-b5.test.ts > B5: content projected into a component renders only through a default ng-content slot > keeps content the component projects through a default slot"
+  },
+  {
+   "id": "428",
+   "rule": "slot: the fallback content of an <ng-content> is held at may",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"reading.regions.push({ start: node.startSourceSpan.end.offset, end: node.sourceSpan.end.offset, condition: 'projection fallback' })\" -> \"\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "429",
+   "rule": "ngNonBindable: the content of a non-bindable element is read as markup",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"if (structural || !node.attributes.some((attr) => attr.name === 'ngNonBindable')) visit(\" -> \"if (true) visit(\"",
+   "result": "Tests  1 failed | 1447 passed (1465)",
+   "survived": false,
+   "killedBy": "src/template-parser.test.ts > Angular template parser regressions > keeps links in the children of an ngNonBindable structural host inert"
+  },
+  {
+   "id": "430",
+   "rule": "ngNonBindable: a star directive with ngNonBindable copied onto its template hides its own element",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"if (structural || !node.attributes.some((attr) => attr.name === 'ngNonBindable')) visit(\" -> \"if (!node.attributes.some((attr) => attr.name === 'ngNonBindable')) visit(\"",
+   "result": "Tests  1 failed | 1460 passed (1499)",
+   "survived": false,
+   "killedBy": "src/template-parser.test.ts > Angular template parser regressions > records writes from the bindings on a structural host with ngNonBindable"
+  },
+  {
+   "id": "431",
+   "rule": "template locals: a local hides a field in the whole template, not only where it is in scope",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"ast, source, kind, scope: current,\" -> \"ast, source, kind, scope: reading.locals,\"",
+   "result": "Tests  1 failed | 724 passed (733)",
+   "survived": false,
+   "killedBy": "src/template-parser.test.ts > S-A template locals are scoped > keeps the call of a field after the @for block that declares a local of the same name"
+  },
+  {
+   "id": "432",
+   "rule": "template locals: a local never hides a field of the same name",
+   "file": "packages/adapter-angular/src/callgraph.ts",
+   "what": "\"calls.push(...visitor.calls.filter(({ field }) => !expr.scope.has(field)))\" -> \"calls.push(...visitor.calls)\"",
+   "result": "Tests  1 failed | 725 passed (733)",
+   "survived": false,
+   "killedBy": "src/template-parser.test.ts > S-A template locals are scoped > hides the call on the local inside the @for block"
+  },
+  {
+   "id": "433",
+   "rule": "template locals: an @let name is not in scope for its siblings",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"if (node instanceof TmplAstLetDeclaration) names.add(node.name)\" -> \"if (false) names.add(node.name)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "434",
+   "rule": "template locals: a template reference is not in scope for its siblings",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"for (const ref of node.references) names.add(ref.name)\" -> \"\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "435",
+   "rule": "template locals: the variables of an <ng-template> are not in scope in it",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"node instanceof TmplAstTemplate ? node.variables.map((v) => v.name) : [])\" -> \"[])\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "436",
+   "rule": "template locals: the item and context variables of an @for are not in scope in its body",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"visit(node.children, parentEnd, loop)\" -> \"visit(node.children, parentEnd)\"",
+   "result": "Tests  1 failed | 1441 passed (1449)",
+   "survived": false,
+   "killedBy": "src/template-parser.test.ts > S-A template locals are scoped > hides the call on the local inside the @for block"
+  },
+  {
+   "id": "437",
+   "rule": "template locals: the alias of an @if is not in scope in its body",
+   "file": "packages/adapter-angular/src/template-parser.ts",
+   "what": "\"visit(branch.children, parentEnd, branch.expressionAlias ? [branch.expressionAlias.name] : [])\" -> \"visit(branch.children, parentEnd)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "438",
+   "rule": "unread template: a name an unread template may declare is not taken as declared",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"return parsed.unread || parsed.locals.has(name)\" -> \"return parsed.locals.has(name)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "439",
+   "rule": "unread own template: class-code navigation of a component whose template does not compile is held at may",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"return tpl && !parsedTemplate(tpl.text).unread ? ts : conditionally(ts, 'template not readable')\" -> \"return tpl ? ts : conditionally(ts, 'template not readable')\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "440",
+   "rule": "unread own template: class-code navigation of a component with no readable template is held at may",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"return tpl && !parsedTemplate(tpl.text).unread ? ts : conditionally(ts, 'template not readable')\" -> \"return !tpl || !parsedTemplate(tpl.text).unread ? ts : conditionally(ts, 'template not readable')\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "441",
+   "rule": "unread own template: a class that is not a component is held at may like one",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"if (!cls || ts.length === 0 || !hasAngularDecorator(cls, 'Component')) return ts\" -> \"if (!cls || ts.length === 0) return ts\"",
+   "result": "Tests  2 failed | 275 passed (801)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > places the host directives of a class it places, with its firmness"
+  },
+  {
+   "id": "442",
+   "rule": "unread own template: the route component's class code is not held at may",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"...withOwnTemplateRead(cls, ownRouterTargets(route.componentFile, cls)),\" -> \"...ownRouterTargets(route.componentFile, cls),\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "443",
+   "rule": "unread own template: the attributed component's class code is not held at may",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"...withOwnTemplateRead(cls, ownRouterTargets(sf, cls))]\" -> \"...ownRouterTargets(sf, cls)]\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "444",
+   "rule": "unread template: a control whose bindings the reader may not have read does not demote",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"c.unreadBindings ? 'unreadable template control' : null\" -> \"null\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "445",
+   "rule": "control routerLink: a relative link that binds relativeTo is held at may",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"if (link.ti.kind === 'literal' && !link.ti.value.startsWith('/') && linkBindsRelativeTo(c.element)) linkWhy.push\" -> \"if (false) linkWhy.push\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "446",
+   "rule": "unread template: a placement in a template that does not compile is firm",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"const elementFirm = !parsed.unread && listedTag\" -> \"const elementFirm = listedTag\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "447",
+   "rule": "placement: an element whose tag is not spelled as the selector names it is firm",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"const elementFirm = !parsed.unread && listedTag && templateCondition(\" -> \"const elementFirm = !parsed.unread && templateCondition(\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "448",
+   "rule": "unread template: a template that does not compile holds a primary outlet",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"return template != null && !parsedTemplate(template).unread && primaryOutlet(template) !== undefined\" -> \"return template != null && primaryOutlet(template) !== undefined\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "449",
+   "rule": "unread template: an outlet holder whose template does not compile shows a firm outlet",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (tpl && parsedTemplate(tpl.text).unread) return false\" -> \"\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "450",
+   "rule": "unread template: a directive with no template is a shell with an unread template",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (!c || !hasAngularDecorator(c.cls, 'Component')) return true\" -> \"if (!c) return true\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "451",
+   "rule": "unread template: a component whose template does not compile is a firm shell",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"return c.template != null && !parsedTemplate(c.template).unread\" -> \"return c.template != null\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "452",
+   "rule": "unread template: a component with no template is a firm shell",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"return c.template != null && !parsedTemplate(c.template).unread\" -> \"return c.template == null || !parsedTemplate(c.template).unread\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "453",
+   "rule": "unread template: the shell component's own template is not required to compile for a firm shell",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (!templateReadable(key)) return\" -> \"\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "454",
+   "rule": "unread template: a component below the shell whose template does not compile is a firm shell",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (!routeComponentScreens.has(x) && templateReadable(x)) firmShell.add(x)\" -> \"if (!routeComponentScreens.has(x)) firmShell.add(x)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "455",
+   "rule": "unread template: a root whose template does not compile places firmly",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"for (const r of roots) if (templateReadable(r)) for (const x of reach(firmNesting, r)) firmFromRoot.add(x)\" -> \"for (const r of roots) for (const x of reach(firmNesting, r)) firmFromRoot.add(x)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "456",
+   "rule": "unread template: an input of a template that does not compile cannot be ruled out as changing",
+   "file": "packages/adapter-angular/src/resolve.ts",
+   "what": "\"return text === null || parsedTemplate(text).unread ? 'unreadable' : declared\" -> \"return text === null ? 'unreadable' : declared\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "457",
+   "rule": "unread template: a template that does not compile may write a field",
+   "file": "packages/adapter-angular/src/resolve.ts",
+   "what": "\"return text === null || parsedTemplate(text).unread\" -> \"return text === null\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "458",
+   "rule": "unread template: a field used in a template that does not compile escapes",
+   "file": "packages/adapter-angular/src/resolve.ts",
+   "what": "\"return parsed.unread ? 'escapes' : expressionsUseOf(parsed.expressions, name, literal)\" -> \"return expressionsUseOf(parsed.expressions, name, literal)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "459",
+   "rule": "primary outlet: only a <router-outlet> element is an outlet",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"node.name !== 'router-outlet'\" -> \"false\"",
+   "result": "Tests  2 failed | 133 passed (801)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > does not place a component in a standalone template that does not import it, which Angular never instantiates there"
+  },
+  {
+   "id": "460",
+   "rule": "primary outlet: a bound [name] input does not make the outlet auxiliary",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"const associated = [...node.attributes, ...node.inputs, ...node.outputs, ...node.references]\" -> \"const associated = [...node.attributes, ...node.outputs, ...node.references]\"",
+   "result": "Tests  1 failed | 714 passed (738)",
+   "survived": false,
+   "killedBy": "src/g20-round2.test.ts > G2 an outlet that carries a name is not the primary outlet > gives no must for <router-outlet [name]=\"\\'side\\'\"></router-outlet>"
+  },
+  {
+   "id": "461",
+   "rule": "primary outlet: a (name) output does not make the outlet auxiliary",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"const associated = [...node.attributes, ...node.inputs, ...node.outputs, ...node.references]\" -> \"const associated = [...node.attributes, ...node.inputs, ...node.references]\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "462",
+   "rule": "primary outlet: a #name reference does not make the outlet auxiliary",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"const associated = [...node.attributes, ...node.inputs, ...node.outputs, ...node.references]\" -> \"const associated = [...node.attributes, ...node.inputs, ...node.outputs]\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "463",
+   "rule": "primary outlet: a word name in an unquoted attribute value does not make the outlet auxiliary",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"return !values.some((span) => span && unquotedName(template, span))\" -> \"return true\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "464",
+   "rule": "unshown imports: a component whose imports value is not a shown list shows a firm outlet",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (imports && (!importsValue || !readableList(importsValue))) return false\" -> \"\"",
+   "result": "Tests  1 failed | 1552 passed (1559)",
+   "survived": false,
+   "killedBy": "src/g20-round3.test.ts > R3-4 an imports list reached through a property or holding a call is not a shown list > imports read through a property of a constant give no must"
+  },
+  {
+   "id": "465",
+   "rule": "unshown imports: an imports value that is not a readable array shows a firm outlet",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (imports && (!importsValue || !readableList(importsValue))) return false\" -> \"if (imports && !importsValue) return false\"",
+   "result": "Tests  1 failed | 1532 passed (1533)",
+   "survived": false,
+   "killedBy": "src/g20-round3.test.ts > R3-4 an imports list reached through a property or holding a call is not a shown list > imports read through a property of a constant give no must"
+  },
+  {
+   "id": "466",
+   "rule": "outlet: a string literal that holds <router-outlet> under a condition may obscure the outlet",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (tpl && prior !== undefined && templateCondition(tpl.text, prior, c.cls.getProject(), c.cls) !== null) {\" -> \"if (false) {\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "467",
+   "rule": "shell: a root with an outlet literal in its template does not exclude other outlet holders",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if ((rootHoldsOutlet || rootMayHaveObscuredOutlet) && !fromRoot.has(c.key)) continue\" -> \"if (rootHoldsOutlet && !fromRoot.has(c.key)) continue\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "468",
+   "rule": "shell: a root with an outlet literal in its template makes the shell firm",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if ((hasLocalRoot || rootHoldsOutlet || rootMayHaveObscuredOutlet) && !firmFromRoot.has(c.key)) continue\" -> \"if ((hasLocalRoot || rootHoldsOutlet) && !firmFromRoot.has(c.key)) continue\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "469",
+   "rule": "shell: a known local root does not require a placement from it for a firm shell",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if ((hasLocalRoot || rootHoldsOutlet || rootMayHaveObscuredOutlet) && !firmFromRoot.has(c.key)) continue\" -> \"if ((rootHoldsOutlet || rootMayHaveObscuredOutlet) && !firmFromRoot.has(c.key)) continue\"",
+   "result": "Tests  1 failed | 1352 passed (1417)",
+   "survived": false,
+   "killedBy": "src/template-parser.test.ts > Angular template parser regressions > keeps a detached outlet holder at may when the bootstrapped root contains outlet text in a textarea"
+  },
+  {
+   "id": "470",
+   "rule": "attribute placement: a narrowed group makes outlet descent firm by dropping an alternative",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (firmChosen.length > 0 && firmListed.every((c) => c.key === a.key || firmChosen.includes(c))) placements\" -> \"if (firmChosen.length > 0) placements\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "471",
+   "rule": "attribute placement: a part naming a tag is firm on an element of another tag",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"scope === 'yes' && (part.tag === null || part.tag === tag) && part.attrs.every((attr) => names.has(attr))) hit.firm.add(c)\" -> \"scope === 'yes' && part.attrs.every((attr) => names.has(attr))) hit.firm.add(c)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "472",
+   "rule": "selector: one attribute of a compound selector is enough (firm placement)",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"scope === 'yes' && (part.tag === null || part.tag === tag) && part.attrs.every((attr) => names.has(attr))) hit.firm.add(c)\" -> \"scope === 'yes' && (part.tag === null || part.tag === tag) && part.attrs.some((attr) => names.has(attr))) hit.firm.add(c)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "473",
+   "rule": "closed recipient: element and attribute names are matched case-sensitively",
+   "file": "packages/adapter-angular/src/conditions.ts",
+   "what": "\"const selector = foldSelector(createCssSelectorFromNode(node))\" -> \"const selector = createCssSelectorFromNode(node)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "474",
+   "rule": "selector: an [attr.x], [class.x] or [style.x] binding is matched as an attribute of the element (nesting)",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"const css = createCssSelectorFromNode(node)\" -> \"const css = ((s) => { for (const i of (node.inputs ?? [])) if (i.type === 1 || i.type === 2 || i.type === 3) s.addAttribute(i.name, ''); return s })(createCssSelectorFromNode(node))\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "475",
+   "rule": "host directives: an entry with other members ({ directive: X, inputs: [...] }) is shown",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"&& x.getProperties().length === 1 ? propNamed(x, 'directive')\" -> \"? propNamed(x, 'directive')\"",
+   "result": "Tests  1 failed | 855 passed (892)",
+   "survived": false,
+   "killedBy": "src/modality-b6.test.ts > B6: close variants of the B5 leaks (B5 review, non-blocking items) > places host directives given through a const array of entries with inputs, held at may: an entry with more than `directive` is not a shown form (G20 round 3)"
+  },
+  {
+   "id": "476",
+   "rule": "method body: the value is the one return anywhere in the method, not a body that is that return alone",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"const body = m.getStatements()\\n  return body.length === 1 && Node.isReturnStatement(body[0]) ? body[0].getExpression() : undefined\" -> \"const returns = m.getDescendantsOfKind(SyntaxKind.ReturnStatement)\\n  return returns.length === 1 ? returns[0]?.getExpression() : undefined\"",
+   "result": "Tests  1 failed | 1497 passed (1533)",
+   "survived": false,
+   "killedBy": "src/g20-round3.test.ts > R3-1 a method target is read only when the return is the whole body > gives no must when the only return is under a condition (the link is disabled when it returns nothing)"
+  },
+  {
+   "id": "477",
+   "rule": "unread template link: a link Angular decodes differently, or declared twice, is held at may",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"const why = cond ?? (changed || several ? 'unreadable template link' : null)\" -> \"const why = cond ?? null\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "478",
+   "rule": "unread template link: a routerLink declared twice on one element is not held at may",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"const why = cond ?? (changed || several ? 'unreadable template link' : null)\" -> \"const why = cond ?? (changed ? 'unreadable template link' : null)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "479",
+   "rule": "unread template link: a routerLink Angular decodes differently is not held at may",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"const why = cond ?? (changed || several ? 'unreadable template link' : null)\" -> \"const why = cond ?? (several ? 'unreadable template link' : null)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "480",
+   "rule": "unread template link: a control link Angular decodes differently, or declared twice, is not held at may",
+   "file": "packages/adapter-angular/src/nav.ts",
+   "what": "\"return { ti, conditional: changed || attrs.length > 1 }\" -> \"return { ti, conditional: false }\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "481",
+   "rule": "registered effects: a registration made in a file outside the application directory counts",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (!isInsideDir(sf.getFilePath(), projectDir) || !/provideEffects|EffectsModule/.test(sf.getFullText())) continue\" -> \"if (!/provideEffects|EffectsModule/.test(sf.getFullText())) continue\"",
+   "result": "Tests  1 failed | 690 passed (801)",
+   "survived": false,
+   "killedBy": "src/regressions.test.ts > adapter regressions — a wrong destination is worse than none > places an NgRx effect outside the application directory at the shell when the application registers it by name, and only then"
+  },
+  {
+   "id": "482",
+   "rule": "registered effects: any call naming an effect class registers it",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (!/^(provideEffects|EffectsModule\\\\.for(Root|Feature))$/.test(call.getExpression().getText())) continue\" -> \"\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "483",
+   "rule": "registered effects: a declaration that is not a class registers its file",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"if (Node.isClassDeclaration(d) && !isInsideDir(f, projectDir)) out.add(f)\" -> \"if (!isInsideDir(f, projectDir)) out.add(f)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "484",
+   "rule": "registered effects: an effect outside the application directory that the application registers is not at the shell",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"(isInsideDir(f, projectDir) || scopes.registeredEffects.has(f))) {\" -> \"isInsideDir(f, projectDir)) {\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "485",
+   "rule": "registered effects: a registered effect file outside the application directory is not a seed of the shell",
+   "file": "packages/adapter-angular/src/attribute.ts",
+   "what": "\"(mayBeShell(sf.getFilePath()) || registeredEffects.has(sf.getFilePath()))\" -> \"mayBeShell(sf.getFilePath())\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "486",
+   "rule": "capMay: all-screens ceiling, a site no rule places not held at may",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"emitTargets(SHELL_NODE_ID, lost, file, true, true)\" -> \"emitTargets(SHELL_NODE_ID, lost, file, true)\"",
+   "result": "Tests  1559 passed (1559)",
+   "survived": true,
+   "killedBy": null
+  },
+  {
+   "id": "487",
+   "rule": "capMay: all-screens ceiling, an unplaced component's site not held at may",
+   "file": "packages/adapter-angular/src/extract.ts",
+   "what": "\"if (allScreens) {\\n        const before = edges.length\\n        emitTargets(SHELL_NODE_ID, ts, file, true, true)\" -> \"if (allScreens) {\\n        const before = edges.length\\n        emitTargets(SHELL_NODE_ID, ts, file, true)\"",
+   "result": "Tests  1 failed | 1510 passed (1539)",
+   "survived": false,
+   "killedBy": "src/all-screens.test.ts > the all-screens level > places both at the shell, at may"
+  }
+ ]
+}

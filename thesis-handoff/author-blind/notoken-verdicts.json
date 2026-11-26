@@ -1,0 +1,155 @@
+{
+ "sheet": "/Users/kanetran29/personal/uigraph/thesis-handoff/author-blind/notoken-sheet.json",
+ "verdicts": {
+  "015d006abd": {
+   "target": "yes",
+   "shown": "unsure",
+   "reason": "src/lib/components/search/search-save/sidenav/save-search-sidenav.component.ts:80 — SaveSearchSidenav maps saved-search children to search?q=... and ExpandMenu/ActionDirective navigate to that URL. The cited title translation is metadata for that group. CONTENT_ROUTES /view uses external ShellLayoutComponent; these project sources do not settle whether that standalone viewer layout mounts the configured sidenav.",
+   "at": "2026-11-12T08:23:02.727331Z"
+  },
+  "128eedddd0": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "assets/app.extensions.json:381 — Toolbar SEARCH click is dispatched by the configured button; SearchEffects.search$ -> SearchNavigationService.navigateToSearch -> /search. The routed Files/Repository/Libraries/Details template renders aca-toolbar actions from PageComponent.getAllowedToolbarActions; !app.navigation.isSearchResults permits it on this source.",
+   "at": "2026-11-12T08:23:02.727627Z"
+  },
+  "172fcb6681": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "assets/app.extensions.json:381 — Toolbar SEARCH click is dispatched by the configured button; SearchEffects.search$ -> SearchNavigationService.navigateToSearch -> /search. The routed Files/Repository/Libraries/Details template renders aca-toolbar actions from PageComponent.getAllowedToolbarActions; !app.navigation.isSearchResults permits it on this source.",
+   "at": "2026-11-12T08:23:02.727629Z"
+  },
+  "1bc7df16cc": {
+   "target": "yes",
+   "shown": "no",
+   "reason": "src/app/pets/pet-list/pet-list.component.ts:43 — PetList template includes VisitList, whose editVisit handler navigates /visits/:id/edit. But the standalone /pets route mounts PetList without its required pet input; constructor initializes {} and ngOnInit loads nothing, so pet.visits has no rows/trigger there.",
+   "at": "2026-11-12T08:23:02.727630Z"
+  },
+  "2dae97b1dc": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "../../libs/ui/src/lib/assistant/assistant.component.ts:705 — assistant.component.ts:694-734 returns quick links from internalRoutes; routes/routes.ts:110-113 supplies /accounts/transfer-cash-balance with no assistant exclusion. Assistant list-item binds routerLink. AppComponent renders the global header; header.component.html:127-160 and its window / hotkey expose Assistant to permitted users on this source, including over an activity dialog.",
+   "at": "2026-11-12T08:23:02.727631Z"
+  },
+  "325a915d43": {
+   "target": "no",
+   "shown": "no",
+   "reason": "src/app/pages/portfolio/activities/activities-page.routes.ts:37 — activities-page.routes.ts defines an actual /portfolio/activities/:activityId route, not the literal /internalRoutes.portfolio.path/internalRoutes.portfolio.subRoutes.activities.path/:activityId. A route declaration is not a shown trigger; ActivityDialogHost navigateBack returns to the activities list.",
+   "at": "2026-11-12T08:23:02.727632Z"
+  },
+  "3668e0f5e4": {
+   "target": "no",
+   "shown": "no",
+   "reason": "src/lib/aca-content.routes.ts:49 — aca-content.routes.ts:49 declares the standalone SharedLinkView route; its template only renders the shared viewer/toolbar, not UserInfo or a profile navigation trigger.",
+   "at": "2026-11-12T08:23:02.727633Z"
+  },
+  "3776c51a2d": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "src/app/admin-console/organizations/layouts/organization-layout.component.html:71 — OrganizationLayout persists around reporting children; its billing/subscription bit-nav-item is rendered when billing access is allowed. libs/components/src/navigation/nav-item.component.html turns route into routerLink; organization routing declares the billing child.",
+   "at": "2026-11-12T08:23:02.727634Z"
+  },
+  "399be35954": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "src/app/visits/visit-add/visit-add.component.html:91 — VisitAdd includes app-visit-list bound to currentPet.visits at :91; VisitList Edit button calls editVisit -> /visits/:id/edit. The parameterized pets/:id/visits/add route supplies the pet id for loading previous visits.",
+   "at": "2026-11-12T08:23:02.727635Z"
+  },
+  "5d3d3f10cb": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "assets/app.extensions.json:381 — Toolbar SEARCH click is dispatched by the configured button; SearchEffects.search$ -> SearchNavigationService.navigateToSearch -> /search. The routed Files/Repository/Libraries/Details template renders aca-toolbar actions from PageComponent.getAllowedToolbarActions; !app.navigation.isSearchResults permits it on this source.",
+   "at": "2026-11-12T08:23:02.727636Z"
+  },
+  "646435a0fe": {
+   "target": "yes",
+   "shown": "unsure",
+   "reason": "src/app/visits/visit-add/visit-add.component.html:91 — VisitList Edit goes to /visits/:id/edit, and VisitAdd includes it at :91. However bare /visits/add supplies no id to VisitAdd.ngOnInit getPetById(route.snapshot.params.id); these sources do not establish that any previous-visit rows can load on that source.",
+   "at": "2026-11-12T08:23:02.727637Z"
+  },
+  "67818d40cb": {
+   "target": "no",
+   "shown": "yes",
+   "reason": "src/app/key-management/key-connector/confirm-key-connector-domain.component.ts:18 — Web onBeforeNavigation discards getAndClearLoginRedirectUrl result. The base confirm component renders Continue, then confirm() calls that hook and router.navigate([\"/\"]); it does not navigate to the stored /settings/security/session-timeout URL.",
+   "at": "2026-11-12T08:23:02.727638Z"
+  },
+  "70c74d41a1": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "src/app/layouts/user-layout.component.html:48 — UserLayout surrounds security routes and, with vfo1Enabled false, renders bit-nav-item route=\"vault\". nav-item.component.html binds it to routerLink, reaching the guarded /vault route.",
+   "at": "2026-11-12T08:23:02.727639Z"
+  },
+  "8534b0c022": {
+   "target": "no",
+   "shown": "yes",
+   "reason": "src/app/login-page/login-page.component.ts:63 — Sign-in form is shown on login-page.component.html; successful login calls routeToDashboard, whose service implementation goes to /dashboard. Dashboard has no default child redirect to /getAllProducts.",
+   "at": "2026-11-12T08:23:02.727640Z"
+  },
+  "87397c47d3": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "src/lib/components/search/search-save/sidenav/save-search-sidenav.component.ts:76 — SaveSearchSidenav creates child URLs search?q=...; configured app.search.navbar in assets/app.extensions.json:218 and aca-content.module.ts maps it into the shared Sidenav. ExpandMenu child ActionDirective navigates the URL while profile remains active.",
+   "at": "2026-11-12T08:23:02.727641Z"
+  },
+  "952258187e": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "assets/app.extensions.json:381 — Toolbar SEARCH click is dispatched by the configured button; SearchEffects.search$ -> SearchNavigationService.navigateToSearch -> /search. The routed Files/Repository/Libraries/Details template renders aca-toolbar actions from PageComponent.getAllowedToolbarActions; !app.navigation.isSearchResults permits it on this source.",
+   "at": "2026-11-12T08:23:02.727643Z"
+  },
+  "9697af9fca": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "src/login/component.ts:53 — login() is bound to the login form. HistoryService.goToPreviousState uses navigateByUrl(previousStateUrl_) when present; AuthGuard/history can preserve a requested /search URL, so successful login can land on /search.",
+   "at": "2026-11-12T08:23:02.727644Z"
+  },
+  "9e3205e30b": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "assets/app.extensions.json:381 — Toolbar SEARCH click is dispatched by the configured button; SearchEffects.search$ -> SearchNavigationService.navigateToSearch -> /search. The routed Files/Repository/Libraries/Details template renders aca-toolbar actions from PageComponent.getAllowedToolbarActions; !app.navigation.isSearchResults permits it on this source.",
+   "at": "2026-11-12T08:23:02.727645Z"
+  },
+  "a2cf227581": {
+   "target": "yes",
+   "shown": "no",
+   "reason": "../../libs/common/src/key-management/key-connector/services/key-connector.service.ts:115 — convertAccountRequired$ is consumed by libs/angular/src/auth/guards/auth.guard.ts:102-108 to redirect to /remove-password. This predicate is evaluated during route activation; it is not itself a rendered user trigger on the device-verification screen.",
+   "at": "2026-11-12T08:23:02.727646Z"
+  },
+  "a2dedacf7b": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "../../libs/ui/src/lib/assistant/assistant.component.ts:705 — assistant.component.ts:694-734 returns quick links from internalRoutes; routes/routes.ts:110-113 supplies /accounts/transfer-cash-balance with no assistant exclusion. Assistant list-item binds routerLink. AppComponent renders the global header; header.component.html:127-160 and its window / hotkey expose Assistant to permitted users on this source, including over an activity dialog.",
+   "at": "2026-11-12T08:23:02.727647Z"
+  },
+  "a766151390": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "src/app/layouts/user-layout.component.html:48 — UserLayout surrounds the reports route and, with vfo1Enabled false, renders bit-nav-item route=\"vault\"; the navigation library binds that to routerLink, so /vault is reachable without first leaving reports.",
+   "at": "2026-11-12T08:23:02.727648Z"
+  },
+  "bd386550a9": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "src/login/component.ts:53 — Login form calls login(); HistoryService.goToPreviousState can navigateByUrl a remembered /overview request. Default workloads is only the fallback, not the sole possible target.",
+   "at": "2026-11-12T08:23:02.727649Z"
+  },
+  "ccdd4bc116": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "assets/app.extensions.json:381 — Toolbar SEARCH click is dispatched by the configured button; SearchEffects.search$ -> SearchNavigationService.navigateToSearch -> /search. The routed Files/Repository/Libraries/Details template renders aca-toolbar actions from PageComponent.getAllowedToolbarActions; !app.navigation.isSearchResults permits it on this source.",
+   "at": "2026-11-12T08:23:02.727650Z"
+  },
+  "d494470e52": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "../../libs/ui/src/lib/assistant/assistant.component.ts:705 — assistant.component.ts:694-734 returns quick links from internalRoutes; routes/routes.ts:110-113 supplies /accounts/transfer-cash-balance with no assistant exclusion. Assistant list-item binds routerLink. AppComponent renders the global header; header.component.html:127-160 and its window / hotkey expose Assistant to permitted users on this source, including over an activity dialog.",
+   "at": "2026-11-12T08:23:02.727651Z"
+  },
+  "de3c40ca6c": {
+   "target": "yes",
+   "shown": "yes",
+   "reason": "assets/app.extensions.json:381 — Toolbar SEARCH click is dispatched by the configured button; SearchEffects.search$ -> SearchNavigationService.navigateToSearch -> /search. The routed Files/Repository/Libraries/Details template renders aca-toolbar actions from PageComponent.getAllowedToolbarActions; !app.navigation.isSearchResults permits it on this source.",
+   "at": "2026-11-12T08:23:02.727652Z"
+  }
+ }
+}

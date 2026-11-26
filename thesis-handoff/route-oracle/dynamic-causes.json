@@ -1,0 +1,16 @@
+{
+ "_note": "Causes of the dynamic-target constructs (class ACCOUNTED_DYNAMIC in the *.fin.L.json ledgers), written 24 Nov 2026 by the AI assistant after the results were known, following D.4 of FABLE-FINAL-PASS-24NOV.md; post hoc, not blind. A construct takes the cause of the first entry in `rows` (keyed by the ledger's at, file:line) that names it, else of the first `rules` entry whose app, kind and targetPattern (a regular expression over the ledger's target text, trimmed) all match, else `runtime`. Causes: boundFirstCommand (G3: a commands array whose first command is a bound identifier or member path, the rest string literals or none); methodBuilder (a URL builder behind a method, k8s KdStateService.href via getXHref); methodArray (the M4 form: a method returning a commands array; no corpus row has it, so only `rows` could name one); runtime (the rest). The ledger keeps only the first line of a multi-line target, so a target that is just `[` cannot be classified from it and stays runtime.",
+ "rules": [
+  {
+   "cause": "boundFirstCommand",
+   "targetPattern": "^\\[\\s*[A-Za-z_$][\\w$.]*\\s*(,\\s*('[^']*'|\"[^\"]*\")\\s*)*\\]"
+  },
+  {
+   "cause": "methodBuilder",
+   "app": "k8sdash",
+   "kind": "routerLink",
+   "targetPattern": "^get\\w*Href\\("
+  }
+ ],
+ "rows": {}
+}

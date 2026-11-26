@@ -1,0 +1,110 @@
+// Tests for the target and route rules the demotion-rule sweep found no test for, and for the
+// rule a relative link that climbs above the root needs. The comment names the mutant each kills.
+import { describe, it, expect } from 'vitest'
+import { Project } from 'ts-morph'
+import { extractGraph } from './extract'
+import { routeToNodeId as routeId } from './ids'
+import { rendered } from './test-imports'
+
+function inMemory(files: Record<string, string>): Project {
+  const p = new Project({ useInMemoryFileSystem: true })
+  for (const [path, content] of Object.entries(files)) p.createSourceFile(path, content)
+  return p
+}
+const page = (cls: string, tpl = '<router-outlet></router-outlet>') =>
+  `${rendered(tpl).head}import { Component } from '@angular/core'\n@Component({ selector: 'x-${cls.toLowerCase()}', standalone: true, ${rendered(tpl).imports}template: '${tpl}' })\nexport class ${cls} {}`
+
+// Each test builds dozens of in-memory projects, so the 5 s default is too tight under load.
+describe('targets with interpolated, concatenated and empty parts (D1 D2 D3 D5 D6 D7)', { timeout: 60_000 }, () => {
+  const BASE = [
+    'clients', 'clients/:id', 'clients/:id/edit', 'clients/:id/loans-accounts/:acc',
+    'clients/:id/loans-accounts/:acc/general', 'clients/:id/loans-accounts/:acc/charges',
+    'clients/:id/loans-accounts/:acc/transactions/:tid/edit', 'about', 'login',
+  ].map((p) => `{ path: '${p}', component: P }`)
+  /** One site in a component routed at /src, over the client routes plus `extra`; returns `[destination, modality]` of every edge it draws and the soundiness note kinds. */
+  const site = (where: { body?: string; tpl?: string; html?: string | null; pre?: string; post?: string; field?: string; deco?: string; ext?: string; base?: string }, extra: string[] = []) => {
+    const body = where.body ?? ''
+    const flag = process.env.UIGRAPH_MAY_REASONS
+    process.env.UIGRAPH_MAY_REASONS = '1'
+    const tpl = where.tpl ?? '<button (click)="go()">x</button>'
+    const meta = where.html === undefined ? `template: \`${tpl}\`` : `templateUrl: './src.component.html'`
+    const { graph, soundiness } = extractGraph(inMemory({
+      ...(typeof where.html === 'string' ? { '/app/src.component.html': where.html } : {}),
+      '/app/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { P } from './p.component'\nimport { Src } from './src.component'\nexport const routes: Routes = [\n  { path: 'src', component: Src },\n  ${[...BASE, ...extra].join(',\n  ')},\n]`,
+      ...(where.base === undefined ? {} : { '/app/base.ts': `import { Directive, Input } from '@angular/core'\n${where.base}` }),
+      '/app/p.component.ts': page('P'),
+      '/app/src.component.ts': `import { Component, inject, Input, ViewChild } from '@angular/core'\nimport { Router, RouterLink } from '@angular/router'\n${where.pre ?? ''}\n@Component({ selector: 'x-src', standalone: true, imports: [RouterLink], ${where.deco ?? ''}${meta} })\nexport class Src ${where.ext ?? ''}{ private router = inject(Router); @Input() id = 'x'; @Input() acc = 'y'; @Input() t = 'clients'; ${where.field ?? ''} go() { ${body} } }\n${where.post ?? ''}`,
+    }), '/app')
+    if (flag === undefined) delete process.env.UIGRAPH_MAY_REASONS
+    else process.env.UIGRAPH_MAY_REASONS = flag
+    const label = new Map(graph.nodes.map((n) => [n.id, n.route ?? `unknown:${n.kind}`]))
+    const own = graph.edges.filter((e) => e.from === routeId('/src'))
+    const edges = own.map((e) => [label.get(e.to), e.modality] as const)
+    const reasons = [...new Set(own.flatMap((e) => [e.witness, ...(e.mergedWitnesses ?? [])]).flatMap((w) => (w as { reasons?: string[] } | undefined)?.reasons ?? []))].sort()
+    return { edges, to: edges.map(([d]) => d).sort(), notes: soundiness.map((s) => s.kind), reasons }
+  }
+  const L = 'clients/:id/loans-accounts/:acc'.replace(/^/, '/')
+
+  it('B1a-review: a let nothing writes again is still read by value, and so is a pattern that only reads it', () => {
+    const r = site({ body: "let s = 'edit'; const [a] = [s]; this.router.navigateByUrl(`/clients/5/${s}`)" })
+    expect(r.edges).toEqual([['/clients/:id/edit', 'must']])
+  })
+
+  it('B1a-review: a let written through a binding pattern, a type wrapper or a redeclaration is never must, local or module-level', () => {
+    const local = [
+      `let { s } = { s: 'edit' }; s = this.t;`, `let s = 'edit'; s! = this.t;`, `let s = 'edit'; (s as string) = this.t;`,
+      `let s = 'edit'; (<string>s) = this.t;`, `let s = 'edit'; [s!] = [this.t];`, `var s = 'edit'; var [s] = [this.t];`,
+      `var s = 'edit'; for (var [s] of [[this.t]]) {}`,
+    ]
+    for (const w of local) {
+      for (const use of ['this.router.navigateByUrl(`/clients/5/${s}`)', `this.router.navigateByUrl('/clients/5/' + s)`, `this.router.navigate(['/clients/5/' + s])`]) {
+        const body = `${w} ${use}`
+        expect(site({ body }).edges.filter(([, m]) => m === 'must'), body).toEqual([])
+      }
+    }
+    for (const w of ['SEG! = x', '(SEG as string) = x', '(<string>SEG) = x', '[SEG!] = [x]', 'SEG = x']) {
+      const pre = `let ${w === 'SEG = x' ? '{ SEG } = { SEG: \'edit\' }' : "SEG = 'edit'"}\nexport function setSeg(x: any) { ${w} }`
+      for (const where of [
+        { body: 'this.router.navigateByUrl(`/clients/5/${SEG}`)', pre },
+        { body: `this.router.navigateByUrl('/clients/5/' + SEG)`, pre },
+        { body: `this.router.navigate(['/clients/5/' + SEG])`, pre },
+        { tpl: `<a [routerLink]="'/clients/5/' + SEG">e</a>`, pre },
+      ]) {
+        expect(site(where).edges.filter(([, m]) => m === 'must'), `${w} ${JSON.stringify(where)}`).toEqual([])
+      }
+    }
+  })
+
+  it('B1a-review: a let destructured and never written is still read by value', () => {
+    expect(site({ body: "let { s } = { s: 'edit' }; this.router.navigateByUrl(`/clients/5/${s}`)" }).edges).toEqual([['/clients/:id/edit', 'must']])
+  })
+
+  /** The three ways a target reads `s` off the object `o` the case names, each as a site for `site`. */
+  const reads = (e: string, extra: { pre?: string; field?: string } = {}) => [
+    { ...extra, body: 'this.router.navigateByUrl(`/clients/5/${' + e + '}`)' },
+    { ...extra, body: `this.router.navigateByUrl('/clients/5/' + ${e})` },
+    { ...extra, body: `this.router.navigate(['/clients/5/' + ${e}])` },
+  ]
+  const mustOf = (where: Parameters<typeof site>[0]) => site(where).edges.filter(([, m]) => m === 'must')
+
+  /** The sites that read the address `e` (an expression that names '/about') four ways: a template span, a `+` chain, a direct argument, and a commands array. */
+  const addressSites = (e: string, extra: { pre?: string; field?: string; post?: string; ext?: string; deco?: string } = {}) => [
+    { ...extra, body: 'this.router.navigateByUrl(`${' + e + '}`)' },
+    { ...extra, body: `this.router.navigateByUrl('' + ${e})` },
+    { ...extra, body: `this.router.navigateByUrl(${e})` },
+    { ...extra, body: `this.router.navigate([${e}])` },
+    { ...extra, body: `this.router.navigate(['' + ${e}])` },
+  ]
+  /** The sites that read the field `seg`, in a call and in a bound link, through the class-field reader and the template-field reader. */
+  const fieldSites = (extra: { pre?: string; field?: string; post?: string; ext?: string; deco?: string }) => [
+    { ...extra, body: 'this.router.navigateByUrl(this.seg)' },
+    { ...extra, body: 'this.router.navigate([this.seg])' },
+    { ...extra, tpl: `<a [routerLink]="seg">e</a>` },
+    { ...extra, tpl: `<a [routerLink]="'' + seg">e</a>` },
+    { ...extra, tpl: `<a [routerLink]="['' + seg]">e</a>` },
+  ]
+  const MAY = 'target value may change'
+  const NOT_READABLE = 'metadata not readable'
+  const DYNAMIC = [['unknown:unknown', 'unknown']]
+  const ABOUT = (modality: string) => [['/about', modality]]
+})

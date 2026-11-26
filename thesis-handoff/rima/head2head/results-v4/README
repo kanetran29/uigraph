@@ -1,0 +1,34 @@
+Fourth pass of the head-to-head (post hoc, 24 Nov 2026): the comparison re-scored on the final extractor's
+graphs. The frozen result is the third pass (results-v3/, extractor a9d29df); it stays primary and is not
+changed. DEVIATIONS.txt, "Fourth pass", says what changed and why.
+
+How it was made
+  1. graphs-a9d29df/<slug>.json.gz: this extractor's graphs at a9d29df, the third pass's pool. Nine were
+     taken from git (rima/graphs-repaired/*.full.json.gz and e2e-nav/results/{mifos,realworld}/graph.json.gz
+     as committed in f883f38, "re-measure at a9d29df"); alfresco, ghostfolio, k8sdash and bitwarden were
+     mapped again from `git archive a9d29df` with `uigraph map <app dir> --adapter angular --attribution
+     --out <db> --no-register` on the corpus checkouts. v4.mjs rebuilds the third pass's strata from them and
+     stops unless they equal results-v3/strata.json and every label of results-v3/reading.json.
+  2. node v4.mjs --work ~/personal/uigraph-work --old results-v4/graphs-a9d29df --out results-v4
+     Their pairs as in the third pass; ours from the final graphs (extractor 5341509: rima/graphs-repaired
+     for Rima et al.'s subjects, the corpus re-measure's uigraph.db for the six corpus applications).
+     Writes strata.json, reading.json, reading-todo.json and parts.txt.
+  3. reading-todo.json was read blind (raw-new.json "readers"); every pair not read real and every sixth real
+     one, in reading-todo order, was read again in a separate pass (raw-new.json "gate", both verdicts).
+  4. node score.mjs --reading results-v4/reading.json --strata results-v4/strata.json \
+       --raw results/raw.json,results-v2/raw-new.json,results-v4/raw-new.json \
+       --corrections results/corrections.json --json results-v4/score.json --prefix HHFinal --tex <out>
+     regen/h2h-final.sh runs it into thesis/generated-h2h-final.tex (macros HHFinal*).
+  5. node check-sites.mjs --score results-v4/score.json --apps apps.txt --work <work dir> > check-sites.txt
+
+Files
+  strata.json      per application: the new stratum sizes, and bothParts / theirsParts / oursParts, the
+                   post-strata "<new stratum>/<third-pass part>" or "<new stratum>/fresh" with their sizes
+  reading.json     the whole sample, carried-over and new pairs, each labelled with its post-stratum
+  reading-todo.json  the pairs read in this pass: application, pair and every cited site, no tool label
+  parts.txt        per post-stratum: size, readings carried over, pairs drawn, drawn pairs read in an
+                   earlier pass, pairs to read; and the carried pairs that left the pool
+  raw-new.json     this pass's readings (readers) and re-readings (gate)
+  score.json       score.mjs's output
+  check-sites.txt  check-sites.mjs's output on score.json
+  graphs-a9d29df/  the third pass's graphs, input of v4.mjs

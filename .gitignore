@@ -1,0 +1,35 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+coverage/
+*.tsbuildinfo
+.uigraph/
+.claude/
+
+# superseded scratch dump from an earlier session; the developed copies live in
+# thesis-handoff/
+Claude outputs/
+
+# scratch screenshots / playwright output
+.playwright-mcp/
+uigraph-*.png
+uigraph-*.jpeg
+arrows-*.jpeg
+arrows-*.png
+uigraph.db
+.uigraph-gate/
+.codegraph/
+test-results/
+
+# The thesis text, its build and the Aalto package are kept outside this repository; only the
+# generated macros the harness writes into thesis/ are published.
+thesis-handoff/thesis/*
+!thesis-handoff/thesis/generated-*.tex
+thesis-handoff/scope-run/
+
+# Session state `uigraph login` writes, and local environment files: never committed.
+auth.json
+.env
+.env.*

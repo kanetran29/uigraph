@@ -1,0 +1,642 @@
+import { describe, it, expect } from 'vitest'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { Project } from 'ts-morph'
+import { validateGraph } from '@ui-graph/core'
+import { buildProject, extractGraph } from './extract'
+
+function inMemory(files: Record<string, string>): Project {
+  const p = new Project({ useInMemoryFileSystem: true })
+  for (const [path, content] of Object.entries(files)) p.createSourceFile(path, content)
+  return p
+}
+
+const C = (tpl: string, extra = '') =>
+  `import { Component } from '@angular/core'\nimport { RouterLink } from '@angular/router'\n@Component({ standalone: true, imports: [RouterLink], template: '${tpl}' })\nexport class X { ${extra} }`
+const app = (shell: string, call: string) =>
+  inMemory({
+    '/app/app.routes.ts': `import type { Routes } from '@angular/router'
+import { A } from './a.component'
+import { MAIN, AUX } from './feature.routes'
+import { withShell } from './shell'
+export const routes: Routes = [{ path: 'home', component: A }, ${call}]`,
+    '/app/feature.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const MAIN: Routes = [{ path: 'main', component: A }]\nexport const AUX: Routes = [{ path: 'aux', component: A }]`,
+    '/app/shell.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\n${shell}`,
+    '/app/a.component.ts': C('<p>a</p>'),
+  })
+
+/**
+ * Cases a red-team panel reproduced against this adapter. Each one made the graph claim a
+ * destination the source does not have, which is the one thing a must edge may never do.
+ */
+describe('adapter regressions — a wrong destination is worse than none', () => {
+  it('does not take a builder call apart by its first string argument', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [\n  { path: 'clients/:id/settings', component: A },\n  { path: 'settings/profile', component: A },\n]`,
+        '/urls.ts': `export const urls = { build: (id: string, tail: string) => '/clients/' + id + '/' + tail }`,
+        '/a.component.ts': `import { Component } from '@angular/core'\nimport { urls } from './urls'\n@Component({ standalone: true, template: '<p>a</p>' })\nexport class A { go(id: string) { this.router.navigate(urls.build(id, 'settings')) } router: any }`,
+      }),
+      '/',
+    )
+    const wrong = graph.edges.filter((e) => e.to === 'n_settings_profile' && e.modality === 'must')
+    expect(wrong).toHaveLength(0)
+  })
+
+  it('does not follow a field that is assigned again after its initializer', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: '', component: A }, { path: 'home', component: A }, { path: 'away', component: A }]`,
+        '/table.ts': `export const table = { home: { routerLink: ['/home'] } }`,
+        '/a.component.ts': `import { Component } from '@angular/core'\nimport { table } from './table'\nimport { RouterLink } from '@angular/router'; @Component({imports: [RouterLink], standalone: true, template: '<a [routerLink]="dest">go</a>' })\nexport class A { dest = table.home.routerLink; ngOnInit() { this.dest = ['/away'] } }`,
+      }),
+      '/',
+    )
+    expect(graph.edges.filter((e) => e.modality === 'must' && e.to === 'n_home')).toHaveLength(0)
+  })
+
+  it.each([
+    ['object destructuring', '({ dest: this.dest } = cfg)'],
+    ['array destructuring', '[this.dest] = pair'],
+    ['Object.assign', 'Object.assign(this, { dest: [\'/away\'] })'],
+  ])('does not follow a field written by %s', (_name, write) => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: '', component: A }, { path: 'home', component: A }, { path: 'away', component: A }]`,
+        '/table.ts': `export const table = { home: { routerLink: ['/home'] } }`,
+        '/a.component.ts': `import { Component } from '@angular/core'\nimport { table } from './table'\nimport { RouterLink } from '@angular/router'\nconst cfg: any = {}\nconst pair: any = []\n@Component({ standalone: true, imports: [RouterLink], template: '<a [routerLink]="dest">go</a>' })\nexport class A { dest = table.home.routerLink; ngOnInit() { ${write} } }`,
+      }),
+      '/',
+    )
+    expect(graph.edges.filter((e) => e.modality === 'must' && e.to === 'n_home')).toHaveLength(0)
+  })
+
+  it.each([
+    ['element access', "this['dest'] = ['/away']"],
+    ['Object.assign with an unresolvable source', 'Object.assign(this, cfg.whatever())'],
+    ['Object.assign through an alias', 'const asg = Object.assign; asg(this, { dest: [\'/away\'] })'],
+    ['Object.assign with a quoted key', "Object.assign(this, { 'dest': ['/away'] })"],
+    ['Object.assign with a computed constant key', "Object.assign(this, { ['dest']: ['/away'] })"],
+    ['Object.assign with a computed key only run time knows', "Object.assign(this, { [cfg.key]: ['/away'] })"],
+    ['Object.assign with a computed template key only run time knows', 'Object.assign(this, { [`des${cfg.tail}`]: [\'/away\'] })'],
+    ['a ??= assignment', "this.dest ??= ['/away']"],
+    ['a ||= assignment', "this.dest ||= ['/away']"],
+    ['a local that holds this', "const self: any = this; self.dest = ['/away']"],
+    ['a field that holds this', "(this as any).me = this; (this as any).me.dest = ['/away']"],
+    ['a for-of loop variable', "for (this.dest of [['/away']]) { }"],
+    ['a for-in loop variable', "for (this.dest in cfg) { }"],
+    ['an array spread target', "[...this.dest] = [['/away']]"],
+    ['an object rest target', '({ ...this.dest } = cfg)'],
+    ['an element access through a reassignable key', "let k = 'other'; k = 'dest'; this[k] = ['/away']"],
+  ])('does not follow a field written by %s', (_name, write) => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: '', component: A }, { path: 'home', component: A }, { path: 'away', component: A }]`,
+        '/table.ts': `export const table = { home: { routerLink: ['/home'] } }`,
+        '/a.component.ts': `import { Component } from '@angular/core'\nimport { table } from './table'\nimport { RouterLink } from '@angular/router'\nconst cfg: any = {}\n@Component({ standalone: true, imports: [RouterLink], template: '<a [routerLink]="dest">go</a>' })\nexport class A { dest = table.home.routerLink; ngOnInit() { ${write} } }`,
+      }),
+      '/',
+    )
+    expect(graph.edges.filter((e) => e.modality === 'must' && e.to === 'n_home')).toHaveLength(0)
+  })
+
+  it('still follows a field nothing writes', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: '', component: A }, { path: 'home', component: A }, { path: 'away', component: A }]`,
+        '/table.ts': `export const table = { home: { routerLink: ['/home'] } }`,
+        '/a.component.ts': `import { Component } from '@angular/core'\nimport { table } from './table'\nimport { RouterLink } from '@angular/router'; @Component({imports: [RouterLink], standalone: true, template: '<a [routerLink]="dest">go</a>' })\nexport class A { readonly dest = table.home.routerLink }`,
+      }),
+      '/',
+    )
+    expect(graph.edges.filter((e) => e.modality === 'must' && e.to === 'n_home').length).toBeGreaterThan(0)
+  })
+
+  it('refuses a localized path it cannot read rather than minting one', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [\n  { path: $localize\`:nav label:about@@v2\`, component: A },\n  { path: 'home', component: A },\n]`,
+        '/a.component.ts': C('<p>a</p>'),
+      }),
+      '/',
+    )
+    // the message after the block is `about@@v2`, which is no route segment; no node is minted
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/home'])
+  })
+
+  // The fixture carries ONE backslash into the generated source (`:Section\: about:about`),
+  // which is an escaped colon inside the block, so Angular closes the block at the colon
+  // before `about` and the message is `about`. It was written with two, which is an escaped
+  // BACKSLASH followed by the real closing colon and a message of ` about:about` — a different
+  // case, asserted under this case's name, and it passed only while the scan tested the
+  // character before a colon instead of walking forward the way Angular does.
+  it('keeps an escaped colon inside a localized segment out of the path', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: $localize\`:Section\\: about:about\`, component: A }]`,
+        '/a.component.ts': C('<p>a</p>'),
+      }),
+      '/',
+    )
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/about'])
+  })
+
+  it('draws the wildcard edge but says so when the route set has an unreadable path', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/routes.ts': `export enum R { Login = 'login' }`,
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nimport { opaque } from './opaque'\nexport const routes: Routes = [\n  { path: opaque.thing(), component: A },\n  { path: 'home', component: A },\n  { path: '**', redirectTo: 'home' },\n]`,
+        '/opaque.ts': `export const opaque = { thing: () => String(Math.random()) }`,
+        '/a.component.ts': C('<a routerLink="/login">in</a>'),
+      }),
+      '/',
+    )
+    // The edge is where Angular goes, so it is drawn; what the unreadable path changes is the
+    // claim, and the note carries it. Gating the EDGE on the count withheld sound edges across
+    // a whole application and never fired for an application whose route set was complete.
+    expect(graph.edges.filter((e) => e.to === 'n_home')).toHaveLength(1)
+  })
+
+  it('does not read createEffect out of a comment', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: 'admin', component: A }]`,
+        '/a.component.ts': C('<p>a</p>'),
+        '/thing.service.ts': `// TODO: move this to createEffect( ... ) one day\nexport class ThingService { constructor(private router: any) {} go() { this.router.navigate(['/admin']) } }`,
+      }),
+      '/',
+      { attribution: true },
+    )
+    expect(graph.edges.filter((e) => e.from === 'n_scope_shell')).toHaveLength(0)
+  })
+
+  it('keeps a localized route segment free of its metadata block', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: $localize\`:kebab-case@@routes.about:about\`, component: A }]`,
+        '/a.component.ts': C('<p>a</p>'),
+      }),
+      '/',
+    )
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/about'])
+    expect(validateGraph(graph)).toEqual([])
+  })
+
+  it('refuses a malformed block rather than reading past it', () => {
+    // Angular closes the block at the first unescaped colon, so the message here is
+    // ` the about page@@route.about:about`, which is no route segment. An earlier version of
+    // this test asserted `/about`, which was this author's misreading of the i18n format
+    // rather than Angular's behaviour.
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: $localize\`:Section: the about page@@route.about:about\`, component: A }, { path: 'home', component: A }]`,
+        '/a.component.ts': C('<p>a</p>'),
+      }),
+      '/',
+    )
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/home'])
+  })
+
+  /** One backslash, so a fixture reads as the characters the generated file holds and not as a string literal's escapes. */
+  const BS = '\\'
+
+  /**
+   * Where the metadata block of a `$localize` message ends, taken from Angular's own
+   * `findEndOfBlock` (`@angular/localize`, utils/src/messages.ts) and not from the format's
+   * prose, which an earlier test in this file misread. That function walks the cooked and the
+   * raw text of the template in step: when the raw character is a backslash it skips the raw
+   * character after it and tests nothing on that step, otherwise it ends the block at the first
+   * cooked colon. The message is the cooked text after that colon.
+   *
+   * `:meta` + two backslashes + `:about`: the first backslash escapes the second, so the colon
+   * after them is a plain one and ends the block; the message is `about`. Asking only whether
+   * the character before the colon is a backslash calls this colon escaped and reads on.
+   * The same block followed by `:ignored` leaves the message `about:ignored`; a colon makes it
+   * no route segment, so the route is refused, where reading on minted `/ignored`.
+   * `:Section` + one backslash + `: x:about`: the backslash escapes the colon, which stays in the
+   * block; the block ends at the colon after `x` and the message is `about`.
+   */
+  it.each([
+    ['an escaped backslash before the closing colon', `:meta${BS}${BS}:about`, ['/about', '/home']],
+    ['an escaped backslash before the closing colon, then a second colon', `:meta${BS}${BS}:about:ignored`, ['/home']],
+    ['an escaped colon inside the block', `:Section${BS}: x:about`, ['/about', '/home']],
+  ])('ends a localized metadata block where Angular does, with %s', (_name, segment, routes) => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: $localize\`${segment}\`, component: A }, { path: 'home', component: A }]`,
+        '/a.component.ts': C('<p>a</p>'),
+      }),
+      '/',
+    )
+    expect(graph.nodes.map((n) => n.route).sort()).toEqual(routes)
+  })
+
+  it('reads a children array built by a spread', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/admin.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const adminRoutes: Routes = [{ path: 'users', component: A }]`,
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { adminRoutes } from './admin.routes'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: 'admin', component: A, children: [...adminRoutes] }]`,
+        '/a.component.ts': C('<a routerLink="/admin/users">u</a>'),
+      }),
+      '/',
+    )
+    expect(graph.nodes.map((n) => n.route).sort()).toEqual(['/admin', '/admin/users'])
+  })
+
+  it('resolves a link to the root through a wildcard redirect', () => {
+    const { graph } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [\n  { path: 'home', component: A },\n  { path: '**', redirectTo: 'home', pathMatch: 'full' },\n]`,
+        '/a.component.ts': `import { Component } from '@angular/core'\nimport { RouterLink } from '@angular/router'; @Component({imports: [RouterLink], standalone: true, template: \`<a [routerLink]="['/']">root</a>\` })\nexport class X {}`,
+      }),
+      '/',
+    )
+    expect(graph.edges.some((e) => e.to === 'n_home')).toBe(true)
+  })
+
+  it('follows a catch-all screen for a literal no route declares, at may and never at must', () => {
+    const { graph, soundiness } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nimport { NotFound } from './not-found.component'\nexport const routes: Routes = [\n  { path: 'home', component: A },\n  { path: '**', component: NotFound },\n]`,
+        '/a.component.ts': C('<a routerLink="/nowhere">x</a><a routerLink="/home">h</a>').replace('class X', 'class A'),
+        '/not-found.component.ts': C('<p>404</p>').replace('class X', 'class NotFound'),
+      }),
+      '/',
+    )
+    const toWildcard = graph.edges.filter((e) => e.to === 'n_wildcard')
+    expect(toWildcard.map((e) => [e.from, e.modality, e.confidence])).toEqual([['n_home', 'may', 0.5]])
+    // A link to the address already displayed is a self-loop, which the router ignores or runs only when the query differs.
+    expect(graph.edges.some((e) => e.from === 'n_home' && e.to === 'n_home' && e.modality === 'may')).toBe(true)
+    expect(soundiness.some((n) => n.kind === 'unresolved-target')).toBe(false)
+    const notes = soundiness.filter((n) => n.kind === 'wildcard-redirect')
+    expect(notes).toHaveLength(1)
+    // A downstream generator reads the target out of the first double-quoted string of the detail.
+    expect(notes[0]!.detail.match(/"([^"]*)"/)?.[1]).toBe('/nowhere')
+    expect(notes[0]!.detail).toMatch(/^literal target "\/nowhere" /)
+  })
+
+  it('declares the route set incomplete when a declared path could not be read, and says so in every wildcard note', () => {
+    const { graph, soundiness } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\ndeclare const fromElsewhere: string\nexport const routes: Routes = [\n  { path: 'home', component: A },\n  { path: fromElsewhere, component: A },\n  { path: '**', redirectTo: 'home', pathMatch: 'full' },\n]`,
+        '/a.component.ts': C('<a routerLink="/nowhere">x</a>'),
+      }),
+      '/',
+    )
+    expect(graph.edges.some((e) => e.to === 'n_home')).toBe(true)
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set')).toHaveLength(1)
+    const wild = soundiness.filter((n) => n.kind === 'wildcard-redirect')
+    expect(wild.length).toBeGreaterThan(0)
+    for (const n of wild) expect(n.detail).toMatch(/could not be read/)
+  })
+
+  it('leaves the route set complete, and the wildcard notes uncaveated, when every path is readable', () => {
+    const { soundiness } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [\n  { path: 'home', component: A },\n  { path: '**', redirectTo: 'home', pathMatch: 'full' },\n]`,
+        '/a.component.ts': C('<a routerLink="/nowhere">x</a>'),
+      }),
+      '/',
+    )
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set')).toHaveLength(0)
+    const wild = soundiness.filter((n) => n.kind === 'wildcard-redirect')
+    expect(wild.length).toBeGreaterThan(0)
+    for (const n of wild) expect(n.detail).not.toMatch(/could not be read/)
+  })
+
+  it('declares the route set incomplete when a route has a matcher in place of a path, and says so in every wildcard note', () => {
+    const { graph, soundiness } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\ndeclare const usersMatcher: any\nexport const routes: Routes = [\n  { path: 'home', component: A },\n  { component: A, matcher: usersMatcher },\n  { path: '**', redirectTo: 'home', pathMatch: 'full' },\n]`,
+        '/a.component.ts': C('<a routerLink="/nowhere">x</a>'),
+      }),
+      '/',
+    )
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/home'])
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set')).toHaveLength(1)
+    const wild = soundiness.filter((n) => n.kind === 'wildcard-redirect')
+    expect(wild.length).toBeGreaterThan(0)
+    for (const n of wild) expect(n.detail).toMatch(/could not be read/)
+  })
+
+  it.each([
+    ['an exact key', { '@scope/feature': ['libs/feature/src/public-api.ts'] }],
+    ['a wildcard key', { '@scope/*': ['libs/*/src/public-api.ts'] }],
+  ])('mounts a lazy route set behind a tsconfig paths alias with %s under its parent prefix', (_name, paths) => {
+    const project = inMemory({
+      '/app/app.routes.ts': `import type { Routes } from '@angular/router'\nexport const routes: Routes = [{ path: 'admin', loadChildren: () => import('@scope/feature').then((m) => m.FEATURE_ROUTES) }]`,
+      '/libs/feature/src/public-api.ts': `export * from './feature.routes'`,
+      '/libs/feature/src/feature.routes.ts': `import type { Routes } from '@angular/router'\nimport { R } from './rules.component'\nexport const FEATURE_ROUTES: Routes = [{ path: 'rules', component: R }]`,
+      '/libs/feature/src/rules.component.ts': C('<p>rules</p>'),
+    })
+    // The same two options `buildProject` reads out of the workspace tsconfig.
+    project.compilerOptions.set({ baseUrl: '/', paths })
+    const { graph } = extractGraph(project, '/')
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/admin/rules'])
+  })
+
+  it('reads a tsconfig whose alias key opens a comment, and loads the sources beside a file-valued alias', () => {
+    const ws = mkdtempSync(join(tmpdir(), 'uigraph-paths-'))
+    /** Write one fixture file under the temp workspace, creating its directory first. */
+    const put = (rel: string, text: string): void => {
+      mkdirSync(dirname(join(ws, rel)), { recursive: true })
+      writeFileSync(join(ws, rel), text)
+    }
+    try {
+      put('tsconfig.base.json', `// workspace aliases\n{\n  "compilerOptions": {\n    "baseUrl": ".",\n    /* the second key holds a slash-star */\n    "paths": {\n      "@w/feature": ["libs/feature/src/public-api.ts"],\n      "@w/shared/*": ["libs/shared/*"], /* closes later */\n    },\n  },\n}\n`)
+      put('apps/app/src/app.routes.ts', `import type { Routes } from '@angular/router'\nexport const routes: Routes = [{ path: 'admin', loadChildren: () => import('@w/feature').then((m) => m.FEATURE_ROUTES) }]`)
+      put('libs/feature/src/public-api.ts', `export * from './feature.routes'`)
+      put('libs/feature/src/feature.routes.ts', `import type { Routes } from '@angular/router'\nimport { R } from './rules.component'\nexport const FEATURE_ROUTES: Routes = [{ path: 'rules', component: R }]`)
+      put('libs/feature/src/rules.component.ts', C('<p>rules</p>'))
+      const appDir = join(ws, 'apps/app')
+      const project = buildProject(appDir)
+      expect(Object.keys(project.getCompilerOptions().paths ?? {}).sort()).toEqual(['@w/feature', '@w/shared/*'])
+      expect(extractGraph(project, appDir).graph.nodes.map((n) => n.route)).toEqual(['/admin/rules'])
+    } finally {
+      rmSync(ws, { recursive: true, force: true })
+    }
+  })
+
+  it('reads a routing module imported through a baseUrl specifier, so its routes mount under the lazy prefix', () => {
+    // mifos's reports.module imports its routing module as 'app/reports/reports-routing.module',
+    // which starts with no dot. The owner lookup skipped every such specifier, so the routing
+    // module was never recognised as the lazy owner, was walked at the project root, and
+    // `/reports/:filter` was minted as `/:filter` -- a screen no route of the application has.
+    const project = inMemory({
+      '/app/app.routes.ts': `import type { Routes } from '@angular/router'\nexport const routes: Routes = [{ path: 'reports', loadChildren: () => import('./reports/reports.module').then((m) => m.ReportsModule) }]`,
+      '/app/reports/reports.module.ts': `import { ReportsRoutingModule } from 'app/reports/reports-routing.module'\nexport class ReportsModule { r = ReportsRoutingModule }`,
+      '/app/reports/reports-routing.module.ts': `import type { Routes } from '@angular/router'\nimport { R } from './r.component'\nexport const routes: Routes = [{ path: ':filter', component: R }]\nexport class ReportsRoutingModule {}`,
+      '/app/reports/r.component.ts': C('<p>r</p>'),
+    })
+    project.compilerOptions.set({ baseUrl: '/' })
+    const { graph } = extractGraph(project, '/app')
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/reports/:filter'])
+  })
+
+  it('declares the route set incomplete when a lazy module has no route array it can find', () => {
+    // The module the loader names holds no `Routes` array and imports none that does. Whatever
+    // it mounts under /lazy is a boundary the extractor cannot read; saying nothing let every
+    // link into that subtree read as a link to a route the application does not declare.
+    const { soundiness } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [\n  { path: 'home', component: A },\n  { path: 'lazy', loadChildren: () => import('./lazy.module').then((m) => m.LazyModule) },\n  { path: '**', redirectTo: 'home' },\n]`,
+        '/lazy.module.ts': `export class LazyModule {}`,
+        '/a.component.ts': C('<a routerLink="/lazy/thing">x</a>'),
+      }),
+      '/',
+    )
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set')).toHaveLength(1)
+    const wild = soundiness.filter((n) => n.kind === 'wildcard-redirect')
+    expect(wild.length).toBeGreaterThan(0)
+    for (const n of wild) expect(n.detail).toMatch(/could not be read/)
+  })
+
+  it('does not guess the lazy owner when two imports both hold a route-shaped array', () => {
+    // mifos's reports.module imports SharedModule BEFORE its routing module. A breadcrumb or menu
+    // config satisfies "an array with a `path`" as well as a route table does, so taking the first
+    // import that holds one minted `/reports/widgets` (an address nothing mounts) and lost the real
+    // `/reports/:filter`. With two holders the owner cannot be told, so nothing is minted from
+    // either, neither is rescanned from the root, and the route set says it is a lower bound.
+    const project = inMemory({
+      '/app/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: 'home', component: A }, { path: 'reports', loadChildren: () => import('./reports/reports.module').then((m) => m.ReportsModule) }]`,
+      '/app/a.component.ts': C('<p>a</p>'),
+      '/app/reports/reports.module.ts': `import { SharedModule } from 'app/shared/shared.module'\nimport { ReportsRoutingModule } from 'app/reports/reports-routing.module'\nexport class ReportsModule { s = SharedModule; r = ReportsRoutingModule }`,
+      '/app/shared/shared.module.ts': `import type { Routes } from '@angular/router'\nimport { W } from './w.component'\nexport const sharedRoutes: Routes = [{ path: 'widgets', component: W }]\nexport class SharedModule {}`,
+      '/app/shared/w.component.ts': C('<p>w</p>'),
+      '/app/reports/reports-routing.module.ts': `import type { Routes } from '@angular/router'\nimport { R } from './r.component'\nexport const routes: Routes = [{ path: ':filter', component: R }]\nexport class ReportsRoutingModule {}`,
+      '/app/reports/r.component.ts': C('<p>r</p>'),
+    })
+    project.compilerOptions.set({ baseUrl: '/' })
+    const { graph, soundiness } = extractGraph(project, '/app')
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/home'])
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set')).toHaveLength(1)
+  })
+
+  it('does not elect a menu config as the lazy owner when it is the only route-shaped array the module imports', () => {
+    // A `path` on an element is the only thing that makes a menu look like a route table; nothing declares it to the router.
+    const project = inMemory({
+      '/app/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: 'home', component: A }, { path: 'reports', loadChildren: () => import('./reports/reports.module').then((m) => m.ReportsModule) }]`,
+      '/app/a.component.ts': C('<a routerLink="/reports/widgets">w</a>'),
+      '/app/reports/reports.module.ts': `import { MENU } from 'app/shared/menu.config'\nexport class ReportsModule { m = MENU }`,
+      '/app/shared/menu.config.ts': `import { W } from './w.component'\nexport const MENU = [{ path: 'widgets', label: 'Widgets', component: W }, { path: 'charts', label: 'Charts', component: W }]`,
+      '/app/shared/w.component.ts': C('<p>w</p>'),
+    })
+    project.compilerOptions.set({ baseUrl: '/' })
+    const { graph, soundiness } = extractGraph(project, '/app')
+    // Neither under the lazy prefix (elected) nor at the root (rescanned because nothing claimed the file): the menu mounts nothing.
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/home'])
+    expect(graph.edges.filter((e) => e.modality === 'must')).toEqual([])
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set')).toHaveLength(1)
+  })
+
+  it('elects the one array the module declares to the router, and leaves a menu beside it unminted', () => {
+    const project = inMemory({
+      '/app/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: 'home', component: A }, { path: 'reports', loadChildren: () => import('./reports/reports.module').then((m) => m.ReportsModule) }]`,
+      '/app/a.component.ts': C('<p>a</p>'),
+      '/app/reports/reports.module.ts': `import { MENU } from 'app/shared/menu.config'\nimport { ReportsRoutingModule } from 'app/reports/reports-routing.module'\nexport class ReportsModule { m = MENU; r = ReportsRoutingModule }`,
+      '/app/shared/menu.config.ts': `import { W } from './w.component'\nexport const MENU = [{ path: 'widgets', label: 'Widgets', component: W }]`,
+      '/app/shared/w.component.ts': C('<p>w</p>'),
+      '/app/reports/reports-routing.module.ts': `import type { Routes } from '@angular/router'\nimport { R } from './r.component'\nexport const routes: Routes = [{ path: ':filter', component: R }]\nexport class ReportsRoutingModule {}`,
+      '/app/reports/r.component.ts': C('<p>r</p>'),
+    })
+    project.compilerOptions.set({ baseUrl: '/' })
+    const { graph, soundiness } = extractGraph(project, '/app')
+    expect(graph.nodes.map((n) => n.route).sort()).toEqual(['/home', '/reports/:filter'])
+    // The menu is claimed (never minted) but shape cannot say it mounts nothing, so the unplaced file is declared.
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set').map((n) => n.detail)).toEqual(['1 claimed route file(s) placed under no prefix could not be read, so the declared route set is a lower bound and no claim that a path is undeclared holds'])
+  })
+
+  it('declares the route set incomplete when a table another module mounts is claimed by a lazy module, so its link is not published as a dead one', () => {
+    // admin.module mounts ADMIN_ROUTES eagerly by identifier, so only the root scan's shape test sees that array; the lazy module imports the same file for its labels, which claims it.
+    const project = inMemory({
+      '/app/app.module.ts': `import { RouterModule } from '@angular/router'\nimport { A } from './a.component'\nimport { AdminModule } from './admin/admin.module'\n@NgModule({ imports: [AdminModule, RouterModule.forRoot([{ path: 'home', component: A }, { path: 'reports', loadChildren: () => import('./reports/reports.module').then((m) => m.M) }])] })\nexport class AppModule {}`,
+      '/app/a.component.ts': C('<a routerLink="/admin">admin</a><a routerLink="/reports/list">list</a>'),
+      '/app/admin/admin.module.ts': `import { RouterModule } from '@angular/router'\nimport { ADMIN_ROUTES } from './admin.routes'\n@NgModule({ imports: [RouterModule.forChild(ADMIN_ROUTES)] })\nexport class AdminModule {}`,
+      '/app/admin/admin.routes.ts': `import { D } from './d.component'\nexport const ADMIN_ROUTES = [{ path: 'admin', component: D, label: 'Admin' }]`,
+      '/app/admin/d.component.ts': C('<p>d</p>'),
+      '/app/reports/reports.module.ts': `import { ADMIN_ROUTES } from '../admin/admin.routes'\nimport { REPORT_ROUTES } from './reports-routing.module'\nexport class M { labels = ADMIN_ROUTES.map((r) => r.label); r = REPORT_ROUTES }`,
+      '/app/reports/reports-routing.module.ts': `import type { Routes } from '@angular/router'\nimport { B } from './b.component'\nexport const REPORT_ROUTES: Routes = [{ path: 'list', component: B }]`,
+      '/app/reports/b.component.ts': C('<p>b</p>'),
+    })
+    project.compilerOptions.set({ baseUrl: '/' })
+    const { graph, soundiness } = extractGraph(project, '/app')
+    // Not minted at the root, where the claim keeps it out; the loss is declared instead of left silent.
+    expect(graph.nodes.map((n) => n.route).sort()).toEqual(['/home', '/reports/list'])
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set').map((n) => n.detail)).toEqual(['1 claimed route file(s) placed under no prefix could not be read, so the declared route set is a lower bound and no claim that a path is undeclared holds'])
+  })
+
+  it('counts a routing module once when the lazy module both imports and re-exports it', () => {
+    const project = inMemory({
+      '/app.routes.ts': `import type { Routes } from '@angular/router'\nexport const routes: Routes = [{ path: 'lazy', loadChildren: () => import('./lazy/lazy.module').then((m) => m.LazyModule) }]`,
+      '/lazy/lazy.module.ts': `import { LazyRoutingModule } from './lazy-routing.module'\nexport * from './lazy-routing.module'\nexport class LazyModule { r = LazyRoutingModule }`,
+      '/lazy/lazy-routing.module.ts': `import type { Routes } from '@angular/router'\nimport { L } from './l.component'\nexport const routes: Routes = [{ path: ':id', component: L }]\nexport class LazyRoutingModule {}`,
+      '/lazy/l.component.ts': C('<p>l</p>'),
+    })
+    expect(extractGraph(project, '/').graph.nodes.map((n) => n.route)).toEqual(['/lazy/:id'])
+  })
+
+  it('declares the route set incomplete when a loadChildren names a file that does not exist', () => {
+    // The subtree it would mount is dropped whole; with the target unresolved nothing counted it.
+    const { graph, soundiness } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: 'home', component: A }, { path: 'lazy', loadChildren: () => import('./missing.module').then((m) => m.M) }]`,
+        '/a.component.ts': C('<p>a</p>'),
+      }),
+      '/',
+    )
+    expect(graph.nodes.map((n) => n.route)).toEqual(['/home'])
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set')).toHaveLength(1)
+  })
+
+  it('counts an unreadable route once however many parents spread it, and names each loss for what it is', () => {
+    const { soundiness } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nimport { shared } from './shared.routes'\nexport const routes: Routes = [\n  { path: 'x', component: A, children: [...shared] },\n  { path: 'y', component: A, children: [...shared] },\n  { path: '**', redirectTo: 'x' },\n]`,
+        '/shared.routes.ts': `import type { Routes } from '@angular/router'\ndeclare const fromElsewhere: string\nexport const shared: Routes = [\n  { path: fromElsewhere, component: null as any },\n  { path: 'k', loadChildren: () => import('./missing.module').then((m) => m.M) },\n  { path: 'e', loadChildren: () => import('./empty.module').then((m) => m.E) },\n]`,
+        '/empty.module.ts': `export class E {}`,
+        '/a.component.ts': C('<a routerLink="/nowhere">x</a>'),
+      }),
+      '/',
+    )
+    const text = '1 declared path(s) and 2 lazy subtree(s) could not be read'
+    expect(soundiness.filter((n) => n.kind === 'incomplete-route-set').map((n) => n.detail)).toEqual([`${text}, so the declared route set is a lower bound and no claim that a path is undeclared holds`])
+    const wild = soundiness.filter((n) => n.kind === 'wildcard-redirect')
+    expect(wild.length).toBeGreaterThan(0)
+    for (const n of wild) expect(n.detail).toContain(`, though ${text}, so it is not claimed`)
+  })
+
+  it('calls a dropped lazy subtree a subtree, never a declared path', () => {
+    const { soundiness } = extractGraph(
+      inMemory({
+        '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: 'home', component: A }, { path: 'lazy', loadChildren: () => import('./missing.module').then((m) => m.M) }]`,
+        '/a.component.ts': C('<p>a</p>'),
+      }),
+      '/',
+    )
+    const [note] = soundiness.filter((n) => n.kind === 'incomplete-route-set')
+    expect(note!.detail).toMatch(/^1 lazy subtree\(s\) could not be read, /)
+    expect(note!.detail).not.toMatch(/declared path/)
+  })
+
+  /**
+   * A project whose component keeps its template in an external html file, so that a link's
+   * `loc` is a line of that file. The routes end in a `**` redirect unless told otherwise.
+   */
+  const externalTemplate = (html: string, wildcard = true): Project =>
+    inMemory({
+      '/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [\n  { path: 'home', component: A },${wildcard ? "\n  { path: '**', redirectTo: 'home' }," : ''}\n]`,
+      '/a.component.ts': `import { Component } from '@angular/core'\nimport { RouterLink } from '@angular/router'\n@Component({ standalone: true, imports: [RouterLink], templateUrl: './a.component.html' })\nexport class A { dyn = Math.random() > 0.5 ? '/x' : '/y' }`,
+      '/a.component.html': html,
+    })
+
+  it('cites the html file, not the component, for a soundiness note about an external template link', () => {
+    // `t.loc` is a line within the html; paired with the component's `.ts` path it pointed at a
+    // line holding no link, and the published dead-link citations inherited that.
+    const html = '<p>intro</p>\n<a routerLink="/nowhere">a</a>\n<a [routerLink]="[\'/items\', id]">b</a>\n<a [routerLink]="dyn">c</a>\n<a routerLink="/home">h</a>'
+    const { graph, soundiness } = extractGraph(externalTemplate(html), '/')
+    const cited = soundiness.filter((n) => ['wildcard-redirect', 'over-approximation', 'dynamic-target'].includes(n.kind)).map((n) => [n.kind, n.file, n.loc?.line])
+    expect(cited.sort()).toEqual([
+      ['dynamic-target', 'a.component.html', 4],
+      // `['/items', id]` is a two-segment pattern no route declares, so the wildcard redirect answers it.
+      ['wildcard-redirect', 'a.component.html', 2],
+      ['wildcard-redirect', 'a.component.html', 3],
+    ])
+    // The edge's own witnesses already named the html file; the notes now agree with them.
+    const home = graph.edges.find((e) => e.to === 'n_home')
+    expect([home?.witness, ...(home?.mergedWitnesses ?? [])].map((w) => w?.file)).toEqual(['a.component.html', 'a.component.html', 'a.component.html'])
+  })
+
+  it('cites the html file for an unresolved external template link when no wildcard route answers it', () => {
+    const { soundiness } = extractGraph(externalTemplate('<p>intro</p>\n<a routerLink="/nowhere">a</a>', false), '/')
+    const notes = soundiness.filter((n) => n.kind === 'unresolved-target')
+    expect(notes.map((n) => [n.file, n.loc?.line])).toEqual([['a.component.html', 2]])
+  })
+
+  it('cites the html file for the notes a control raises about its own routerLink', () => {
+    const html = '<p>intro</p>\n<a routerLink="/nowhere">a</a>\n<a [routerLink]="dyn">c</a>'
+    const { soundiness } = extractGraph(externalTemplate(html, false), '/', { controls: true })
+    const cited = soundiness.filter((n) => n.kind === 'unresolved-target' || n.kind === 'dynamic-target').map((n) => [n.kind, n.file, n.loc?.line])
+    expect(cited.sort()).toEqual([
+      ['dynamic-target', 'a.component.html', 3],
+      ['unresolved-target', 'a.component.html', 2],
+    ])
+  })
+
+  it('does not take a sibling application for the shell, yet still attributes a shared library the application renders', () => {
+    // bitwarden's web app resolves imports through an alias that reaches the browser extension.
+    // The extension's root component holds a `<router-outlet>` and no route renders it, so it
+    // was taken for the web app's shell and its `navigate(['login'])` became a must edge. The
+    // first repair filtered every file outside the app out of attribution, which also threw out
+    // `../../libs`: a library component the web app renders through a wrapper lost its edge.
+    const ws = {
+      '/ws/apps/web/src/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nimport { Wrapper } from './wrapper.component'\nexport const routes: Routes = [{ path: 'login', component: A }, { path: 'lock', component: A }, { path: 'confirm', component: Wrapper }]`,
+      '/ws/apps/web/src/a.component.ts': C('<p>a</p>'),
+      '/ws/apps/web/src/shell.component.ts': `import { Component } from '@angular/core'\n@Component({ selector: 'app-shell', template: '<router-outlet></router-outlet>' })\nexport class Shell { router: any; go() { this.router.navigate(['/lock']) } }`,
+      '/ws/apps/web/src/wrapper.component.ts': `import { Component } from '@angular/core'\nimport { LibConfirm } from '../../../libs/ui/src/lib-confirm.component'\n@Component({ standalone: true, imports: [LibConfirm], template: '<lib-confirm></lib-confirm>' })\nexport class Wrapper {}`,
+      '/ws/libs/ui/src/lib-confirm.component.ts': `import { Component } from '@angular/core'\n@Component({ standalone: true, selector: 'lib-confirm', template: '<p (click)="done()">confirm</p>' })\nexport class LibConfirm { router: any; done() { this.router.navigate(['/login']) } }`,
+      '/ws/apps/browser/src/popup/app.component.ts': `import { Component } from '@angular/core'\n@Component({ selector: 'app-root', template: '<router-outlet></router-outlet>' })\nexport class Popup { router: any; go() { this.router.navigate(['/login']) } }`,
+      '/ws/apps/browser/src/popup/guard.service.ts': `export class Guard { router: any; go() { this.router.navigate(['/login']) } }`,
+      '/ws/apps/browser/src/popup/popup.effects.ts': `import { createEffect } from '@ngrx/effects'\nexport class PopupEffects { router: any; e = createEffect(() => { this.router.navigate(['/login']); return null as any }, { dispatch: false }) }`,
+      '/ws/apps/web/src/web.effects.ts': `import { createEffect } from '@ngrx/effects'\nexport class WebEffects { router: any; e = createEffect(() => { this.router.navigate(['/login']); return null as any }, { dispatch: false }) }`,
+    }
+    const { graph, soundiness } = extractGraph(inMemory(ws), '/ws/apps/web', { attribution: true })
+    const witnessedIn = (file: string) => graph.edges.filter((e) => e.witness?.file === file || e.mergedWitnesses?.some((m) => m.file === file))
+    // The extension's root is no shell: no must edge, and nothing from the shell node, cites it.
+    expect(witnessedIn('../browser/src/popup/app.component.ts').filter((e) => e.modality === 'must' || e.from === 'n_scope_shell')).toHaveLength(0)
+    expect(witnessedIn('../browser/src/popup/guard.service.ts')).toHaveLength(0)
+    // The sibling's NgRx effect is the one path that bypasses attribution: it is reported as unattributed, never drawn from the shell.
+    expect(witnessedIn('../browser/src/popup/popup.effects.ts')).toHaveLength(0)
+    expect(soundiness.filter((n) => n.kind === 'unattributed-non-component' && n.file === '../browser/src/popup/popup.effects.ts')).toHaveLength(1)
+    // This application's own effect still sits at the shell, so the guard did not switch effects off.
+    expect(witnessedIn('src/web.effects.ts').filter((e) => e.from === 'n_scope_shell' && e.to === 'n_login' && e.modality === 'may')).toHaveLength(1)
+    // The web app's own shell is still read, so the boundary did not simply switch the pass off.
+    expect(graph.edges.filter((e) => e.from === 'n_scope_shell' && e.to === 'n_lock' && e.witness?.file === 'src/shell.component.ts')).toHaveLength(1)
+    // The library component the app renders is attributed to the screen that renders it.
+    expect(graph.edges.filter((e) => e.from === 'n_confirm' && e.to === 'n_login' && e.modality === 'must' && e.witness?.file === '../../libs/ui/src/lib-confirm.component.ts')).toHaveLength(1)
+  })
+
+  it('places an NgRx effect outside the application directory at the shell when the application registers it by name, and only then', () => {
+    // alfresco registers aca-shared's RouterEffects from its own store module through provideEffects([...]).
+    // An effect the application registers runs for its whole lifetime, as its own effects do; one that only
+    // a file outside the application registers (a library's testing module) is still unplaced.
+    const fx = (cls: string) => `import { createEffect } from '@ngrx/effects'\nexport class ${cls} { router: any; e = createEffect(() => { this.router.navigate(['/home']); return null as any }, { dispatch: false }) }`
+    const { graph, soundiness } = extractGraph(
+      inMemory({
+        '/ws/apps/web/src/app.routes.ts': `import type { Routes } from '@angular/router'\nimport { A } from './a.component'\nexport const routes: Routes = [{ path: 'home', component: A }]`,
+        '/ws/apps/web/src/a.component.ts': C('<p>a</p>'),
+        '/ws/apps/web/src/app.config.ts': `import { provideEffects, EffectsModule } from '@ngrx/effects'\nimport { RouterEffects } from '../../../libs/store/src/router.effects'\nimport { SingleEffects } from '../../../libs/store/src/single.effects'\nimport { FeatureEffects } from '../../../libs/store/src/feature.effects'\nimport { ListedEffects } from '../../../libs/store/src/listed.effects'\nconst EFFECTS = [ListedEffects]\nexport const config = { providers: [provideEffects([RouterEffects]), provideEffects(SingleEffects), provideEffects(EFFECTS)] }\nexport const feature = EffectsModule.forFeature([FeatureEffects])`,
+        '/ws/libs/store/src/router.effects.ts': fx('RouterEffects'),
+        '/ws/libs/store/src/single.effects.ts': fx('SingleEffects'),
+        '/ws/libs/store/src/feature.effects.ts': fx('FeatureEffects'),
+        '/ws/libs/store/src/listed.effects.ts': fx('ListedEffects'),
+        '/ws/libs/store/src/lib.effects.ts': fx('LibEffects'),
+        '/ws/libs/store/src/testing.module.ts': `import { provideEffects } from '@ngrx/effects'\nimport { LibEffects } from './lib.effects'\nexport const testing = [provideEffects([LibEffects])]`,
+        '/ws/libs/store/src/helper.ts': `export class Helper { router: any; go() { this.router.navigate(['/home']) } }`,
+      }),
+      '/ws/apps/web',
+      { attribution: true },
+    )
+    /** The detail of every unattributed-non-component note raised for `file`. */
+    const detailsFor = (file: string): (string | undefined)[] => soundiness.filter((n) => n.kind === 'unattributed-non-component' && n.file === file).map((n) => n.detail)
+    /** The modalities of the shell edges to /home that cite `file`, as primary or merged witness (one edge holds all four). */
+    const fromShell = (file: string) => graph.edges.filter((e) => e.from === 'n_scope_shell' && e.to === 'n_home' && [e.witness, ...(e.mergedWitnesses ?? [])].some((w) => w?.file === file)).map((e) => e.modality)
+    for (const f of ['router', 'single', 'feature', 'listed']) {
+      expect(fromShell(`../../libs/store/src/${f}.effects.ts`)).toEqual(['may'])
+      expect(detailsFor(`../../libs/store/src/${f}.effects.ts`)).toEqual([])
+    }
+    expect(fromShell('../../libs/store/src/lib.effects.ts')).toEqual([])
+    expect(detailsFor('../../libs/store/src/lib.effects.ts')).toEqual(['1 navigation call(s) in an NgRx effect outside the application directory that no file of the application registers by name; its scope could not be placed'])
+    expect(detailsFor('../../libs/store/src/helper.ts')).toEqual(['1 navigation call(s) in a class nothing in the application injects; its scope is empty'])
+  })
+
+  const ONE_UNPLACED = '1 claimed route file(s) placed under no prefix could not be read, so the declared route set is a lower bound and no claim that a path is undeclared holds'
+
+  const adminApp = {
+    '/app/app.module.ts': `import { RouterModule } from '@angular/router'\nimport { A } from './a.component'\nimport { AdminModule } from './admin/admin.module'\n@NgModule({ imports: [AdminModule, RouterModule.forRoot([{ path: 'home', component: A }])] })\nexport class AppModule {}`,
+    '/app/a.component.ts': C('<a routerLink="/admin">admin</a>'),
+    '/app/admin/admin.module.ts': `import { RouterModule } from '@angular/router'\nimport { ADMIN_ROUTES } from './admin.routes'\n@NgModule({ imports: [RouterModule.forChild(ADMIN_ROUTES)] })\nexport class AdminModule {}`,
+    '/app/admin/admin.routes.ts': `import type { Routes } from '@angular/router'\nimport { D } from './d.component'\nexport const ADMIN_ROUTES: Routes = [{ path: 'admin', component: D }]`,
+    '/app/admin/d.component.ts': C('<p>d</p>'),
+  }
+})

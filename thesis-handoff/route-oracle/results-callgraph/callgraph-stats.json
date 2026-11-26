@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "slug": "realworld",
+      "direct": 33,
+      "bound": 0,
+      "subclass": 0,
+      "unresolved": 0
+    },
+    {
+      "slug": "alfresco",
+      "direct": 220,
+      "bound": 2,
+      "subclass": 0,
+      "unresolved": 1
+    },
+    {
+      "slug": "ghostfolio",
+      "direct": 365,
+      "bound": 0,
+      "subclass": 0,
+      "unresolved": 0
+    },
+    {
+      "slug": "k8sdash",
+      "direct": 285,
+      "bound": 0,
+      "subclass": 1,
+      "unresolved": 0
+    },
+    {
+      "slug": "bitwarden",
+      "direct": 2432,
+      "bound": 4975,
+      "subclass": 17,
+      "unresolved": 1122
+    },
+    {
+      "slug": "mifos",
+      "direct": 2358,
+      "bound": 0,
+      "subclass": 0,
+      "unresolved": 0
+    }
+  ]
+}

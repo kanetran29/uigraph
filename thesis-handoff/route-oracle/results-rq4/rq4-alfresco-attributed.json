@@ -1,0 +1,475 @@
+{
+  "harnessVersion": "mutate 1.9.2",
+  "extractor": "% Extractor bf1c3da, packages/ clean, harness with uncommitted changes when generated.",
+  "repoRoot": "/Users/kanetran29/personal/uigraph-work/corpus-rq4/alfresco",
+  "appDir": "/Users/kanetran29/personal/uigraph-work/corpus-rq4/alfresco/projects/aca-content",
+  "attribution": true,
+  "seed": 20261021,
+  "quota": 8,
+  "baseline": {
+    "nodes": 55,
+    "edges": 59,
+    "routes": 27
+  },
+  "discovered": {
+    "RENAME_PATH": 17,
+    "REMOVE_GUARD": 4,
+    "CHANGE_NAV_TARGET": 4
+  },
+  "sampled": {
+    "CHANGE_NAV_TARGET": 4,
+    "REMOVE_GUARD": 4,
+    "RENAME_PATH": 8
+  },
+  "perOperator": {
+    "CHANGE_NAV_TARGET": {
+      "discovered": 4,
+      "sampled": 4,
+      "detected": 4,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 0,
+      "broke": 0,
+      "skip": 0
+    },
+    "REMOVE_GUARD": {
+      "discovered": 4,
+      "sampled": 4,
+      "detected": 3,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 1,
+      "broke": 0,
+      "skip": 0
+    },
+    "RENAME_PATH": {
+      "discovered": 17,
+      "sampled": 8,
+      "detected": 8,
+      "missed": 0,
+      "wrong": 0,
+      "excluded": 0,
+      "broke": 0,
+      "skip": 0
+    }
+  },
+  "detectionRate": 1,
+  "scored": 15,
+  "detected": 15,
+  "results": [
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/lib/components/view-profile/view-profile.component.ts",
+      "line": 141,
+      "subject": "/personal-files => /shared",
+      "predict": "the edges this line witnesses go to /shared and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/profile -> /shared (navigate)"
+        ],
+        "edgesRemoved": [
+          "/profile -> /personal-files (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/lib/components/search/search-navigation.service.ts",
+      "line": 57,
+      "subject": "/personal-files => /rules",
+      "predict": "the edges this line witnesses go to /rules and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/search -> /rules (navigate)",
+          "/search-libraries -> /rules (navigate)"
+        ],
+        "edgesRemoved": [
+          "/search -> /personal-files (navigate)",
+          "/search-libraries -> /personal-files (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/lib/components/search/search-save/list/ui-list/saved-searches-list.ui-component.ts",
+      "line": 163,
+      "subject": "/search => /profile",
+      "predict": "the edges this line witnesses go to /profile and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/saved-searches -> /profile (navigate)"
+        ],
+        "edgesRemoved": [
+          "/saved-searches -> /search (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "CHANGE_NAV_TARGET",
+      "file": "src/lib/components/search/search-navigation.service.ts",
+      "line": 63,
+      "subject": "/search => /",
+      "predict": "the edges this line witnesses go to / and no longer to where it led before",
+      "verdict": "DETECTED",
+      "touched": 2,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [
+          "n_scope_shell -> / (navigate)"
+        ],
+        "edgesRemoved": [
+          "n_scope_shell -> /search (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 115,
+      "subject": "path \"profile\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 1,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "o_UserInfoComponent -> /profile: guard ExtensionsDataLoaderGuard,ViewProfileRuleGuard,AuthGuard->ExtensionsDataLoaderGuard,AuthGuard, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "folder-rules/src/folder-rules.module.ts",
+      "line": 37,
+      "subject": "path \"rules\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 5,
+      "delta": {
+        "witnessLinesRemoved": [
+          "../aca-shared/src/lib/routing/plugin-enabled.guard.ts:36"
+        ],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [
+          "/nodes/:nodeId/rules -> / (navigate)",
+          "/rules -> / (navigate)"
+        ],
+        "guardChanged": [
+          "/rules -> /nodes/:nodeId/rules: guard ExtensionsDataLoaderGuard,PluginEnabledGuard,AuthGuard->ExtensionsDataLoaderGuard,AuthGuard, modality may->may",
+          "/nodes/:nodeId/rules -> /nodes/:nodeId/rules: guard PluginEnabledGuard,AuthGuard->AuthGuard, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 348,
+      "subject": "path \"shared\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "EXCLUDED",
+      "reason": "no baseline edge enters any screen the guarded route yields (/shared)"
+    },
+    {
+      "kind": "REMOVE_GUARD",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 111,
+      "subject": "path \"\"",
+      "predict": "an edge that carried the guard loses it",
+      "verdict": "DETECTED",
+      "touched": 7,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [],
+        "nodesRemoved": [],
+        "routeChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "guardChanged": [
+          "/rules -> /nodes/:nodeId/rules: guard ExtensionsDataLoaderGuard,PluginEnabledGuard,AuthGuard->PluginEnabledGuard,AuthGuard, modality may->may",
+          "n_scope_shell -> /personal-files/:folderId: guard ExtensionsDataLoaderGuard,AuthGuard->AuthGuard, modality may->may",
+          "/rules -> /: guard ExtensionsDataLoaderGuard,AuthGuard->AuthGuard, modality may->may",
+          "/preview/s/:id -> *: guard ExtensionsDataLoaderGuard,AuthGuard->AuthGuard, modality may->may",
+          "/rules -> *: guard ExtensionsDataLoaderGuard,AuthGuard->AuthGuard, modality may->may",
+          "n_scope_shell -> /search: guard ExtensionsDataLoaderGuard,AuthGuard->AuthGuard, modality may->may",
+          "o_UserInfoComponent -> /profile: guard ExtensionsDataLoaderGuard,ViewProfileRuleGuard,AuthGuard->ViewProfileRuleGuard,AuthGuard, modality may->may"
+        ]
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 413,
+      "subject": "saved-searches",
+      "predict": "a node route containing \"saved-searches\" becomes \"saved-searches-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 6,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/saved-searches-mutated"
+        ],
+        "nodesRemoved": [
+          "/saved-searches"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/saved-searches-mutated -> /search (navigate)",
+          "/saved-searches-mutated -> * (navigate)"
+        ],
+        "edgesRemoved": [
+          "/saved-searches -> /search (navigate)",
+          "/saved-searches -> * (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 335,
+      "subject": "shared",
+      "predict": "a node route containing \"shared\" becomes \"shared-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/shared-mutated"
+        ],
+        "nodesRemoved": [
+          "/shared"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/shared-mutated -> * (navigate)"
+        ],
+        "edgesRemoved": [
+          "/shared -> * (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 114,
+      "subject": "profile",
+      "predict": "a node route containing \"profile\" becomes \"profile-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 8,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/profile-mutated"
+        ],
+        "nodesRemoved": [
+          "/profile"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/profile-mutated -> /personal-files (navigate)",
+          "/profile-mutated -> * (navigate)",
+          "o_UserInfoComponent -> * (click:routerLink)"
+        ],
+        "edgesRemoved": [
+          "/profile -> /personal-files (navigate)",
+          "/profile -> * (navigate)",
+          "o_UserInfoComponent -> /profile (click:routerLink)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 61,
+      "subject": "view",
+      "predict": "a node route containing \"view\" becomes \"view-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/view-mutated"
+        ],
+        "nodesRemoved": [
+          "/view"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "n_scope_shell -> * (navigate)"
+        ],
+        "edgesRemoved": [
+          "n_scope_shell -> /view (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 319,
+      "subject": "recent-files",
+      "predict": "a node route containing \"recent-files\" becomes \"recent-files-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/recent-files-mutated"
+        ],
+        "nodesRemoved": [
+          "/recent-files"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/recent-files-mutated -> * (navigate)"
+        ],
+        "edgesRemoved": [
+          "/recent-files -> * (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 172,
+      "subject": "repository",
+      "predict": "a node route containing \"repository\" becomes \"repository-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 20,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/repository-mutated",
+          "/repository-mutated/details/:nodeId",
+          "/repository-mutated/details/:nodeId/:activeTab",
+          "u_n_repository-mutated_details_nodeId",
+          "u_n_repository-mutated_details_nodeId_activeTab"
+        ],
+        "nodesRemoved": [
+          "/repository",
+          "/repository/details/:nodeId",
+          "/repository/details/:nodeId/:activeTab",
+          "u_n_repository_details_nodeId",
+          "u_n_repository_details_nodeId_activeTab"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/repository-mutated/details/:nodeId -> u_n_repository-mutated_details_nodeId (navigate)",
+          "/repository-mutated/details/:nodeId/:activeTab -> u_n_repository-mutated_details_nodeId_activeTab (navigate)",
+          "/repository-mutated -> * (navigate)",
+          "/repository-mutated/details/:nodeId -> * (navigate)"
+        ],
+        "edgesRemoved": [
+          "/repository/details/:nodeId -> u_n_repository_details_nodeId (navigate)",
+          "/repository/details/:nodeId/:activeTab -> u_n_repository_details_nodeId_activeTab (navigate)",
+          "/repository -> * (navigate)",
+          "/repository/details/:nodeId -> * (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 221,
+      "subject": "libraries",
+      "predict": "a node route containing \"libraries\" becomes \"libraries-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/libraries-mutated"
+        ],
+        "nodesRemoved": [
+          "/libraries"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/libraries-mutated -> * (navigate)"
+        ],
+        "edgesRemoved": [
+          "/libraries -> * (navigate)"
+        ],
+        "guardChanged": []
+      }
+    },
+    {
+      "kind": "RENAME_PATH",
+      "file": "src/lib/aca-content.routes.ts",
+      "line": 284,
+      "subject": "all",
+      "predict": "a node route containing \"all\" becomes \"all-mutated\"",
+      "verdict": "DETECTED",
+      "touched": 4,
+      "delta": {
+        "witnessLinesRemoved": [],
+        "witnessLinesAdded": [],
+        "nodesAdded": [
+          "/all-mutated/libraries"
+        ],
+        "nodesRemoved": [
+          "/all/libraries"
+        ],
+        "routeChanged": [],
+        "edgesAdded": [
+          "/all-mutated/libraries -> * (navigate)"
+        ],
+        "edgesRemoved": [
+          "/all/libraries -> * (navigate)"
+        ],
+        "guardChanged": []
+      }
+    }
+  ]
+}
